@@ -1,0 +1,195 @@
+import Link from "next/link";
+import {
+  PLANS,
+  PLAN_MODES,
+  PRICES_ARE_PROPOSALS,
+  QUOTED,
+  QUOTED_TERMS,
+  formatUSD,
+  type Plan,
+  type PlanMode,
+  type PlanSlug,
+} from "@/content/plans";
+
+/**
+ * Plans. The mode switch is two real labelled radios, and the price swap is
+ * pure CSS (`:has(:checked)`), so it works before hydration and with
+ * JavaScript off. Every number comes from `src/content/plans.ts`.
+ */
+
+function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
+  const p = plan.price[mode];
+  return (
+    <div data-mode={mode} className="plan-price">
+      {p.monthly ? (
+        <>
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="plan-amount">{formatUSD(p.monthly)}</span>
+            <span className="text-ink-400">
+              /mo{p.monthlyLabel ? ` ${p.monthlyLabel}` : ""}
+            </span>
+          </p>
+          <p className="mt-1 text-sm text-ink-400">
+            plus {formatUSD(p.once)} to set up
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="plan-amount">{formatUSD(p.once)}</span>
+            <span className="text-ink-400">once</span>
+          </p>
+          <p className="mt-1 text-sm text-ink-400">No monthly fee from us</p>
+        </>
+      )}
+      {p.note ? <p className="mt-4 text-xs text-ink-500">{p.note}</p> : null}
+    </div>
+  );
+}
+
+export function PlanCard({
+  plan,
+  headingLevel = "h3",
+}: {
+  plan: Plan;
+  headingLevel?: "h2" | "h3";
+}) {
+  const H = headingLevel;
+  return (
+    <article className="plan-card">
+      <header>
+        <H className="font-display text-2xl font-bold tracking-[-0.03em] text-ink-100">
+          {plan.name}
+        </H>
+        <p className="mt-2 text-sm text-ink-400">{plan.line}</p>
+      </header>
+      <div className="mt-8">
+        {PLAN_MODES.map((m) => (
+          <PriceBlock key={m.id} plan={plan} mode={m.id} />
+        ))}
+      </div>
+      <ul className="mt-8 space-y-2.5 border-t border-ink-800 pt-6 text-sm text-ink-300">
+        {plan.includes.map((item) => (
+          <li key={item} className="plan-include">
+            {item}
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={`/contact?plan=${plan.slug}`}
+        className="pill pill-ghost mt-8 self-start"
+        aria-label={`Book a call about ${plan.name}`}
+      >
+        Book a call <span aria-hidden="true">→</span>
+      </Link>
+    </article>
+  );
+}
+
+export function ModeSwitch({ id }: { id: string }) {
+  return (
+    <fieldset className="mode-switch">
+      <legend className="sr-only">How you want it</legend>
+      <div className="mode-track">
+        {PLAN_MODES.map((m, i) => (
+          <label key={m.id} className="mode-option">
+            <input
+              type="radio"
+              name={`${id}-mode`}
+              value={m.id}
+              defaultChecked={i === 0}
+              data-plan-mode={m.id}
+            />
+            <span>{m.label}</span>
+          </label>
+        ))}
+      </div>
+      {PLAN_MODES.map((m) => (
+        <p key={m.id} data-mode={m.id} className="mt-4 max-w-xl text-sm text-ink-400">
+          {m.explainer}
+        </p>
+      ))}
+    </fieldset>
+  );
+}
+
+export function PlansSection() {
+  return (
+    <section id="plans" aria-labelledby="plans-title" className="plans border-t border-ink-800">
+      <div className="page px-5 py-24 md:px-10 md:py-36">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
+          <div>
+            <p className="eyebrow mb-6">Plans</p>
+            <h2 id="plans-title" className="h-display text-4xl md:text-6xl">
+              Three ways in.
+              <br />
+              <span className="accent-line font-normal text-signal-500">
+                Pay once, or let us run it.
+              </span>
+            </h2>
+          </div>
+          <ModeSwitch id="plans" />
+        </div>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {PLANS.map((plan) => (
+            <PlanCard key={plan.slug} plan={plan} />
+          ))}
+        </div>
+
+        <div className="mt-6 grid gap-6 rounded-md border border-ink-800 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+          <div>
+            <p className="eyebrow mb-3">Also built to order</p>
+            <p className="text-ink-200">
+              {QUOTED.map((q, i) => (
+                <span key={q.name}>
+                  {q.name}
+                  {q.from ? ` (from ${formatUSD(q.from)})` : ""}
+                  {i < QUOTED.length - 1 ? " · " : ""}
+                </span>
+              ))}
+            </p>
+            <p className="mt-2 text-sm text-ink-400">{QUOTED_TERMS}</p>
+          </div>
+          <Link href="/automations" className="pill pill-ghost self-start md:self-auto">
+            See what else we build <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        {PRICES_ARE_PROPOSALS ? (
+          <p className="mt-6 text-xs text-ink-500">
+            Prices in US dollars. They may change before you sign; the quote we
+            send you is the one that holds.
+          </p>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/** One plan, with its own mode switch, for a service page. */
+export function SinglePlan({ slug }: { slug: PlanSlug }) {
+  const plan = PLANS.find((p) => p.slug === slug);
+  if (!plan) return null;
+  return (
+    <section aria-labelledby={`plan-${slug}`} className="plans border-t border-ink-800">
+      <div className="page grid gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1fr] lg:items-start">
+        <div>
+          <p className="eyebrow mb-6">The plan</p>
+          <h2 id={`plan-${slug}`} className="h-display text-4xl md:text-6xl">
+            {plan.name}.
+            <br />
+            <span className="accent-line font-normal text-signal-500">{plan.line}</span>
+          </h2>
+          <div className="mt-10">
+            <ModeSwitch id={`single-${slug}`} />
+          </div>
+          <Link href="/#plans" className="mt-8 inline-block text-sm text-ink-400 underline decoration-ink-700 underline-offset-4 hover:text-ink-100">
+            Compare all plans
+          </Link>
+        </div>
+        <PlanCard plan={plan} />
+      </div>
+    </section>
+  );
+}

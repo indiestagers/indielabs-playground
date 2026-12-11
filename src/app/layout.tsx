@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo, Inter, Instrument_Serif, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 // Display: wide technical grotesque for the oversized occluded words.
 const archivo = Archivo({
@@ -30,18 +32,20 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://indielabs.ai"),
   title: {
-    default: "Indielabs — AI that answers your phone",
+    default: "Indielabs: AI receptionists, ads, follow-up and websites",
     template: "%s | Indielabs",
   },
   description:
-    "Custom AI voice agents that answer, qualify, and book — plus the automations behind them. Built for businesses that don't have a tech team.",
+    "We answer your calls, run your Google ads, chase your leads and build your website, with AI doing the night shift. For businesses without a tech team.",
   openGraph: {
     type: "website",
     siteName: "Indielabs",
-    title: "Indielabs — AI that answers your phone",
+    title: "Indielabs: your business, after you close",
     description:
-      "Custom AI voice agents that answer, qualify, and book — plus the automations behind them.",
+      "AI receptionists, Google ads, lead follow-up and websites for businesses without a tech team.",
+    url: "/",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -51,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivo.variable} ${inter.variable} ${instrument.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="grain min-h-full flex flex-col bg-ink-950 text-ink-100">
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

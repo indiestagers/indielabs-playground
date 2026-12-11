@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -12,10 +11,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <SiteHeader cta={false} />
-
-      <main className="pt-10 pb-24 md:pt-20">
-        <div className="mx-auto grid max-w-5xl gap-16 px-6 md:grid-cols-2 md:gap-20 md:px-10">
+      <main id="main" className="pt-[calc(var(--header-h)+3rem)] pb-24 md:pt-[calc(var(--header-h)+6rem)]">
+        <div className="mx-auto grid max-w-5xl gap-16 px-5 md:grid-cols-2 md:gap-20 md:px-10">
           <div>
             <p className="eyebrow mb-6">Book a call</p>
             <h1 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-ink-100 md:text-6xl">
@@ -33,7 +30,7 @@ export default function ContactPage() {
 
             <div className="mt-10 border-t border-ink-800 pt-8">
               <p className="eyebrow mb-3">Prefer to just try it?</p>
-              <Link href="/voice-agents" className="pill pill-ghost">
+              <Link href="/ai-receptionist#studio" className="pill pill-ghost">
                 Talk to an agent first <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -43,7 +40,6 @@ export default function ContactPage() {
         </div>
       </main>
 
-      <SiteFooter />
     </>
   );
 }

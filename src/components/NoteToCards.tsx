@@ -4,7 +4,10 @@ import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SERVICES } from "@/lib/services";
+import { SERVICES } from "@/content/services";
+
+// On the receptionist page the cards hand off to everything else we build.
+const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
 
 /**
  * The note she wrote, becoming the work we do.
@@ -242,10 +245,10 @@ export function NoteToCards() {
         <div data-heading className="mb-10 md:mb-14">
           <p className="eyebrow mb-4">What we build</p>
           <h2 className="max-w-2xl font-display text-3xl leading-[1.02] font-extrabold tracking-[-0.04em] text-ink-100 md:text-5xl">
-            Four things.
+            Vera isn&apos;t the only one working late.
             <span className="accent-line font-normal text-signal-500">
               {" "}
-              All of them pay for themselves.
+              Four more things we build.
             </span>
           </h2>
         </div>
@@ -253,27 +256,21 @@ export function NoteToCards() {
         {/* Four cards. On phones these stack rather than shrink — four legible
             cards in a column beats four unreadable ones in a grid. */}
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((s) => (
-            <li key={s.title} data-card>
+          {OTHERS.map((s, i) => (
+            <li key={s.slug} data-card>
               <Link
                 href={s.href}
-                className={`group flex h-full flex-col justify-between rounded-xl border p-6 transition-colors md:p-7 ${
-                  s.featured
-                    ? "border-signal-500/40 bg-signal-500/[0.04] hover:border-signal-500/70"
-                    : "border-ink-800 bg-ink-900/40 hover:border-ink-600"
-                }`}
+                className="group flex h-full flex-col justify-between rounded-xl border border-ink-800 bg-ink-900/40 p-6 transition-colors hover:border-ink-600 md:p-7"
               >
                 <span>
-                  <span className="eyebrow">{s.n}</span>
+                  <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
                   <span
-                    className={`mt-4 block font-display text-xl font-bold tracking-[-0.02em] md:text-2xl ${
-                      s.featured ? "text-signal-500" : "text-ink-100"
-                    }`}
+                    className="mt-4 block font-display text-xl font-bold tracking-[-0.02em] text-ink-100 md:text-2xl"
                   >
-                    {s.title}
+                    {s.name}
                   </span>
                   <span className="mt-3 block text-sm text-ink-400">
-                    {s.line}
+                    {s.summary}
                   </span>
                 </span>
                 <span

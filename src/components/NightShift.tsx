@@ -1,0 +1,242 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SHIFT, type ShiftScene } from "@/content/home";
+
+/**
+ * The night shift: the home page's one signature piece.
+ *
+ * One pinned stage. Scrolling runs a clock from closing time to opening
+ * time; at each stop a different service does its job in a small, real UI
+ * card. Rules carried over from Ember & Oak:
+ * - one stage, never a blank frame: the outgoing scene finishes fading
+ *   before the next one starts, so two headlines never overlap, and the
+ *   stage itself never empties.
+ * - the clock, the rail and a low amber "dawn" are driven straight from
+ *   scroll progress (no React state per frame).
+ * - reduced motion: no pin; CSS lays the scenes out as a plain list.
+ * - screen readers get an ordered list of the same moments; the animated
+ *   stage is hidden from them.
+ */
+
+const fmt = (min: number) => {
+  const m = Math.round(min) % (24 * 60);
+  const h24 = Math.floor(m / 60);
+  const mm = String(m % 60).padStart(2, "0");
+  const h = h24 % 12 === 0 ? 12 : h24 % 12;
+  return { hm: `${h}:${mm}`, ap: h24 < 12 ? "AM" : "PM" };
+};
+
+function Card({ scene }: { scene: ShiftScene }) {
+  const c = scene.card;
+  switch (c.kind) {
+    case "call":
+      return (
+        <div className="shift-card">
+          <p className="shift-card-head">
+            <span className="shift-live" aria-hidden="true" />
+            {c.caller}
+          </p>
+          <p className="shift-quote">{c.says}</p>
+          <p data-step className="shift-outcome">
+            {c.outcome}
+          </p>
+        </div>
+      );
+    case "auction":
+      return (
+        <div className="shift-card">
+          <p className="shift-card-head">Google search</p>
+          <p className="shift-search">
+            <span aria-hidden="true">⌕</span> {c.query}
+          </p>
+          <div className="shift-ad">
+            <span className="shift-ad-tag">Ad</span>
+            <span>Your business · Open now · Call</span>
+          </div>
+          <p data-step className="shift-outcome">
+            {c.bid}. {c.outcome}
+          </p>
+        </div>
+      );
+    case "followup":
+      return (
+        <div className="shift-card">
+          <p className="shift-card-head">{c.lead}</p>
+          <p className="shift-muted">{c.waiting}</p>
+          <p data-step className="shift-bubble">
+            {c.text}
+          </p>
+        </div>
+      );
+    case "inbox":
+      return (
+        <div className="shift-card">
+          <p className="shift-card-head">
+            Inbox <span className="shift-count">{c.count}</span>
+          </p>
+          <ol data-step className="shift-list">
+            {c.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ol>
+        </div>
+      );
+    case "site":
+      return (
+        <div className="shift-card">
+          <p className="shift-url">{c.url}</p>
+          <div className="shift-site" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <p data-step className="shift-outcome">
+            {c.outcome}
+          </p>
+        </div>
+      );
+  }
+}
+
+export function NightShift() {
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const scenes = gsap.utils.toArray<HTMLElement>("[data-scene]", el);
+    const hm = el.querySelector<HTMLElement>("[data-clock-hm]");
+    const ap = el.querySelector<HTMLElement>("[data-clock-ap]");
+    const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", el);
+    const n = scenes.length;
+    let lastLabel = "";
+
+    const ctx = gsap.context(() => {
+      el.classList.add("is-live");
+      gsap.set(scenes, { autoAlpha: 0, y: 24 });
+      gsap.set(scenes[0], { autoAlpha: 1, y: 0 });
+      gsap.set(el.querySelectorAll("[data-step]"), { autoAlpha: 0, y: 8 });
+
+      // Timeline units: scene i owns [i, i + 1).
+      const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+      scenes.forEach((s, i) => {
+        if (i > 0) {
+          tl.to(scenes[i - 1], { autoAlpha: 0, y: -24, duration: 0.18, ease: "power2.in" }, i - 0.2);
+          tl.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i);
+        }
+        tl.to(s.querySelectorAll("[data-step]"), { autoAlpha: 1, y: 0, duration: 0.2 }, i + 0.3);
+      });
+      // Hold the last scene, then let it settle.
+      tl.to({}, { duration: 0.6 }, n - 0.6);
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top top",
+        end: () => `+=${n * 55}%`,
+        pin: true,
+        scrub: 0.3,
+        animation: tl,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          // Clock: interpolate between scene times at each scene's midpoint.
+          const t = self.progress * n - 0.5;
+          const i = Math.max(0, Math.min(n - 2, Math.floor(t)));
+          const f = Math.max(0, Math.min(1, t - i));
+          const min = t <= 0 ? SHIFT[0].at : t >= n - 1 ? SHIFT[n - 1].at : SHIFT[i].at + (SHIFT[i + 1].at - SHIFT[i].at) * f;
+          const { hm: h, ap: a } = fmt(min);
+          const label = h + a;
+          if (label !== lastLabel && hm && ap) {
+            hm.textContent = h;
+            ap.textContent = a;
+            lastLabel = label;
+          }
+          el.style.setProperty("--dawn", String(Math.max(0, (self.progress - 0.6) / 0.4)));
+          const active = Math.min(n - 1, Math.floor(self.progress * n));
+          ticks.forEach((tk, k) => tk.toggleAttribute("data-on", k <= active));
+        },
+      });
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
+  const first = fmt(SHIFT[0].at);
+
+  return (
+    <section
+      ref={root}
+      id="night-shift"
+      aria-labelledby="shift-title"
+      className="shift"
+    >
+      <h2 id="shift-title" className="sr-only">
+        The night shift: what happens after you close
+      </h2>
+      <ol className="sr-only">
+        {SHIFT.map((s) => {
+          const t = fmt(s.at);
+          return (
+            <li key={s.at}>
+              {t.hm} {t.ap}, {s.label}: {s.line}
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="shift-stage" aria-hidden="true">
+        <div className="shift-dawn" />
+        <div className="page shift-grid px-5 md:px-10">
+          <div className="shift-clock">
+            <p className="eyebrow">The night shift</p>
+            <p className="shift-time">
+              <span data-clock-hm>{first.hm}</span>
+              <span data-clock-ap className="shift-ap">
+                {first.ap}
+              </span>
+            </p>
+          </div>
+
+          <div className="shift-scenes">
+            {SHIFT.map((s) => {
+              const t = fmt(s.at);
+              return (
+                <article key={s.at} data-scene className="shift-scene">
+                  <div className="shift-copy">
+                    <p className="shift-static-time">
+                      {t.hm} {t.ap}
+                    </p>
+                    <Link href={s.href} tabIndex={-1} className="shift-label">
+                      {s.label} <span>→</span>
+                    </Link>
+                    <p className="shift-line">{s.line}</p>
+                  </div>
+                  <Card scene={s} />
+                </article>
+              );
+            })}
+          </div>
+
+          <ol className="shift-rail">
+            {SHIFT.map((s) => {
+              const t = fmt(s.at);
+              return (
+                <li key={s.at} data-tick>
+                  <span>
+                    {t.hm} {t.ap}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}

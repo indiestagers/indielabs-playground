@@ -99,7 +99,7 @@ export function VoicePill({ waitForHero = false }: Props) {
           className="fixed right-5 bottom-5 z-50 md:right-8 md:bottom-8"
         >
           <Link
-            href="/voice-agents"
+            href="/ai-receptionist#studio"
             aria-label={`Talk to ${AVATAR.name} — live voice agent in your browser`}
             className="group flex items-center gap-3.5 rounded-full border border-ink-700 bg-ink-900/85 py-3 pr-3 pl-3 backdrop-blur-md transition-colors hover:border-signal-500/60 md:py-3.5"
           >

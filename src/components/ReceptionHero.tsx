@@ -214,34 +214,7 @@ export function ReceptionHero({
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[58%] bg-gradient-to-t from-ink-950 via-ink-950/90 to-transparent"
       />
 
-      {/* ---- Nav ---------------------------------------------------- */}
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-6 md:px-10">
-        <Link
-          href="/"
-          aria-label="Indielabs home"
-          className="flex items-center gap-2.5"
-        >
-          <span
-            aria-hidden="true"
-            className="block h-2 w-2 rounded-full bg-signal-500"
-          />
-          <span className="font-display text-sm font-bold tracking-[0.14em] text-ink-100">
-            INDIELABS
-          </span>
-        </Link>
-
-        <nav className="flex items-center gap-2">
-          <Link
-            href="/voice-agents"
-            className="pill pill-ghost hidden sm:inline-flex"
-          >
-            Voice agents
-          </Link>
-          <Link href="/contact" className="pill pill-solid">
-            Book a call
-          </Link>
-        </nav>
-      </header>
+      {/* Nav: the shared SiteHeader (fixed, transparent at the top) sits over the hero. */}
 
       {/* ---- Her line, as kinetic type ------------------------------ */}
       <div data-hero-copy className="absolute inset-x-0 bottom-0 z-30 px-6 pb-16 md:px-10 md:pb-20">
@@ -276,10 +249,10 @@ export function ReceptionHero({
               transition={{ delay: 1.8, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <Link href="/voice-agents" className="pill pill-solid">
+              <Link href="#studio" className="pill pill-solid">
                 Talk to {AVATAR.name}
               </Link>
-              <Link href="/services" className="pill pill-ghost">
+              <Link href="/#services" className="pill pill-ghost">
                 Everything else we build
               </Link>
             </motion.div>

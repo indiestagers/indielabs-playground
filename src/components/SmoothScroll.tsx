@@ -7,36 +7,111 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
- * Lenis smooth scrolling, integrated with GSAP's ticker.
+ * Lenis smooth scrolling on GSAP's ticker, plus two things every pinned page
+ * needs (both were real bugs on Ember & Oak):
  *
- * This is the module the reference sites all run and the page was missing:
- * native wheel scrolling moves in discrete steps, so a scroll-scrubbed
- * sequence advances in visible jumps no matter how well the scrub is tuned.
- * Lenis interpolates the scroll position itself, which makes the frame
- * scrub — and every other scroll-driven element — glide.
- *
- * ScrollTrigger is driven from Lenis's scroll events, and Lenis's rAF is
- * driven from GSAP's ticker so there's exactly one animation loop.
- * `lagSmoothing(0)` stops GSAP from "catching up" after a long frame, which
- * would otherwise fast-forward the scrub after a hitch.
+ * 1. Keep the reader's place across resize and rotation. Pins are sized in
+ *    viewport units, so after a resize the same pixel offset is a different
+ *    part of the page. Before ScrollTrigger re-measures we note which
+ *    top-level block is at the top of the screen and how far through it the
+ *    reader is; afterwards we put them back at the same fraction.
+ * 2. Deep links (`/#plans`) land after the pins exist. The browser jumps to
+ *    the hash before ScrollTrigger has inserted its pin spacing, which puts
+ *    the reader in the wrong section; once the first refresh is done we jump
+ *    again.
  */
+
+type Place = { el: Element; frac: number } | null;
+
+function blocks(): Element[] {
+  const main = document.getElementById("main");
+  if (!main) return [];
+  // A pinned section is wrapped in a pin-spacer; measure the spacer.
+  return Array.from(main.children);
+}
+
+function savePlace(): Place {
+  for (const el of blocks()) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > 0 && r.height > 0) {
+      return { el, frac: Math.min(1, Math.max(0, -r.top / r.height)) };
+    }
+  }
+  return null;
+}
+
+function headerOffset(): number {
+  const v = getComputedStyle(document.documentElement).scrollPaddingTop;
+  return parseFloat(v) || 0;
+}
+
 export function SmoothScroll() {
   useEffect(() => {
-    // Respect the OS setting — smoothing is motion.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     gsap.registerPlugin(ScrollTrigger);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    history.scrollRestoration = "manual";
 
-    const lenis = new Lenis({ lerp: 0.12 });
-    lenis.on("scroll", ScrollTrigger.update);
+    let lenis: Lenis | null = null;
+    let tick: ((t: number) => void) | null = null;
+    if (!reduce) {
+      lenis = new Lenis({ lerp: 0.14, anchors: { offset: -headerOffset() } });
+      lenis.on("scroll", ScrollTrigger.update);
+      tick = (time: number) => lenis!.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
 
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    const jump = (y: number) => {
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    };
+
+    // ---- keep place across resize ------------------------------------
+    let place: Place = null;
+    let lastW = window.innerWidth;
+    let resizing = false;
+    const onRefreshInit = () => {
+      if (resizing) place = savePlace();
+    };
+    const onRefresh = () => {
+      if (!resizing || !place) return;
+      const r = place.el.getBoundingClientRect();
+      jump(window.scrollY + r.top + r.height * place.frac);
+      place = null;
+      resizing = false;
+    };
+    const onResize = () => {
+      // Mobile browsers fire resize when the URL bar hides; only a width
+      // change (or rotation) moves the layout.
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      resizing = true;
+    };
+    ScrollTrigger.addEventListener("refreshInit", onRefreshInit);
+    ScrollTrigger.addEventListener("refresh", onRefresh);
+    window.addEventListener("resize", onResize, { passive: true });
+
+    // ---- deep links land after the pins exist -------------------------
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    let hashTimer = 0;
+    if (hash) {
+      hashTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        const target = document.getElementById(hash);
+        if (!target) return;
+        jump(window.scrollY + target.getBoundingClientRect().top - headerOffset());
+      }, 120);
+    } else {
+      window.scrollTo(0, 0);
+    }
 
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      window.clearTimeout(hashTimer);
+      ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
+      ScrollTrigger.removeEventListener("refresh", onRefresh);
+      window.removeEventListener("resize", onResize);
+      if (tick) gsap.ticker.remove(tick);
+      lenis?.destroy();
     };
   }, []);
 

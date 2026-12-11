@@ -153,7 +153,7 @@ export function RobotHero({ videoSrc, posterSrc }: Props) {
 
         <nav className="flex items-center gap-2">
           <Link
-            href="/voice-agents"
+            href="/ai-receptionist#studio"
             className="pill pill-ghost hidden sm:inline-flex"
           >
             Voice agents
@@ -195,10 +195,10 @@ export function RobotHero({ videoSrc, posterSrc }: Props) {
               transition={{ delay: 4.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
-              <Link href="/voice-agents" className="pill pill-solid">
+              <Link href="/ai-receptionist#studio" className="pill pill-solid">
                 Hear it answer
               </Link>
-              <Link href="/services" className="pill pill-ghost">
+              <Link href="/#services" className="pill pill-ghost">
                 Everything else we build
               </Link>
             </motion.div>
