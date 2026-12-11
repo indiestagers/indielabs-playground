@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
  *
  *   1. The room light. A CSS custom property on <html>, driven by global
  *      scroll progress, moving true black -> faint amber -> cold pre-dawn
- *      blue -> warm morning. Every section inherits it, so the whole page
+ *      pre-dawn -> warm morning. Every section inherits it, so the whole page
  *      shifts together.
  *   2. A running clock and a call counter, fixed in the corner. Diegetic and
  *      quiet. The counter is the only place on this site where a number is
@@ -34,7 +34,7 @@ const CALLS_TOTAL = 41;
 const LIGHT: Array<[number, number, number, number]> = [
   [0.0, 5, 5, 6], // deep night
   [0.35, 18, 12, 4], // lamp-lit warmth
-  [0.62, 8, 11, 20], // cold pre-dawn blue
+  [0.62, 10, 9, 8], // pre-dawn: warm black, no second hue
   [0.85, 20, 16, 12], // first light
   [1.0, 28, 24, 20], // morning
 ];
@@ -85,7 +85,7 @@ export function NightSpine() {
       setCalls(Math.round(CALLS_TOTAL * p));
       // Hold it back until past the hero — a clock over the opening line
       // competes with her, and she only gets one first impression.
-      setVisible(window.scrollY > window.innerHeight * 0.6);
+      setVisible(window.scrollY > window.innerHeight * 0.6 && p < 0.9);
     };
 
     const onScroll = () => {
@@ -107,7 +107,7 @@ export function NightSpine() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed left-5 bottom-5 z-50 hidden flex-col md:flex gap-1 transition-opacity duration-500 md:left-8 md:bottom-8 ${
+      className={`pointer-events-none fixed left-5 bottom-5 z-50 hidden flex-col md:flex gap-1 rounded-md border border-ink-800 bg-ink-950 px-3 py-2 transition-opacity duration-500 md:left-8 md:bottom-8 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

@@ -4,7 +4,7 @@ import { SERVICES } from "@/content/services";
 export function SiteFooter() {
   return (
     <footer className="relative z-10 border-t border-ink-800 bg-ink-950">
-      <div className="page grid gap-12 px-5 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:px-10 md:py-20">
+      <div className="page grid gap-12 px-5 py-12 md:grid-cols-[1.2fr_1fr_1fr] md:px-10 md:py-16">
         <div>
           <Link href="/" aria-label="Indielabs, home" className="inline-flex items-center gap-2.5">
             <span aria-hidden="true" className="block h-2 w-2 rounded-full bg-signal-500" />

@@ -173,7 +173,7 @@ export function SinglePlan({ slug }: { slug: PlanSlug }) {
   if (!plan) return null;
   return (
     <section aria-labelledby={`plan-${slug}`} className="plans border-t border-ink-800">
-      <div className="page grid gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1fr] lg:items-start">
+      <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-start">
         <div>
           <p className="eyebrow mb-6">The plan</p>
           <h2 id={`plan-${slug}`} className="h-display text-4xl md:text-6xl">

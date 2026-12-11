@@ -56,7 +56,7 @@ export function ServicePage({
         <ProblemSection chips={service.chips} />
 
         <section aria-labelledby="includes" className="border-t border-ink-800">
-          <div className="page grid gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.3fr]">
+          <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.3fr]">
             <Reveal>
               <p className="eyebrow mb-6">What you get</p>
               <h2 id="includes" className="h-display text-4xl md:text-5xl">
@@ -82,7 +82,7 @@ export function ServicePage({
           </div>
         ) : (
           <section className="border-t border-ink-800">
-            <div className="page flex flex-col gap-8 px-5 py-24 md:flex-row md:items-end md:justify-between md:px-10 md:py-32">
+            <div className="page flex flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-10 md:py-24">
               <div>
                 <p className="eyebrow mb-6">Price</p>
                 <h2 className="h-display text-4xl md:text-5xl">

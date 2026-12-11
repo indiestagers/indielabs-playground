@@ -7,7 +7,7 @@ export function PainAndSteps({ slug }: { slug: string }) {
   if (!d) return null;
   return (
     <section aria-labelledby={`how-${slug}`} className="relative z-10 border-t border-ink-800 bg-ink-950">
-      <div className="page grid gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div className="page grid gap-14 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow mb-6">The problem</p>
           <p className="max-w-lg text-2xl leading-snug text-ink-100 md:text-3xl">{d.pain}</p>
@@ -37,7 +37,7 @@ export function ServiceFaq({ slug }: { slug: string }) {
   if (!d) return null;
   return (
     <section aria-labelledby={`faq-${slug}`} className="relative z-10 border-t border-ink-800 bg-ink-950">
-      <div className="page grid gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.3fr]">
+      <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.3fr]">
         <h2 id={`faq-${slug}`} className="h-display text-4xl md:text-5xl">
           Fair questions.
         </h2>

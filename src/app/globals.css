@@ -1954,8 +1954,8 @@ html.menu-open .voice-pill { display: none; }
 @media (prefers-reduced-motion: reduce) { .hero-clip-video { display: none; } }
 
 /* Room under the last line for the floating call pill on phones. */
+body:has(.voice-pill) footer { padding-bottom: 6rem; }
 @media (max-width: 767px) {
-  body:has(.voice-pill) footer { padding-bottom: 5.5rem; }
   body:has(.voice-pill) main section:last-of-type { scroll-margin-bottom: 5.5rem; }
 }
 

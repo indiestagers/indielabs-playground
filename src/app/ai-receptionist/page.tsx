@@ -76,7 +76,7 @@ export default function AiReceptionistPage() {
         <ProblemSection chips={service.chips} />
 
         {/* ---- CTA -------------------------------------------------- */}
-        <section className="border-t border-ink-800 px-6 py-28 md:px-10 md:py-40">
+        <section className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
               <p className="eyebrow mb-8">Try it before you buy it</p>
