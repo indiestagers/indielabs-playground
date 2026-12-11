@@ -50,7 +50,7 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
           <span>We spotted</span>
           <span aria-hidden="true">No. {String(index + 1).padStart(3, "0")}</span>
         </p>
-        <p className="stub-stat">{chip.stat}</p>
+        <p className={`stub-stat${chip.stat.length > 8 ? " is-long" : ""}`}>{chip.stat}</p>
         <p className="stub-problem">{chip.problem}</p>
         <a
           href={chip.source.url}

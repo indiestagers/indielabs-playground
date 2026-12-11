@@ -118,7 +118,7 @@ export const ABOUT = {
     "We set it up, connect it to the tools you already use, and stay on the hook when something breaks. No dashboards to learn. You get the result and a plain report of what happened.",
   ],
   principles: [
-    { k: "Yours to keep", v: "Your phone number, your domain and your customer list stay in your name." },
+    { k: "Yours to keep", v: "Hand-over builds go in accounts in your name. A website is yours either way, code and domain." },
     { k: "Real voice, real limits", v: "Vera knows when to hand a call to a human, and does." },
     { k: "Proof first", v: "Talk to the receptionist yourself before you pay a cent." },
   ],

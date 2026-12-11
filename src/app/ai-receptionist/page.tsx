@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { VoiceStudio } from "@/components/VoiceStudio";
 import { SinglePlan } from "@/components/PlansSection";
+import { ProblemChips } from "@/components/ProblemChip";
+import { serviceBySlug } from "@/content/services";
 import { ReceptionHero } from "@/components/ReceptionHero";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { NoteToCards } from "@/components/NoteToCards";
@@ -23,11 +25,7 @@ export const metadata: Metadata = {
  */
 
 
-const PROOF = [
-  { stat: "24/7", label: "Never a missed call" },
-  { stat: "<1s", label: "Answer latency" },
-  { stat: "5×", label: "Cheaper than a receptionist" },
-];
+const service = serviceBySlug("ai-receptionist");
 
 export default function AiReceptionistPage() {
   return (
@@ -72,19 +70,10 @@ export default function AiReceptionistPage() {
           </div>
         </section>
 
-        {/* ---- Proof ------------------------------------------------ */}
-        <section className="border-t border-ink-800 px-6 py-16 md:px-10">
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-3">
-            {PROOF.map((p, i) => (
-              <Reveal key={p.label} delay={i * 0.08}>
-                <div>
-                  <p className="font-display text-4xl font-extrabold tracking-[-0.04em] text-signal-500 md:text-6xl">
-                    {p.stat}
-                  </p>
-                  <p className="mt-2 text-sm text-ink-400">{p.label}</p>
-                </div>
-              </Reveal>
-            ))}
+        {/* ---- What we spotted ------------------------------------- */}
+        <section aria-label="What we spotted" className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">
+          <div className="mx-auto max-w-5xl">
+            <ProblemChips chips={service.chips} />
           </div>
         </section>
 
