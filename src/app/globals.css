@@ -909,11 +909,10 @@ html.menu-open body {
   inset: 0;
   width: 100%;
   height: 100%;
-  /* Night grade. The dawn grade lives on a second copy that NightShift
-     fades in (opacity only), not on a filter recomputed every frame. */
-  filter: brightness(0.6) saturate(0.85);
+  /* Night grade is baked into shift-night-*.webp; the dawn copy
+     (shift-dawn-*.webp) is faded in by NightShift. No filters. */
 }
-.office-img-dawn { filter: brightness(0.92) saturate(1.1); opacity: 0; will-change: opacity; }
+.office-img-dawn { opacity: 0; will-change: opacity; }
 /* Dawn through the glass: navy at night, warming to amber at the bottom. */
 .office-sky {
   left: 0;

@@ -130,8 +130,8 @@ function Office() {
             layer inside a fixed-ratio frame; next/image's wrapper fights it. */}
         <img
           className="office-img"
-          src="/office/night-1280.webp"
-          srcSet="/office/night-800.webp 800w, /office/night-1280.webp 1280w"
+          src="/office/shift-night-1280.webp"
+          srcSet="/office/shift-night-800.webp 800w, /office/shift-night-1280.webp 1280w"
           sizes="(max-width: 767px) 200vw, 100vw"
           width={1280}
           height={720}
@@ -139,14 +139,15 @@ function Office() {
           loading="lazy"
           decoding="async"
         />
-        {/* The same photo graded for dawn, cross-faded in by scroll. Fading a
-            pre-filtered copy is a compositor opacity change; animating the
-            filter itself repainted the whole photo every frame. */}
+        {/* Night and dawn grades are baked into the files (public/office/
+            shift-*.webp), cross-faded by scroll. No CSS filter anywhere: a
+            filter repainted the photo every frame, and on a cold Chrome its
+            first draw cost a ~200 ms GPU shader compile mid-scroll. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="office-img office-img-dawn"
-          src="/office/night-1280.webp"
-          srcSet="/office/night-800.webp 800w, /office/night-1280.webp 1280w"
+          src="/office/shift-dawn-1280.webp"
+          srcSet="/office/shift-dawn-800.webp 800w, /office/shift-dawn-1280.webp 1280w"
           sizes="(max-width: 767px) 200vw, 100vw"
           width={1280}
           height={720}
@@ -203,6 +204,12 @@ export function NightShift() {
           const sky = q("[data-sky]");
           const lamp = q("[data-lamp]");
           const shiftDawn = q("[data-shift-dawn]");
+          // Decode the office photos now, while nobody is scrolling, so the
+          // pin's first frames never wait on an image decode.
+          el.querySelectorAll("img").forEach((img) => {
+            img.loading = "eager";
+            img.decode?.().catch(() => undefined);
+          });
 
           const ctx = gsap.context(() => {
             el.classList.add("is-live");
