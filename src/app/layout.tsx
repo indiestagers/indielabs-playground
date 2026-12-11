@@ -8,18 +8,33 @@ import { SiteFooter } from "@/components/SiteFooter";
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
+  // "optional": no late font swap, so the first paint is the final paint
+  // (a swap re-paints the hero text and pushes mobile LCP back; it also
+  // caused a small layout shift). Preloaded fonts still arrive in time on
+  // any normal connection.
+  display: "optional",
+  weight: ["600", "700", "800"],
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  // "optional": no late font swap, so the first paint is the final paint
+  // (a swap re-paints the hero text and pushes mobile LCP back; it also
+  // caused a small layout shift). Preloaded fonts still arrive in time on
+  // any normal connection.
+  display: "optional",
 });
 
 // The one emotional line per section. Italic only.
 const instrument = Instrument_Serif({
   variable: "--font-instrument",
   subsets: ["latin"],
+  // "optional": no late font swap, so the first paint is the final paint
+  // (a swap re-paints the hero text and pushes mobile LCP back; it also
+  // caused a small layout shift). Preloaded fonts still arrive in time on
+  // any normal connection.
+  display: "optional",
   weight: "400",
   style: "italic",
 });
@@ -27,6 +42,11 @@ const instrument = Instrument_Serif({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // "optional": no late font swap, so the first paint is the final paint
+  // (a swap re-paints the hero text and pushes mobile LCP back; it also
+  // caused a small layout shift). Preloaded fonts still arrive in time on
+  // any normal connection.
+  display: "optional",
 });
 
 export const metadata: Metadata = {

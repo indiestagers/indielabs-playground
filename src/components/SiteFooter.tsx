@@ -38,7 +38,7 @@ export function SiteFooter() {
           </ul>
         </nav>
       </div>
-      <div className="page flex flex-col gap-2 border-t border-ink-800 px-5 py-6 text-xs text-ink-500 sm:flex-row sm:justify-between md:px-10">
+      <div className="page flex flex-col gap-2 border-t border-ink-800 px-5 py-6 text-xs text-ink-400 sm:flex-row sm:justify-between md:px-10">
         <span>© {new Date().getFullYear()} Indielabs.</span>
         <span>Built in-house, like everything we sell.</span>
       </div>

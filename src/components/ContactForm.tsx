@@ -111,7 +111,7 @@ export function ContactForm() {
         <textarea
           name="details"
           rows={4}
-          className="w-full resize-y rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 placeholder:text-ink-600 focus:border-signal-500 focus:outline-none"
+          className="w-full resize-y rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 placeholder:text-ink-500 focus:border-signal-500 focus:outline-none"
           placeholder="Where does the time actually go right now?"
         />
       </label>

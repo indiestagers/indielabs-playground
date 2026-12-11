@@ -120,7 +120,7 @@ export function VoicePill({ waitForHero = false }: Props) {
                 <span className="text-sm font-medium text-ink-100">
                   Talk to {AVATAR.name}
                 </span>
-                <span className="mt-0.5 text-[0.6875rem] text-ink-500">
+                <span className="mt-0.5 text-[0.6875rem] text-ink-400">
                   Live · in your browser
                 </span>
               </span>

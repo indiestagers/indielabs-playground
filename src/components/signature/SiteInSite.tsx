@@ -73,7 +73,7 @@ export function SiteInSite() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 max-w-sm text-xs text-ink-500">
+          <p className="mt-8 max-w-sm text-xs text-ink-400">
             Ember &amp; Oak is a concept build for a fictional roaster, made to
             show what we do. Every screen here is captured from the real site.
           </p>

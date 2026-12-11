@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { afterIdle } from "@/lib/afterIdle";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SHIFT, type ShiftScene } from "@/content/home";
 
 /**
@@ -109,62 +108,98 @@ export function NightShift() {
     const el = root.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
+    let revert: (() => void) | undefined;
+    let cancelled = false;
+    // GSAP loads after first paint (keeps it out of the LCP path).
+    const cancelIdle = afterIdle(() => {
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ default: gsap }, { ScrollTrigger }]) => {
+          if (cancelled) return;
+          gsap.registerPlugin(ScrollTrigger);
 
-    const scenes = gsap.utils.toArray<HTMLElement>("[data-scene]", el);
-    const hm = el.querySelector<HTMLElement>("[data-clock-hm]");
-    const ap = el.querySelector<HTMLElement>("[data-clock-ap]");
-    const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", el);
-    const n = scenes.length;
-    let lastLabel = "";
+          const scenes = gsap.utils.toArray<HTMLElement>("[data-scene]", el);
+          const hm = el.querySelector<HTMLElement>("[data-clock-hm]");
+          const ap = el.querySelector<HTMLElement>("[data-clock-ap]");
+          const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", el);
+          const n = scenes.length;
+          let lastLabel = "";
 
-    const ctx = gsap.context(() => {
-      el.classList.add("is-live");
-      gsap.set(scenes, { autoAlpha: 0, y: 24 });
-      gsap.set(scenes[0], { autoAlpha: 1, y: 0 });
-      gsap.set(el.querySelectorAll("[data-step]"), { autoAlpha: 0, y: 8 });
+          const ctx = gsap.context(() => {
+            el.classList.add("is-live");
+            gsap.set(scenes, { autoAlpha: 0, y: 24 });
+            gsap.set(scenes[0], { autoAlpha: 1, y: 0 });
+            gsap.set(el.querySelectorAll("[data-step]"), {
+              autoAlpha: 0,
+              y: 8,
+            });
 
-      // Timeline units: scene i owns [i, i + 1).
-      const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-      scenes.forEach((s, i) => {
-        if (i > 0) {
-          tl.to(scenes[i - 1], { autoAlpha: 0, y: -24, duration: 0.18, ease: "power2.in" }, i - 0.2);
-          tl.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i);
-        }
-        tl.to(s.querySelectorAll("[data-step]"), { autoAlpha: 1, y: 0, duration: 0.2 }, i + 0.3);
-      });
-      // Hold the last scene, then let it settle.
-      tl.to({}, { duration: 0.6 }, n - 0.6);
+            // Timeline units: scene i owns [i, i + 1).
+            const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+            scenes.forEach((s, i) => {
+              if (i > 0) {
+                tl.to(
+                  scenes[i - 1],
+                  { autoAlpha: 0, y: -24, duration: 0.18, ease: "power2.in" },
+                  i - 0.2,
+                );
+                tl.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i);
+              }
+              tl.to(
+                s.querySelectorAll("[data-step]"),
+                { autoAlpha: 1, y: 0, duration: 0.2 },
+                i + 0.3,
+              );
+            });
+            // Hold the last scene, then let it settle.
+            tl.to({}, { duration: 0.6 }, n - 0.6);
 
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top top",
-        end: () => `+=${n * 55}%`,
-        pin: true,
-        scrub: 0.3,
-        animation: tl,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          // Clock: interpolate between scene times at each scene's midpoint.
-          const t = self.progress * n - 0.5;
-          const i = Math.max(0, Math.min(n - 2, Math.floor(t)));
-          const f = Math.max(0, Math.min(1, t - i));
-          const min = t <= 0 ? SHIFT[0].at : t >= n - 1 ? SHIFT[n - 1].at : SHIFT[i].at + (SHIFT[i + 1].at - SHIFT[i].at) * f;
-          const { hm: h, ap: a } = fmt(min);
-          const label = h + a;
-          if (label !== lastLabel && hm && ap) {
-            hm.textContent = h;
-            ap.textContent = a;
-            lastLabel = label;
-          }
-          el.style.setProperty("--dawn", String(Math.max(0, (self.progress - 0.6) / 0.4)));
-          const active = Math.min(n - 1, Math.floor(self.progress * n));
-          ticks.forEach((tk, k) => tk.toggleAttribute("data-on", k <= active));
+            ScrollTrigger.create({
+              trigger: el,
+              start: "top top",
+              end: () => `+=${n * 55}%`,
+              pin: true,
+              scrub: 0.3,
+              animation: tl,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                // Clock: interpolate between scene times at each scene's midpoint.
+                const t = self.progress * n - 0.5;
+                const i = Math.max(0, Math.min(n - 2, Math.floor(t)));
+                const f = Math.max(0, Math.min(1, t - i));
+                const min =
+                  t <= 0
+                    ? SHIFT[0].at
+                    : t >= n - 1
+                      ? SHIFT[n - 1].at
+                      : SHIFT[i].at + (SHIFT[i + 1].at - SHIFT[i].at) * f;
+                const { hm: h, ap: a } = fmt(min);
+                const label = h + a;
+                if (label !== lastLabel && hm && ap) {
+                  hm.textContent = h;
+                  ap.textContent = a;
+                  lastLabel = label;
+                }
+                el.style.setProperty(
+                  "--dawn",
+                  String(Math.max(0, (self.progress - 0.6) / 0.4)),
+                );
+                const active = Math.min(n - 1, Math.floor(self.progress * n));
+                ticks.forEach((tk, k) =>
+                  tk.toggleAttribute("data-on", k <= active),
+                );
+              },
+            });
+          }, el);
+          revert = () => ctx.revert();
         },
-      });
-    }, el);
+      );
+    });
 
-    return () => ctx.revert();
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      revert?.();
+    };
   }, []);
 
   const first = fmt(SHIFT[0].at);

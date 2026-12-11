@@ -42,7 +42,7 @@ function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
           <p className="mt-1 text-sm text-ink-400">No monthly fee from us</p>
         </>
       )}
-      {p.note ? <p className="mt-4 text-xs text-ink-500">{p.note}</p> : null}
+      {p.note ? <p className="mt-4 text-xs text-ink-400">{p.note}</p> : null}
     </div>
   );
 }
@@ -157,7 +157,7 @@ export function PlansSection() {
         </div>
 
         {PRICES_ARE_PROPOSALS ? (
-          <p className="mt-6 text-xs text-ink-500">
+          <p className="mt-6 text-xs text-ink-400">
             Prices in US dollars. They may change before you sign; the quote we
             send you is the one that holds.
           </p>

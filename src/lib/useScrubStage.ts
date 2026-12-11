@@ -1,8 +1,8 @@
 "use client";
 
+import { afterIdle } from "@/lib/afterIdle";
 import { useEffect, type RefObject } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type gsapType from "gsap";
 
 /**
  * One pinned, scroll-scrubbed stage: the pattern every signature piece on
@@ -17,36 +17,53 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  */
 export function useScrubStage(
   ref: RefObject<HTMLElement | null>,
-  build: (tl: gsap.core.Timeline, el: HTMLElement) => void,
+  build: (tl: ReturnType<typeof gsapType.timeline>, el: HTMLElement) => void,
   { steps, perStep = 55 }: { steps: number; perStep?: number },
 ) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.registerPlugin(ScrollTrigger);
+    let revert: (() => void) | undefined;
+    let cancelled = false;
+    // GSAP loads after first paint (keeps it out of the LCP path).
+    const cancelIdle = afterIdle(() => {
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ default: gsap }, { ScrollTrigger }]) => {
+          if (cancelled) return;
+          gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
-      el.classList.add("is-live");
-      const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-      build(tl, el);
-      // Pad so the timeline length always equals `steps`.
-      if (tl.duration() < steps) tl.to({}, { duration: steps - tl.duration() });
+          const ctx = gsap.context(() => {
+            el.classList.add("is-live");
+            const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+            build(tl, el);
+            // Pad so the timeline length always equals `steps`.
+            if (tl.duration() < steps)
+              tl.to({}, { duration: steps - tl.duration() });
 
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top top",
-        end: () => `+=${steps * perStep}%`,
-        pin: true,
-        scrub: 0.3,
-        animation: tl,
-        invalidateOnRefresh: true,
-      });
-    }, el);
+            ScrollTrigger.create({
+              trigger: el,
+              start: "top top",
+              end: () => `+=${steps * perStep}%`,
+              pin: true,
+              scrub: 0.3,
+              animation: tl,
+              invalidateOnRefresh: true,
+            });
+          }, el);
+
+          revert = () => {
+            ctx.revert();
+            el.classList.remove("is-live");
+          };
+        },
+      );
+    });
 
     return () => {
-      ctx.revert();
-      el.classList.remove("is-live");
+      cancelled = true;
+      cancelIdle();
+      revert?.();
     };
     // build is defined inline by callers and is intentionally run once.
     // eslint-disable-next-line react-hooks/exhaustive-deps

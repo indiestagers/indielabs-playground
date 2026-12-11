@@ -110,7 +110,7 @@ main > footer {
   font-size: 0.6875rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
 }
 
 /* The oversized section word that the product occludes. */
@@ -159,7 +159,7 @@ main > footer {
   color: var(--color-ink-200);
 }
 .pill-ghost:hover {
-  border-color: var(--color-ink-500);
+  border-color: var(--color-ink-400);
   color: var(--color-ink-100);
 }
 
@@ -414,7 +414,7 @@ html.menu-open body {
   font-size: 0.6875rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
 }
 .stub-stat {
   font-family: var(--font-display);
@@ -435,7 +435,7 @@ html.menu-open body {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
   text-decoration: underline;
   text-decoration-color: var(--color-ink-700);
   text-underline-offset: 3px;
@@ -703,7 +703,7 @@ html.menu-open body {
   to { box-shadow: 0 0 0 10px rgb(255 176 32 / 0); }
 }
 .shift-quote { color: var(--color-ink-100); font-size: 1.05rem; line-height: 1.45; }
-.shift-muted { color: var(--color-ink-500); font-size: 0.875rem; }
+.shift-muted { color: var(--color-ink-400); font-size: 0.875rem; }
 .shift-outcome {
   padding-top: 0.9rem;
   border-top: 1px dashed var(--color-ink-700);
@@ -967,7 +967,7 @@ html.menu-open body {
   font-size: 0.625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
 }
 .sig-panes { display: grid; gap: 1rem; margin-top: 1rem; }
 
@@ -1035,7 +1035,7 @@ html.menu-open body {
   font-size: 0.625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
 }
 .auc-row {
   --win: 0;
@@ -1051,7 +1051,7 @@ html.menu-open body {
 .auc-bar { display: block; height: 100%; width: 100%; background: var(--color-ink-500); transform-origin: left; }
 .auc-row.is-you .auc-bar { background: var(--color-signal-500); }
 .sig:not(.is-live) .auc-bar { transform: scaleX(var(--rank, 1)); }
-.auc-foot { margin-top: 0.4rem; font-size: 0.75rem; color: var(--color-ink-500); }
+.auc-foot { margin-top: 0.4rem; font-size: 0.75rem; color: var(--color-ink-400); }
 .auc-ad {
   position: relative;
   padding: 1rem;
@@ -1115,7 +1115,7 @@ html.menu-open body {
   font-size: 0.625rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
 }
 .pipe-stages span:last-child { text-align: right; }
 .pipe-stages span:nth-child(2), .pipe-stages span:nth-child(3) { text-align: center; }
@@ -1129,7 +1129,7 @@ html.menu-open body {
   min-height: 52px;
 }
 .pipe-who { display: grid; font-size: 0.85rem; color: var(--color-ink-100); line-height: 1.25; }
-.pipe-src { font-size: 0.6875rem; color: var(--color-ink-500); }
+.pipe-src { font-size: 0.6875rem; color: var(--color-ink-400); }
 .pipe-track {
   position: relative;
   height: 2px;
@@ -1175,7 +1175,7 @@ html.menu-open body {
   color: var(--color-signal-400);
   text-align: right;
 }
-.pipe-end.is-no { color: var(--color-ink-500); }
+.pipe-end.is-no { color: var(--color-ink-400); }
 .sig:not(.is-live) .pipe-nudge { display: none; }
 @media (max-width: 559px) {
   .pipe-stages { margin-left: 0; margin-right: 0; }
@@ -1208,7 +1208,7 @@ html.menu-open body {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
-  color: var(--color-ink-500);
+  color: var(--color-ink-400);
 }
 .sis-screen { position: relative; aspect-ratio: 16 / 10; display: grid; }
 .sis-shot { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover; }
@@ -1235,7 +1235,7 @@ html.menu-open body {
   text-transform: uppercase;
   color: var(--color-ink-400);
 }
-.sis-note { font-size: 0.75rem; color: var(--color-ink-500); max-width: 24ch; }
+.sis-note { font-size: 0.75rem; color: var(--color-ink-400); max-width: 24ch; }
 @media (max-width: 559px) {
   .sis-score { grid-template-columns: auto auto; gap: 1rem 1.75rem; }
   .sis-note { grid-column: 1 / -1; max-width: none; }
@@ -1274,9 +1274,9 @@ html.menu-open body {
   border-radius: 10px;
   background: var(--color-ink-850);
 }
-.inb-mail-from { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-500); }
+.inb-mail-from { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-400); }
 .inb-mail-h { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--color-ink-100); }
-.inb-mail-foot { font-size: 0.75rem; color: var(--color-ink-500); border-top: 1px dashed var(--color-ink-700); padding-top: 0.75rem; }
+.inb-mail-foot { font-size: 0.75rem; color: var(--color-ink-400); border-top: 1px dashed var(--color-ink-700); padding-top: 0.75rem; }
 .inb-ask {
   display: flex;
   align-items: center;
@@ -1302,3 +1302,16 @@ html.menu-open body {
   .inb-pane { min-height: 0; }
 }
 .stub-stat.is-long { font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.05; }
+
+/* ---- CSS reveals (Reveal, ProblemChip) ---------------------- */
+.rv { transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo); }
+.rv-armed { opacity: 0; transform: translateY(14px); }
+.rv-armed.rv-in { opacity: 1; transform: none; }
+
+.stub-armed > .stub-half:first-child { opacity: 0; transform: translateY(10px); }
+.stub-armed > .stub-perf { transform: scale(0); }
+.stub-armed > .stub-fix { opacity: 0; transform: translateX(-8px); }
+.stub > * { transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo); }
+.stub > .stub-perf { transition-duration: 0.35s; transition-delay: 0.35s; }
+.stub > .stub-fix { transition-delay: 0.6s; }
+.stub-armed.stub-in > * { opacity: 1; transform: none; }

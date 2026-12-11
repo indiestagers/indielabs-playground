@@ -56,7 +56,7 @@ export default function AiReceptionistPage() {
             <Reveal delay={0.08}>
               <p className="font-display text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-ink-100 md:text-5xl">
                 Most businesses don&apos;t need an AI strategy.
-                <span className="text-ink-500">
+                <span className="text-ink-400">
                   {" "}
                   They need the phone answered at 7pm on a Sunday.
                 </span>

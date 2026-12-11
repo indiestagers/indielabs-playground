@@ -380,7 +380,7 @@ function BeatLine({
     tone === "accent"
       ? "accent-line text-signal-500 text-2xl md:text-4xl"
       : tone === "overheard"
-        ? "font-sans text-ink-500 text-base md:text-xl italic"
+        ? "font-sans text-ink-400 text-base md:text-xl italic"
         : tone === "muted"
           ? "font-sans text-ink-400 text-lg md:text-2xl"
           : "font-display font-semibold text-ink-100 text-xl md:text-3xl tracking-[-0.02em]";

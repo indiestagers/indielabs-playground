@@ -74,7 +74,7 @@ export function VoiceStudio() {
                 selected
                   ? "border-signal-500 bg-signal-500 text-[#100b00]"
                   : unavailable
-                    ? "cursor-not-allowed border-ink-800 text-ink-600"
+                    ? "cursor-not-allowed border-ink-800 text-ink-500"
                     : "border-ink-700 text-ink-300 hover:border-ink-500 hover:text-ink-100"
               }`}
             >
@@ -110,7 +110,7 @@ export function VoiceStudio() {
                   not present five unrelated agents. */}
               <p className="eyebrow">{active.role}</p>
               <h2 className="mt-3 font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] text-ink-100 md:text-6xl">
-                <span className="text-ink-500">{AVATAR.name} as</span>
+                <span className="text-ink-400">{AVATAR.name} as</span>
                 <br />
                 {active.name}
               </h2>
@@ -155,7 +155,7 @@ export function VoiceStudio() {
           >
             {status}
           </p>
-          <p className="max-w-[16rem] text-center text-xs text-ink-600">
+          <p className="max-w-[16rem] text-center text-xs text-ink-400">
             Uses your microphone. Nothing is stored after the call ends.
           </p>
         </div>
@@ -179,7 +179,7 @@ export function VoiceStudio() {
                     className={`shrink-0 font-mono text-[0.6875rem] tracking-wider uppercase ${
                       line.role === "assistant"
                         ? "text-signal-500"
-                        : "text-ink-500"
+                        : "text-ink-400"
                     }`}
                   >
                     {line.role === "assistant" ? "Agent" : "You"}

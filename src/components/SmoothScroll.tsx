@@ -1,10 +1,8 @@
 "use client";
 
+import { afterIdle } from "@/lib/afterIdle";
 import { useEffect } from "react";
-import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
  * Lenis smooth scrolling on GSAP's ticker, plus two things every pinned page
@@ -47,11 +45,42 @@ function headerOffset(): number {
 
 export function SmoothScroll() {
   useEffect(() => {
+    // GSAP and Lenis load after first paint, not in the first-load bundle.
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    const cancelIdle = afterIdle(() => {
+      Promise.all([
+        import("lenis"),
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]).then(([{ default: Lenis }, { default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+        cleanup = start(Lenis, gsap, ScrollTrigger);
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      cleanup?.();
+    };
+  }, []);
+
+  return null;
+}
+
+function start(
+  Lenis: typeof import("lenis").default,
+  gsap: typeof import("gsap").default,
+  ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger,
+): () => void {
+  {
     gsap.registerPlugin(ScrollTrigger);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     history.scrollRestoration = "manual";
 
-    let lenis: Lenis | null = null;
+    let lenis: InstanceType<typeof Lenis> | null = null;
     let tick: ((t: number) => void) | null = null;
     if (!reduce) {
       lenis = new Lenis({ lerp: 0.14, anchors: { offset: -headerOffset() } });
@@ -99,10 +128,10 @@ export function SmoothScroll() {
         ScrollTrigger.refresh();
         const target = document.getElementById(hash);
         if (!target) return;
-        jump(window.scrollY + target.getBoundingClientRect().top - headerOffset());
+        jump(
+          window.scrollY + target.getBoundingClientRect().top - headerOffset(),
+        );
       }, 120);
-    } else {
-      window.scrollTo(0, 0);
     }
 
     return () => {
@@ -113,7 +142,5 @@ export function SmoothScroll() {
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
     };
-  }, []);
-
-  return null;
+  }
 }

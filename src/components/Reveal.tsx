@@ -1,17 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Scroll-entry reveal. Deliberately small: 14px of travel and a short fade.
+ * Scroll-entry reveal: 14px of travel and a short fade, once.
  *
- * The reference sites all under-animate their body content — the drama lives
- * in the pinned product sequences, and everything else just settles into
- * place. Big slide-ins here would read as a template.
- *
- * `once` is on so content never re-animates when scrolling back up, which is
- * the single most common way this pattern starts to feel cheap.
+ * CSS transition + IntersectionObserver rather than an animation library,
+ * so pages that only need reveals don't ship one in their first-load JS
+ * (that was costing mobile LCP). The hidden state only applies once the
+ * script has run (`.rv-armed`), so no-JS and reduced-motion readers always
+ * see the content.
  */
 export function Reveal({
   children,
@@ -20,16 +18,31 @@ export function Reveal({
   children: ReactNode;
   delay?: number;
 }) {
-  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    // Already on screen at load: leave it alone rather than flash it.
+    if (r.top < window.innerHeight * 0.88) return;
+    el.classList.add("rv-armed");
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        el.classList.add("rv-in");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ delay, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div ref={ref} className="rv" style={delay ? { transitionDelay: `${delay}s` } : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }

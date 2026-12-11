@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { useEffect, useRef } from "react";
 import type { Chip } from "@/content/services";
 
 /**
@@ -9,43 +9,37 @@ import type { Chip } from "@/content/services";
  * entry the problem lands first, the perforation draws, then the fix slides
  * in from behind the tear, so it reads like the order being filled.
  *
+ * Motion is CSS (see `.stub-armed` in globals.css), armed only once the
+ * script runs, so no-JS and reduced-motion readers see the finished stub.
+ *
  * Every stat carries its source link. A service with no sourced stat gets
  * no stub at all; we never print an unsourced number.
  */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-const problemV: Variants = {
-  hidden: { opacity: 0, y: 10 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-const perfV: Variants = {
-  hidden: { scaleY: 0, scaleX: 0 },
-  shown: {
-    scaleY: 1,
-    scaleX: 1,
-    transition: { delay: 0.35, duration: 0.35, ease: EASE },
-  },
-};
-const fixV: Variants = {
-  hidden: { opacity: 0, x: -8 },
-  shown: {
-    opacity: 1,
-    x: 0,
-    transition: { delay: 0.6, duration: 0.6, ease: EASE },
-  },
-};
-
 export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLLIElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    el.classList.add("stub-armed");
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        el.classList.add("stub-in");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <motion.li
-      className="stub"
-      initial={reduce ? false : "hidden"}
-      whileInView="shown"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-    >
-      <motion.div variants={problemV} className="stub-half">
+    <li ref={ref} className="stub">
+      <div className="stub-half">
         <p className="stub-label">
           <span>We spotted</span>
           <span aria-hidden="true">No. {String(index + 1).padStart(3, "0")}</span>
@@ -61,17 +55,17 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
         >
           {chip.source.label} <span aria-hidden="true">↗</span>
         </a>
-      </motion.div>
+      </div>
 
-      <motion.div variants={perfV} aria-hidden="true" className="stub-perf" />
+      <div aria-hidden="true" className="stub-perf" />
 
-      <motion.div variants={fixV} className="stub-half stub-fix">
+      <div className="stub-half stub-fix">
         <p className="stub-label">
           <span>So we built</span>
         </p>
         <p className="stub-fix-text">{chip.fix}</p>
-      </motion.div>
-    </motion.li>
+      </div>
+    </li>
   );
 }
 
