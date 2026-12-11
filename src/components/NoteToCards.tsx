@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICES } from "@/content/services";
 import { afterIdle } from "@/lib/afterIdle";
-import { VERA } from "@/lib/veraMedia";
+import { PORTRAIT_QUERY, VERA } from "@/lib/veraMedia";
 
 // On the receptionist page the cards hand off to everything else we build.
 const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
@@ -34,6 +34,8 @@ const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
  */
 
 const SEQ = VERA.sequence;
+/** --color-ink-950: what the hero clip sits on. */
+const INK_950 = "#050506";
 /** Scroll length of the pinned sequence, in viewports. Shorter with no flight. */
 const PIN_VIEWPORTS = SEQ ? 1.2 : 0.8;
 /** Fraction of the pin owned by the paper flight; the rest is the cards.
@@ -41,10 +43,8 @@ const PIN_VIEWPORTS = SEQ ? 1.2 : 0.8;
 const FLIGHT_END = SEQ ? 0.62 : 0.18;
 /** Frame files, 24fps from the 5s render (none when the look has no sequence). */
 const FRAME_COUNT = SEQ?.count ?? 0;
-const frameSrc = (i: number) =>
-  `${SEQ?.dir}/f${String(i + 1).padStart(3, "0")}.jpg`;
-/** Same crop origin as `.hero-clip`, so the canvas matches the video crop. */
-const CROP_X = VERA.cropX;
+const frameSrc = (dir: string | undefined, i: number) =>
+  `${dir}/f${String(i + 1).padStart(3, "0")}.jpg`;
 
 export function NoteToCards() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -64,6 +64,12 @@ export function NoteToCards() {
 
     const ctx2d = canvas.getContext("2d");
     if (!ctx2d) return;
+
+    // Same cut and crop origin as the hero clips (see .rh-hero), so frame 0
+    // lands exactly on the hero's last frame.
+    const portrait = Boolean(SEQ?.portraitDir) && window.matchMedia(PORTRAIT_QUERY).matches;
+    const dir = portrait ? SEQ?.portraitDir : SEQ?.dir;
+    const CROP_X = portrait ? 0.5 : VERA.cropX;
 
     // ---- Frame sequence ------------------------------------------------
     const frames: (HTMLImageElement | null)[] = Array(FRAME_COUNT).fill(null);
@@ -86,7 +92,14 @@ export function NoteToCards() {
       const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const dw = img.naturalWidth * s;
       const dh = img.naturalHeight * s;
+      // Painted the way the hero clip is shown (92% over ink-950), so the
+      // hand-over from the hero has no brightness step.
+      ctx2d.globalAlpha = 1;
+      ctx2d.fillStyle = INK_950;
+      ctx2d.fillRect(0, 0, cw, ch);
+      ctx2d.globalAlpha = 0.92;
       ctx2d.drawImage(img, (cw - dw) * CROP_X, (ch - dh) / 2, dw, dh);
+      ctx2d.globalAlpha = 1;
       lastPainted = use;
     };
 
@@ -111,7 +124,7 @@ export function NoteToCards() {
     // fold, and `paint` already falls back to the nearest loaded frame.
     const load = (i: number) => {
       const img = new Image();
-      img.src = frameSrc(i);
+      img.src = frameSrc(dir, i);
       // When a frame lands at or below the current target, repaint so the
       // visible frame catches up.
       img.onload = () => {
@@ -134,6 +147,7 @@ export function NoteToCards() {
     // ---- Scroll choreography -------------------------------------------
     const ctx = gsap.context(() => {
       const shade = root.querySelector("[data-shade]");
+      const vignette = root.querySelector<HTMLElement>("[data-vignette]");
       const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
       const heading = root.querySelector("[data-heading]");
       // Lives in the hero, outside this context's scope — element refs
@@ -177,7 +191,11 @@ export function NoteToCards() {
           // the "two videos" bug. At pin start the canvas exactly overlays the
           // hero and frame 0 is identical, so appearing is invisible.
           onToggle: (self) => {
-            canvas.style.opacity = self.isActive && FRAME_COUNT ? "1" : "0";
+            const on = self.isActive && FRAME_COUNT;
+            // Same 92% and vignette as the hero clips, so taking over
+            // from the hero is invisible (no brightness step).
+            canvas.style.opacity = on ? "1" : "0";
+            if (vignette) vignette.style.opacity = on ? "1" : "0";
           },
           onUpdate: (self) => {
             if (!FRAME_COUNT) return;
@@ -260,6 +278,13 @@ export function NoteToCards() {
         aria-hidden="true"
         style={{ opacity: 0 }}
         className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+      />
+
+      <div
+        data-vignette
+        aria-hidden="true"
+        style={{ opacity: 0 }}
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,5,6,0.85)_100%)]"
       />
 
       {/* Covers the paper-filled final frame before the cards enter. */}

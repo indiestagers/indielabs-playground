@@ -2132,3 +2132,9 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 }
 .plan-tear::before { left: calc(-1 * var(--pad) - 10px); clip-path: inset(0 0 0 50%); }
 .plan-tear::after { right: calc(-1 * var(--pad) - 10px); clip-path: inset(0 50% 0 0); }
+
+/* Receptionist hero: the robot sits left of centre in the 16:9 clips, so the
+   crop follows VERA.cropX; portrait screens get the 9:16 cut, centred. The
+   NoteToCards canvas uses the same origins, so its frame 0 lines up. */
+.rh-hero { --hero-x: var(--rh-x, 52%); }
+@media (max-aspect-ratio: 4/5) { .rh-hero { --hero-x: 50%; } }

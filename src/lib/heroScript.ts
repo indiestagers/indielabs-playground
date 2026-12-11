@@ -49,8 +49,8 @@ export const SCRIPT_ENDS_AT =
   last.at + last.text.split(" ").length * WORD_STAGGER + 0.6;
 
 /**
- * When clip A cuts to clip B, if the `ended` event never fires. Clip A is
- * 6.04s; the backstop sits just past that so a stalled event can't strand the
- * hero on the phone call forever.
+ * When clip A cuts to clip B, if the `ended` event never fires. Clip A (the
+ * robot, 2026-12-11) is 5.0s; the backstop sits just past that so a stalled
+ * event can't strand the hero on the phone call forever.
  */
-export const FALLBACK_CUT_AT_MS = 6200;
+export const FALLBACK_CUT_AT_MS = 5200;

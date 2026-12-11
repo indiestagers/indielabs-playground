@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { AVATAR } from "@/lib/avatar";
 import { BEATS, FALLBACK_CUT_AT_MS, WORD_STAGGER } from "@/lib/heroScript";
+import { PORTRAIT_QUERY } from "@/lib/veraMedia";
 
 /**
  * Hero: the receptionist finishes a call, hangs up, and turns to camera.
@@ -47,6 +48,10 @@ type Props = {
   toCameraLoops?: boolean;
   /** Poster frame. Also the LCP image while clip A buffers. */
   posterSrc?: string;
+  /** 9:16 clips and poster for portrait screens. */
+  portrait?: { pickup: string; turn: string; poster: string };
+  /** Horizontal crop origin (0–1) for landscape screens; portrait centres. */
+  cropX?: number;
   /**
    * Whether the clips carry an audio track. The current renders are silent
    * (Veo Lite outputs no audio; the ElevenLabs VO gets muxed in later), and
@@ -61,6 +66,8 @@ export function ReceptionHero({
   toCameraClipSrc,
   toCameraLoops = false,
   posterSrc,
+  portrait,
+  cropX = 0.52,
   hasAudio = true,
 }: Props) {
   const reduceMotion = useReducedMotion();
@@ -93,6 +100,17 @@ export function ReceptionHero({
       el?.removeEventListener("playing", go);
     };
   }, [t0]);
+
+  // The poster stays until clip A has really drawn frames: a refused autoplay
+  // or a slow network leaves the still up instead of a black hero.
+  const [aLive, setALive] = useState(false);
+  useEffect(() => {
+    const el = callRef.current;
+    if (!el) return;
+    const on = () => setALive(true);
+    el.addEventListener("playing", on, { once: true });
+    return () => el.removeEventListener("playing", on);
+  }, []);
 
   const cut = useCallback(() => {
     setPhase((p) => (p === "call" ? "toCamera" : p));
@@ -164,15 +182,35 @@ export function ReceptionHero({
     /* Sticky, z-0: the hero holds the viewport while <main> (z-10) scrolls over
         it. This is what makes the scene continuous — the frame physically never
         moves, so it cannot duplicate at the section seam. */
-    <section className="sticky top-0 z-0 min-h-[100svh] w-full overflow-hidden bg-ink-950">
+    <section
+      className="rh-hero sticky top-0 z-0 min-h-[100svh] w-full overflow-hidden bg-ink-950"
+      style={{ ["--rh-x" as string]: `${Math.round(cropX * 100)}%` }}
+    >
       {/* ---- Her ---------------------------------------------------- */}
       <div className="absolute inset-0">
         {hasVideo ? (
           <>
+            {/* The LCP image: clip A's first frame, art-directed for
+                portrait. Hidden the moment clip A is actually playing, so
+                it never shows through the A-to-B crossfade. */}
+            {posterSrc && (
+              <picture>
+                {portrait && <source media={PORTRAIT_QUERY} srcSet={portrait.poster} />}
+                <img
+                  src={posterSrc}
+                  alt=""
+                  aria-hidden="true"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="hero-clip absolute inset-0 h-full w-full object-cover"
+                  style={{ opacity: aLive ? 0 : 0.92 }}
+                />
+              </picture>
+            )}
             <ClipLayer
               ref={callRef}
               src={callClipSrc}
-              poster={posterSrc}
+              srcPortrait={portrait?.pickup}
               visible={phase === "call"}
               loop={false}
               onEnded={cut}
@@ -180,6 +218,7 @@ export function ReceptionHero({
             <ClipLayer
               ref={cameraRef}
               src={toCameraClipSrc}
+              srcPortrait={portrait?.turn}
               visible={phase === "toCamera"}
               // Holds its last frame instead of looping. A loop would restart
               // her line under the note's flight, and the note needs one
@@ -336,7 +375,7 @@ export function ReceptionHero({
 function ClipLayer({
   ref,
   src,
-  poster,
+  srcPortrait,
   visible,
   loop,
   freezeOnEnd,
@@ -344,7 +383,8 @@ function ClipLayer({
 }: {
   ref: React.RefObject<HTMLVideoElement | null>;
   src?: string;
-  poster?: string;
+  /** Used instead of `src` on portrait screens (decided when the clip arms). */
+  srcPortrait?: string;
   visible: boolean;
   loop: boolean;
   /** Pause on the final frame rather than resetting to black. */
@@ -363,11 +403,14 @@ function ClipLayer({
   // attached once the page has loaded and gone idle, so they never compete
   // with first paint. Until then the poster shows, which is the clip's own
   // first frame.
-  const [armed, setArmed] = useState(false);
+  const [armed, setArmed] = useState<string | undefined>(undefined);
   useEffect(() => {
     let cancel = () => {};
     const arm = () => {
-      cancel = afterIdle(() => setArmed(true), 1200);
+      cancel = afterIdle(() => {
+        const portrait = srcPortrait && window.matchMedia(PORTRAIT_QUERY).matches;
+        setArmed(portrait ? srcPortrait : src);
+      }, 1200);
     };
     if (document.readyState === "complete") arm();
     else window.addEventListener("load", arm, { once: true });
@@ -375,8 +418,8 @@ function ClipLayer({
       window.removeEventListener("load", arm);
       cancel();
     };
-  }, []);
-  const liveSrc = armed ? src : undefined;
+  }, [src, srcPortrait]);
+  const liveSrc = armed;
 
   useEffect(() => {
     const el = ref.current;
@@ -411,7 +454,6 @@ function ClipLayer({
       className="hero-clip absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out"
       style={{ opacity: visible ? 0.92 : 0 }}
       src={liveSrc}
-      poster={poster}
       muted
       loop={loop}
       onEnded={freezeOnEnd ? undefined : onEnded}

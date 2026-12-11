@@ -40,6 +40,8 @@ export default function AiReceptionistPage() {
         toCameraClipSrc={VERA.turn}
         toCameraLoops={VERA.turnLoops}
         posterSrc={VERA.poster}
+        portrait={VERA.portrait}
+        cropX={VERA.cropX}
         hasAudio={false}
       />
       <SmoothScroll />

@@ -15,14 +15,21 @@
  */
 
 export type FrameSequence = {
-  /** Folder under /public holding f001.jpg … */
+  /** Folder under /public holding f001.jpg … (16:9) */
   dir: string;
+  /** Same frames cut 9:16 around her, for portrait screens. */
+  portraitDir?: string;
   count: number;
 };
+
+/** Screens that get the 9:16 cut (phones, portrait tablets). */
+export const PORTRAIT_QUERY = "(max-aspect-ratio: 4/5)";
 
 export type VeraMedia = {
   /** Clip A: the call is answered. Plays once. */
   pickup: string;
+  /** 9:16 versions for PORTRAIT_QUERY screens (optional). */
+  portrait?: { pickup: string; turn: string; poster: string };
   /** Clip B: after the call. Holds its last frame, or loops if `turnLoops`. */
   turn: string;
   turnLoops: boolean;
@@ -36,12 +43,20 @@ export type VeraMedia = {
   homeThumb: string;
 };
 
+// IL-05: the photoreal robot (crew-video, 2026-12-11). A -> B (loop) -> C is
+// continuous. File names match the Video agent's delivery so a re-rendered A
+// can be dropped over the same files.
 export const VERA: VeraMedia = {
-  pickup: "/vera/call-3d.mp4",
-  turn: "/vera/to-camera-3d.mp4",
-  turnLoops: false,
-  poster: "/vera/poster-3d.webp",
-  sequence: { dir: "/vera/lift-v3", count: 121 },
-  cropX: 0.52,
+  pickup: "/vera/robot/robot-a-1280.mp4",
+  turn: "/vera/robot/robot-b-1280.mp4",
+  turnLoops: true,
+  poster: "/vera/robot/robot-a-poster.jpg",
+  portrait: {
+    pickup: "/vera/robot/robot-a-720x1280.mp4",
+    turn: "/vera/robot/robot-b-720x1280.mp4",
+    poster: "/vera/robot/robot-a-poster-720x1280.jpg",
+  },
+  sequence: { dir: "/vera/robot/lift-1280", portraitDir: "/vera/robot/lift-720x1280", count: 120 },
+  cropX: 0.42,
   homeThumb: "/office/night-800.webp",
 };
