@@ -44,7 +44,7 @@ export const SERVICES: Service[] = [
     kicker: "AI receptionist",
     headline: "A missed call can be a missed job.",
     accent: "Vera answers, day or night.",
-    action: "Talk to Vera now. She'll pick up.",
+    action: "Talk to Vera. She'll pick up.",
     summary:
       "Vera picks up in your business name, says she's an AI assistant, takes the details and books the visit. You get the job on paper.",
     includes: [
@@ -83,7 +83,7 @@ export const SERVICES: Service[] = [
     kicker: "Google Ads + Business Profile",
     headline: "You're paying for leads. Make sure they turn into jobs.",
     accent: "Every dollar accounted for.",
-    action: "Follow one search to a ringing phone",
+    action: "Watch a search become a call",
     summary:
       "We run your Google Ads and Business Profile, and the calls your ads bring in get answered and logged.",
     includes: [
@@ -122,7 +122,7 @@ export const SERVICES: Service[] = [
     kicker: "Leads + follow-up",
     headline: "The first business to reply usually wins the job.",
     accent: "Reply first, without living on your phone.",
-    action: "Watch leads chase themselves to booked",
+    action: "Watch leads chase themselves",
     summary:
       "Every call, form and ad lead lands in one list, and the texts and reminders go out on schedule until they book or say no.",
     includes: [
