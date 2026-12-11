@@ -96,29 +96,36 @@ function start(
     };
 
     // ---- keep place across resize ------------------------------------
-    let place: Place = null;
+    // The place is recorded continuously while reading and frozen the
+    // moment the width changes. Recording it at refresh time is too late:
+    // by then the browser has already reflowed at the new width and clamped
+    // the scroll, so it would "restore" to the wrong spot.
+    // Width is compared at each sample rather than trusted to the resize
+    // event: browsers (and rotation) can fire resize before innerWidth
+    // reports the new value, so the event alone misses the change.
+    let place: Place = savePlace();
     let lastW = window.innerWidth;
-    let resizing = false;
-    const onRefreshInit = () => {
-      if (resizing) place = savePlace();
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        // Width changed and refresh hasn't run yet: keep the frozen place.
+        if (window.innerWidth === lastW) place = savePlace();
+      });
     };
     const onRefresh = () => {
-      if (!resizing || !place) return;
+      if (window.innerWidth === lastW || !place) {
+        lastW = window.innerWidth;
+        return;
+      }
+      lastW = window.innerWidth;
       const r = place.el.getBoundingClientRect();
       jump(window.scrollY + r.top + r.height * place.frac);
-      place = null;
-      resizing = false;
+      place = savePlace();
     };
-    const onResize = () => {
-      // Mobile browsers fire resize when the URL bar hides; only a width
-      // change (or rotation) moves the layout.
-      if (window.innerWidth === lastW) return;
-      lastW = window.innerWidth;
-      resizing = true;
-    };
-    ScrollTrigger.addEventListener("refreshInit", onRefreshInit);
+    window.addEventListener("scroll", onScroll, { passive: true });
     ScrollTrigger.addEventListener("refresh", onRefresh);
-    window.addEventListener("resize", onResize, { passive: true });
 
     // ---- deep links land after the pins exist -------------------------
     const hash = decodeURIComponent(window.location.hash.slice(1));
@@ -136,9 +143,9 @@ function start(
 
     return () => {
       window.clearTimeout(hashTimer);
-      ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
     };

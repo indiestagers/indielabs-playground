@@ -64,6 +64,7 @@ export function AdAuction() {
 
       // 1 → 2: auction bars race; "You" ends on top despite a lower bid.
       swap(1);
+      tl.to(panes[0], { autoAlpha: 0, duration: 0.15 }, 0.85);
       tl.to(panes[1], { autoAlpha: 1, duration: 0.2 }, 1);
       bars.forEach((b, i) => {
         tl.to(b, { scaleX: Number(b.dataset.rank), duration: 0.55, ease: "power3.out" }, 1.15 + i * 0.04);

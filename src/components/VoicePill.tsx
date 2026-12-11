@@ -96,7 +96,7 @@ export function VoicePill({ waitForHero = false }: Props) {
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 96 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed right-5 bottom-5 z-50 md:right-8 md:bottom-8"
+          className="voice-pill fixed right-5 bottom-5 z-50 md:right-8 md:bottom-8"
         >
           <Link
             href="/ai-receptionist#studio"
