@@ -67,9 +67,8 @@ export function VoiceStudio() {
               aria-selected={selected}
               disabled={unavailable}
               onClick={() => onPick(p)}
-              // Never put the status in `title` alone — it wins the accessible
-              // name computation and screen readers lose the persona entirely.
-              aria-label={unavailable ? `${p.name} — coming soon` : p.name}
+              // No aria-label: the visible text ("Name, SOON") is the name, so
+              // voice-control users can say what they see.
               className={`pill border transition-colors ${
                 selected
                   ? "border-signal-500 bg-signal-500 text-[#100b00]"
@@ -81,7 +80,7 @@ export function VoiceStudio() {
               {p.name}
               {unavailable ? (
                 <span className="text-[0.625rem] tracking-wider opacity-70">
-                  SOON
+                  <span className="sr-only">, </span>SOON
                 </span>
               ) : null}
             </button>

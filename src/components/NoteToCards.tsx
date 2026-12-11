@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICES } from "@/content/services";
+import { afterIdle } from "@/lib/afterIdle";
 
 // On the receptionist page the cards hand off to everything else we build.
 const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
@@ -101,7 +102,11 @@ export function NoteToCards() {
     size();
     window.addEventListener("resize", size);
 
-    for (let i = 0; i < FRAME_COUNT; i++) {
+    // Frame 0 now; the other 120 (~3 MB) only after the page has loaded and
+    // gone idle. Fetching them all on mount competed with the hero for
+    // bandwidth and cost ~1 s of mobile LCP. The scrub starts well below the
+    // fold, and `paint` already falls back to the nearest loaded frame.
+    const load = (i: number) => {
       const img = new Image();
       img.src = frameSrc(i);
       // When a frame lands at or below the current target, repaint so the
@@ -110,7 +115,16 @@ export function NoteToCards() {
         if (i <= currentIdx) repaint();
       };
       frames[i] = img;
-    }
+    };
+    load(0);
+    let cancelIdle = () => {};
+    const loadRest = () => {
+      cancelIdle = afterIdle(() => {
+        for (let i = 1; i < FRAME_COUNT; i++) load(i);
+      });
+    };
+    if (document.readyState === "complete") loadRest();
+    else window.addEventListener("load", loadRest, { once: true });
 
     // ---- Scroll choreography -------------------------------------------
     const ctx = gsap.context(() => {
@@ -210,6 +224,8 @@ export function NoteToCards() {
 
     return () => {
       window.removeEventListener("resize", size);
+      window.removeEventListener("load", loadRest);
+      cancelIdle();
       ctx.revert();
     };
   }, []);

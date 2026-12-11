@@ -123,8 +123,10 @@ export function RobotHero({ videoSrc, posterSrc }: Props) {
         className="pointer-events-none absolute inset-x-0 top-[42%] flex -translate-y-1/2 justify-center"
       >
         <motion.span
-          initial={reduceMotion ? false : { opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
+          // Settles by scale only. Fading it in from 0 made this 7% ghost
+          // word the page's LCP, ~1.6 s late on mobile.
+          initial={reduceMotion ? false : { scale: 1.06 }}
+          animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
           className="occluded-word text-ink-100/[0.07] select-none whitespace-nowrap"
         >
