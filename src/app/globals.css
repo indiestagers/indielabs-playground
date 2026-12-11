@@ -174,8 +174,12 @@ main > footer {
 /* v2 master: she sits near centre (x 41–60%), so a centred crop keeps her
    in frame at every viewport — the old 76% right-bias was for the brunette
    composition and would now push her off the left edge on phones. */
-.hero-clip {
-  object-position: 52% center;
+.hero-clip, .hero-clip-video {
+  object-position: var(--hero-x, 52%) center;
+}
+/* Phones crop the 16:9 frame hard: slide it so the lamp, not the wall, fills the top. */
+@media (max-width: 767px) {
+  .home-hero { --hero-x: 66%; }
 }
 
 /* Film grain. Reference sites all carry a subtle texture — without it,
@@ -286,6 +290,7 @@ html {
 }
 
 .site-header {
+  isolation: isolate;
   transition:
     background-color 0.3s var(--ease-out-expo),
     border-color 0.3s var(--ease-out-expo);
@@ -303,11 +308,11 @@ html {
   padding: 0.5rem 0.75rem;
   border-radius: 999px;
   font-size: 0.8125rem;
-  color: var(--color-ink-300);
+  color: var(--color-ink-100);
   transition: color 0.2s;
 }
 .nav-link:hover {
-  color: var(--color-ink-100);
+  color: #fff;
 }
 .nav-link[aria-current="page"] {
   color: var(--color-signal-500);
@@ -2020,3 +2025,16 @@ html.menu-open .voice-pill { display: none; }
   background: var(--color-ink-950);
   text-shadow: none;
 }
+
+/* Top scrim: keeps the nav readable over any backdrop (hero photo, night
+   shift) before the solid scrolled bar takes over. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -3rem 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(8 8 8 / 0.72), rgb(8 8 8 / 0.35) 55%, transparent);
+  transition: opacity 0.3s var(--ease-out-expo);
+}
+.site-header[data-scrolled]::before { opacity: 0; }

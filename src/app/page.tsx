@@ -44,7 +44,7 @@ export default function Home() {
           />
           <div className="page px-5 pt-[calc(var(--header-h)+4rem)] pb-14 md:px-10 md:pb-20">
             <p className="eyebrow mb-6">{HERO.eyebrow}</p>
-            <h1 className="h-display max-w-6xl text-[clamp(2.75rem,7.5vw,7.5rem)]">
+            <h1 className="h-display max-w-6xl text-[clamp(2.4rem,5.6vw,5.75rem)] lg:max-w-[54%]">
               {HERO.title}
               <span className="block accent-line font-normal text-signal-500">
                 {HERO.accent}

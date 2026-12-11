@@ -25,7 +25,7 @@ export const HERO = {
   eyebrow: "Indielabs · For local service businesses",
   title: "Your phone rings at 2:47 AM. Somebody answers.",
   accent: "Even when you're asleep.",
-  sub: "We set up the systems that answer your calls, follow up your leads and book the job while you run the business. Pay once and own it, or let us run it month to month.",
+  sub: "Vera answers the call, books the job and texts you the details. Your ads, follow-up and website run the same way. Pay once and own it, or let us run it month to month.",
   disclosure: "Vera is an AI assistant, and she tells callers so.",
 };
 
