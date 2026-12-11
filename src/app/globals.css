@@ -1901,7 +1901,7 @@ html.menu-open .voice-pill { display: none; }
 .wo-torn .wo-top { margin-bottom: 6px; border-radius: 3px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3px), 94% 100%, 86% calc(100% - 4px), 77% 100%, 69% calc(100% - 2px), 58% 100%, 49% calc(100% - 5px), 41% 100%, 32% calc(100% - 2px), 24% 100%, 15% calc(100% - 4px), 7% 100%, 0 calc(100% - 3px)); }
 
 /* Dawn section */
-.booked { position: relative; padding: 6rem 0 7rem; border-top: 1px solid var(--color-ink-800); overflow: hidden; }
+.booked { position: relative; padding: 4.5rem 0 5.5rem; border-top: 1px solid var(--color-ink-800); overflow: hidden; }
 .booked::before {
   content: "";
   position: absolute;
@@ -1952,4 +1952,12 @@ html.menu-open .voice-pill { display: none; }
 @media (max-width: 767px) {
   body:has(.voice-pill) footer { padding-bottom: 5.5rem; }
   body:has(.voice-pill) main section:last-of-type { scroll-margin-bottom: 5.5rem; }
+}
+
+@media (max-width: 767px) {
+  .voice-pill { transition: translate 0.35s var(--ease-out-expo), opacity 0.35s ease; }
+  .voice-pill[data-moving] { translate: 0 160%; opacity: 0; pointer-events: none; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .voice-pill[data-moving] { translate: none; }
 }

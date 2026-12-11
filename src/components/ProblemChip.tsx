@@ -82,7 +82,7 @@ export function ProblemSection({
   if (chips.length === 0) return null;
   return (
     <section aria-labelledby="spotted-title" className="border-t border-ink-800">
-      <div className="page px-5 py-20 md:px-10 md:py-28">
+      <div className="page px-5 py-16 md:px-10 md:py-24">
         <div className="mb-12 grid gap-6 md:mb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
           <div>
             <p className="eyebrow mb-5">{eyebrow}</p>

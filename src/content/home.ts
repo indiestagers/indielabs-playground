@@ -149,7 +149,7 @@ export const ABOUT = {
   ],
   principles: [
     { k: "Yours to keep", v: "Hand-over builds go in accounts in your name. A website is yours either way, code and domain." },
-    { k: "Real voice, real limits", v: "Vera knows when to hand a call to a human, and does." },
+    { k: "Real voice, real limits", v: "Vera hands off the calls you tell her to, and says she is an AI assistant." },
     { k: "Proof first", v: "Talk to the receptionist yourself before you pay a cent." },
   ],
 };

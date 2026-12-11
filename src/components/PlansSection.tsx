@@ -116,7 +116,7 @@ export function ModeSwitch({ id }: { id: string }) {
 export function PlansSection() {
   return (
     <section id="plans" aria-labelledby="plans-title" className="plans border-t border-ink-800">
-      <div className="page px-5 py-24 md:px-10 md:py-36">
+      <div className="page px-5 py-20 md:px-10 md:py-28">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-end">
           <div>
             <p className="eyebrow mb-6">Plans</p>

@@ -30,7 +30,7 @@ const QA = [
 export function Objections() {
   return (
     <section aria-labelledby="objections-title" className="border-t border-ink-800">
-      <div className="page grid gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.3fr]">
+      <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <p className="eyebrow mb-6">Before you ask</p>
           <h2 id="objections-title" className="h-display text-4xl md:text-5xl">

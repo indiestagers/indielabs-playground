@@ -43,6 +43,21 @@ const OPEN_DELAY = 0.55;
 export function VoicePill({ waitForHero = false }: Props) {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
+  // Phones: step aside while the page is moving so it never sits on text.
+  const [moving, setMoving] = useState(false);
+  useEffect(() => {
+    let t = 0;
+    const onScroll = () => {
+      setMoving(true);
+      window.clearTimeout(t);
+      t = window.setTimeout(() => setMoving(false), 650);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(t);
+    };
+  }, []);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -97,11 +112,12 @@ export function VoicePill({ waitForHero = false }: Props) {
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 96 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="voice-pill fixed right-5 bottom-5 z-50 md:right-8 md:bottom-8"
+          data-moving={moving ? "" : undefined}
         >
           <Link
             href="/ai-receptionist#studio"
             aria-label={`Talk to ${AVATAR.name} — live voice agent in your browser`}
-            className="group flex items-center gap-3.5 rounded-full border border-ink-700 bg-ink-900/85 py-3 pr-3 pl-3 backdrop-blur-md transition-colors hover:border-signal-500/60 md:py-3.5"
+            className="group flex items-center gap-3.5 rounded-full border border-ink-700 bg-ink-900 py-3 pr-3 pl-3 transition-colors hover:border-signal-500/60 md:py-3.5"
           >
             <RingingHandset reduceMotion={Boolean(reduceMotion)} />
 

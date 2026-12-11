@@ -79,7 +79,7 @@ export default function Home() {
 
         {/* ---- About ---------------------------------------------- */}
         <section aria-labelledby="about-title" className="border-t border-ink-800">
-          <div className="page grid gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-[1.1fr_1fr]">
+          <div className="page grid gap-14 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1.1fr_1fr]">
             <Reveal>
               <p className="eyebrow mb-6">{ABOUT.eyebrow}</p>
               <h2 id="about-title" className="h-display text-4xl md:text-6xl">
@@ -106,7 +106,7 @@ export default function Home() {
 
         {/* ---- Services index ------------------------------------ */}
         <section id="services" aria-labelledby="services-title" className="border-t border-ink-800">
-          <div className="page px-5 py-24 md:px-10 md:py-36">
+          <div className="page px-5 py-16 md:px-10 md:py-24">
             <p className="eyebrow mb-6">What we build</p>
             <h2 id="services-title" className="h-display max-w-4xl text-4xl md:text-6xl">
               Five things.
@@ -115,7 +115,7 @@ export default function Home() {
                 We&apos;ll tell you if one won&apos;t pay off.
               </span>
             </h2>
-            <div className="mt-14">
+            <div className="mt-10">
               <ServicesIndex services={SERVICES} />
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function Home() {
 
         {/* ---- Closing --------------------------------------------- */}
         <section className="border-t border-ink-800">
-          <div className="page px-5 py-28 text-center md:px-10 md:py-40">
+          <div className="page px-5 py-20 text-center md:px-10 md:py-28">
             <p className="eyebrow mb-8">Before you decide anything</p>
             <h2 className="h-display mx-auto max-w-4xl text-5xl md:text-7xl">
               Tonight, your phone will ring after hours.
