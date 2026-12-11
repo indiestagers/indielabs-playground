@@ -56,7 +56,7 @@ export default function AiReceptionistPage() {
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.04em] text-ink-100 md:text-6xl">
-                The call you miss is the job your competitor books.
+                A missed call can be a missed job.
               </h2>
             </Reveal>
             <Reveal delay={0.16}>

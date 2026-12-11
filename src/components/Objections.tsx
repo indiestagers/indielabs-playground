@@ -11,11 +11,11 @@ const QA = [
   },
   {
     q: "Who owns what?",
-    a: "Buy it outright and the accounts, domain and number are in your name. Your website is yours either way, code and domain.",
+    a: "Your website is yours either way, code and domain. Who holds which accounts depends on the plan, and it is written into your agreement.",
   },
   {
     q: "What if Vera gets stuck?",
-    a: "She takes a message and texts you straight away. She doesn't guess at prices or make promises for you.",
+    a: "She takes a message and texts it to you. She doesn't guess at prices or make promises for you.",
   },
   {
     q: "What if it doesn't work for us?",

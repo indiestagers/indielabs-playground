@@ -22,7 +22,7 @@
 
 export const AVATAR = {
   name: "Vera",
-  title: "Front desk, after hours",
+  title: "AI assistant, front desk, after hours",
 
   /**
    * The reveal, spoken to camera at the end of clip B. Kept here so the VO

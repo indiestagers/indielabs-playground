@@ -30,6 +30,13 @@ const fmt = (min: number) => {
   return { hm: `${h}:${mm}`, ap: h24 < 12 ? "AM" : "PM" };
 };
 
+/** Clock knots: [timeline position, minutes]. See the onUpdate comment. */
+const KNOTS: [number, number][] = SHIFT.flatMap((sc, i): [number, number][] =>
+  sc.card.kind === "stub"
+    ? [[i + 0.12, sc.at], [i + 0.88, sc.at]]
+    : [[i + 0.5, sc.at]],
+);
+
 function Card({ scene }: { scene: ShiftScene }) {
   const c = scene.card;
   switch (c.kind) {
@@ -122,8 +129,8 @@ function Office() {
             layer inside a fixed-ratio frame; next/image's wrapper fights it. */}
         <img
           className="office-img"
-          src="/office/empty-1600.webp"
-          srcSet="/office/empty-1000.webp 1000w, /office/empty-1600.webp 1600w, /office/empty-1920.webp 1920w"
+          src="/office/night-1280.webp"
+          srcSet="/office/night-800.webp 800w, /office/night-1280.webp 1280w"
           sizes="(max-width: 767px) 200vw, 100vw"
           alt=""
           loading="lazy"
@@ -212,19 +219,19 @@ export function NightShift() {
               animation: tl,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
-                // Clock: interpolate between scene times at each scene's midpoint.
-                const t = self.progress * n - 0.5;
-                const i = Math.max(0, Math.min(n - 2, Math.floor(t)));
-                const f = Math.max(0, Math.min(1, t - i));
-                const activeNow = Math.min(n - 1, Math.floor(self.progress * n));
-                // The clock stops while Vera takes the 2:47 call.
-                const min = SHIFT[activeNow].card.kind === "stub"
-                  ? SHIFT[activeNow].at
-                  : t <= 0
-                    ? SHIFT[0].at
-                    : t >= n - 1
-                      ? SHIFT[n - 1].at
-                      : SHIFT[i].at + (SHIFT[i + 1].at - SHIFT[i].at) * f;
+                // Clock: one continuous curve through knots at each scene's
+                // midpoint. The work-order scene gets two knots at the same
+                // time, so the clock rests on 2:47 while the stub plays and
+                // moves on smoothly after.
+                const t = self.progress * n;
+                let min = KNOTS[0][1];
+                for (let k = 0; k < KNOTS.length - 1; k++) {
+                  const [t0, m0] = KNOTS[k];
+                  const [t1, m1] = KNOTS[k + 1];
+                  if (t >= t1) { min = m1; continue; }
+                  if (t > t0) min = m0 + (m1 - m0) * ((t - t0) / (t1 - t0));
+                  break;
+                }
                 const { hm: h, ap: a } = fmt(min);
                 const label = h + a;
                 if (label !== lastLabel && hm && ap) {

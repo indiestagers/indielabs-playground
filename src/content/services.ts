@@ -40,7 +40,7 @@ export const SERVICES: Service[] = [
     nav: "Receptionist",
     name: "AI receptionist",
     kicker: "AI receptionist",
-    headline: "The call you miss is the job your competitor books.",
+    headline: "A missed call can be a missed job.",
     accent: "Vera answers, day or night.",
     summary:
       "Vera picks up in your business name, says she's an AI assistant, takes the details and books the visit. You get the job on paper.",
@@ -56,7 +56,7 @@ export const SERVICES: Service[] = [
         stat: "28%",
         problem: "of calls to businesses go unanswered, by CallRail’s average.",
         source: { label: "CallRail, 2025", url: "https://www.callrail.com/blog/missed-calls-costing-your-business" },
-        fix: "Vera answers every call, at any hour, in your business name.",
+        fix: "Vera answers at any hour, in your business name, and books the job.",
       },
       {
         stat: "69%",
@@ -117,7 +117,7 @@ export const SERVICES: Service[] = [
     name: "Leads + follow-up",
     kicker: "Leads + follow-up",
     headline: "The first business to reply usually wins the job.",
-    accent: "Be first, every time.",
+    accent: "Reply first, without living on your phone.",
     summary:
       "Every call, form and ad lead lands in one list, and the texts and reminders go out on schedule until they book or say no.",
     includes: [

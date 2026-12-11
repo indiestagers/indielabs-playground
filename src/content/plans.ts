@@ -64,7 +64,7 @@ export const PLANS: Plan[] = [
   {
     slug: "answer",
     name: "Answer",
-    line: "An AI receptionist that picks up every call.",
+    line: "An AI receptionist that picks up, day or night.",
     service: "ai-receptionist",
     price: {
       handover: {
@@ -78,7 +78,7 @@ export const PLANS: Plan[] = [
       },
     },
     includes: [
-      "Answers every call, 24/7",
+      "Answers calls 24/7, in your business name",
       "Sends emergencies straight to you or your on-call tech",
       "Texts back every missed call within a minute",
       "Logs each lead and texts you a summary after the call",

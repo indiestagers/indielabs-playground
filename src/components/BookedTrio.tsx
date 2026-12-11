@@ -19,9 +19,10 @@ export function BookedTrio() {
           </span>
         </h2>
         <p className="mt-5 max-w-md text-ink-400">
-          Each call and each booking, on paper with a timestamp. That&apos;s
-          the report waiting for you in the morning. Examples from three kinds
-          of business; every caller hears that Vera is an AI assistant.
+          Each call written up with a time, texted to you as it happens, so
+          the morning starts with a list instead of a voicemail box. These are
+          illustrations from three kinds of business; every caller hears that
+          Vera is an AI assistant.
         </p>
         <div className="booked-fan">
           {BOOKED.map((b, i) => (

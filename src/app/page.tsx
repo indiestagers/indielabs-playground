@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { HeroClip } from "@/components/HeroClip";
 import { Objections } from "@/components/Objections";
 import { BookedTrio } from "@/components/BookedTrio";
 import { NightShift } from "@/components/NightShift";
@@ -29,13 +30,14 @@ export default function Home() {
         {/* ---- Hero ------------------------------------------------ */}
         <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden">
           <Image
-            src="/office/empty-1920.jpg"
+            src="/office/night-1280.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
             className="hero-clip -z-10 object-cover opacity-55"
           />
+          <HeroClip />
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/20"

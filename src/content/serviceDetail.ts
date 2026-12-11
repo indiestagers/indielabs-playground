@@ -15,13 +15,13 @@ export const DETAIL: Record<string, ServiceDetail> = {
     pain: "You're on a roof, under a sink, or with a customer. The phone rings out, and plenty of callers never leave a message. After hours it's worse: that's when the emergencies come in.",
     steps: [
       { t: "We set Vera up in your name.", d: "Your services, your service area, your booking rules. She introduces herself as your AI assistant." },
-      { t: "She answers and books.", d: "Name, address, the problem, a slot held. Urgent calls go straight to the number you choose." },
-      { t: "You get the stub.", d: "Every call written up: who, what, when, booked or message taken. A summary waits for you each morning." },
+      { t: "She answers and books.", d: "Name, address, the problem, a slot held. You decide which calls count as urgent and where they go." },
+      { t: "You get the stub.", d: "Every call written up: who, what, when, booked or message taken. A text after each call, and a weekly report." },
     ],
     faq: [
       { q: "Does she sound like a robot?", a: "Talk to her in the studio below and judge. She sounds like a person having a normal conversation, and she still tells callers she's an AI assistant." },
       { q: "What about prices and quotes?", a: "She never invents numbers. She books the visit and leaves the quoting to you." },
-      { q: "What if a caller wants a human?", a: "She takes a message and texts you right away, or forwards the call to a number you pick. The exact handoff rules are set out in your agreement." },
+      { q: "What if a caller wants a human?", a: "She can take a message and text it to you, or pass the call to a number you pick. We set the handoff rules with you, and they are written into your agreement." },
     ],
   },
   ads: {
@@ -29,7 +29,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     steps: [
       { t: "We build the campaigns in your ad account.", d: "You own it. The ad budget goes on your own card, so you see every invoice from Google." },
       { t: "Paid calls get answered.", d: "Pair it with Vera and text-back so the clicks you paid for don't land in voicemail." },
-      { t: "One page a month.", d: "Spend, calls, bookings and cost per booked job. If a campaign doesn't pay, we cut it and show you why." },
+      { t: "One page a month.", d: "Spend, calls, bookings and, where calls can be tracked, cost per booked job. When a campaign isn't paying, we say so and suggest what to cut." },
     ],
     faq: [
       { q: "Do you mark up ad spend?", a: "No. You pay Google directly. Our fee is separate and quoted up front." },
@@ -40,7 +40,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
   crm: {
     pain: "A lead fills in your form at 9:41 PM. You reply at 8 AM. In between, they booked whoever answered first.",
     steps: [
-      { t: "A fast text back.", d: "Every form, missed call and ad lead gets a reply in your business name, usually within a minute." },
+      { t: "A fast text back.", d: "Forms, missed calls and ad leads get an automatic reply in your business name, within minutes rather than the next morning." },
       { t: "Quotes get chased.", d: "A short, polite follow-up on a schedule you approve, until they book or say no." },
       { t: "Reviews get asked for.", d: "After the job, happy customers get a request while they still remember your name." },
     ],
@@ -55,7 +55,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     steps: [
       { t: "Built around the call.", d: "Tap to call at the top, services in plain words, your service area obvious." },
       { t: "Tested on real phones.", d: "A mid-range Android, not just a designer's laptop. We show you the speed score." },
-      { t: "Yours.", d: "Domain, site and content in your name from day one." },
+      { t: "Yours.", d: "Your website, code and domain are yours. The details are in your agreement." },
     ],
     faq: [
       { q: "How long does it take?", a: "It depends on how ready your photos and words are. You get a date on the first call, before anything is signed." },
@@ -68,10 +68,10 @@ export const DETAIL: Record<string, ServiceDetail> = {
     steps: [
       { t: "Pick what you need.", d: "A morning inbox summary, answers from your own documents, review replies, drafts for posts. Each one quoted before we start." },
       { t: "Wired into what you already use.", d: "Email, calendar, files. No new dashboard to learn." },
-      { t: "You approve anything a customer sees.", d: "Drafts wait for your tap. Nothing goes to a customer without your rules." },
+      { t: "You set the rules for anything a customer sees.", d: "Customer-facing drafts can wait for your approval. We agree on that with you before anything goes live." },
     ],
     faq: [
-      { q: "Is my data safe?", a: "Your documents stay in your accounts, and the access we set up is yours to revoke at any time." },
+      { q: "Where does my data go?", a: "We work from the accounts you already use, with access you can revoke. How your data is handled is set out in your agreement." },
       { q: "What does it cost?", a: "Each automation is quoted before we start. No hourly meter." },
       { q: "What if it makes a mistake?", a: "Anything a customer sees starts as a draft. Internal summaries show where each answer came from." },
     ],

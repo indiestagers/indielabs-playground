@@ -35,7 +35,7 @@ export const SHIFT: ShiftScene[] = [
     service: "websites",
     href: "/websites",
     label: "Website",
-    line: "Your site loads before their thumb lifts. The call button is right at the top.",
+    line: "Someone finds your site on their phone. The call button is right at the top.",
     card: {
       kind: "site",
       url: "reyesplumbing.com",
@@ -60,7 +60,7 @@ export const SHIFT: ShiftScene[] = [
     service: "crm",
     href: "/crm",
     label: "Follow-up",
-    line: "The form gets a text back in about a minute, not tomorrow morning.",
+    line: "The form gets a text back tonight, not tomorrow morning.",
     card: {
       kind: "followup",
       lead: "Sam K. · website form",
@@ -82,7 +82,7 @@ export const SHIFT: ShiftScene[] = [
         "“Hi, I'm Vera, an AI assistant for Reyes Plumbing.”",
         "Burst pipe, water shut off",
         "Address taken",
-        "Tomorrow 7:30 AM slot held",
+        "Today 7:30 AM slot held",
       ],
       stamp: "Booked 2:47 AM",
     },
@@ -129,7 +129,7 @@ export const BOOKED = [
   {
     business: "Reyes Plumbing",
     no: "0247",
-    lines: ["Burst pipe, water shut off", "Tomorrow 7:30 AM slot held"],
+    lines: ["Burst pipe, water shut off", "Today 7:30 AM slot held"],
     stamp: "Booked 2:47 AM",
   },
   {
