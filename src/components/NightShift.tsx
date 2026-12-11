@@ -250,12 +250,16 @@ export function NightShift() {
       <h2 id="shift-title" className="sr-only">
         The night shift: what happens after you close
       </h2>
-      <ol className="sr-only">
+      <ol className="shift-sr">
         {SHIFT.map((s) => {
           const t = fmt(s.at);
           return (
             <li key={s.at}>
-              {t.hm} {t.ap}, {s.label}: {s.line}
+              {t.hm} {t.ap},{" "}
+              <Link href={s.href} className="shift-sr-link">
+                {s.label}
+              </Link>
+              : {s.line}
             </li>
           );
         })}

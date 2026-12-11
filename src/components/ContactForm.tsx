@@ -10,20 +10,22 @@ import { useState } from "react";
  * instead. A form that silently swallows submissions is worse than no form,
  * and on a lead-gen site it is the most expensive bug you can ship.
  *
- * When wiring an Apps Script endpoint, keep `text/plain` + `no-cors`: mobile
- * browsers strip an `application/json` content-type on no-cors requests,
- * which silently broke phone submissions on indiestagers.com until it was
- * changed. See _research/RESEARCH.md.
+ * Body stays `text/plain` so the request is "simple" (no preflight) and mobile
+ * browsers don't strip the content type (that broke phone submissions on
+ * indiestagers.com). The request is CORS mode, not no-cors: the receiver must
+ * answer with Access-Control-Allow-Origin (Apps Script web apps do) and a 2xx,
+ * otherwise the visitor sees the error and keeps what they typed.
  */
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 const MAILTO = "hello@indielabs.ai";
 
 const INTERESTS = [
-  "Voice agents",
-  "Q&A over my data",
-  "Email summarising",
-  "Content workflows",
+  "AI receptionist",
+  "Google Ads + Business Profile",
+  "Leads + follow-up",
+  "A website",
+  "A smaller automation",
   "Not sure yet",
 ];
 
@@ -54,15 +56,13 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      await fetch(ENDPOINT, {
+      const res = await fetch(ENDPOINT, {
         method: "POST",
-        mode: "no-cors",
         // Deliberately text/plain — see the note at the top of this file.
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data),
       });
-      // no-cors gives an opaque response, so a resolved promise is the only
-      // success signal available. Network failure still rejects and is caught.
+      if (!res.ok) throw new Error(`receiver answered ${res.status}`);
       setStatus("sent");
       form.reset();
     } catch (err) {

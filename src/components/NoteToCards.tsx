@@ -118,6 +118,8 @@ export function NoteToCards() {
     };
     load(0);
     let cancelIdle = () => {};
+    let alive = true;
+    let refresh = () => {};
     const loadRest = () => {
       cancelIdle = afterIdle(() => {
         for (let i = 1; i < FRAME_COUNT; i++) load(i);
@@ -213,7 +215,9 @@ export function NoteToCards() {
       // Re-measure once the page settles: ScrollTrigger caches start/end on
       // init, and fonts landing late (or a momentarily-zero viewport in
       // embedded panes) would give the pin no scroll length at all.
-      const refresh = () => ScrollTrigger.refresh();
+      refresh = () => {
+        if (alive) ScrollTrigger.refresh();
+      };
       document.fonts?.ready.then(refresh).catch(() => undefined);
       if (document.readyState === "complete") {
         requestAnimationFrame(refresh);
@@ -224,7 +228,9 @@ export function NoteToCards() {
 
     return () => {
       window.removeEventListener("resize", size);
+      alive = false;
       window.removeEventListener("load", loadRest);
+      window.removeEventListener("load", refresh);
       cancelIdle();
       ctx.revert();
     };

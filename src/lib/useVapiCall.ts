@@ -52,6 +52,8 @@ export function useVapiCall(publicKey: string | undefined) {
   const lineId = useRef(0);
   /** Guards against setState after unmount during the async SDK import. */
   const mounted = useRef(true);
+  // Bumped by every start/stop so an in-flight start can tell it was superseded.
+  const attemptRef = useRef(0);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -61,6 +63,7 @@ export function useVapiCall(publicKey: string | undefined) {
   }, []);
 
   const stop = useCallback(() => {
+    attemptRef.current++;
     clearTimer();
     try {
       vapiRef.current?.stop();
@@ -164,10 +167,15 @@ export function useVapiCall(publicKey: string | undefined) {
       setError(null);
       setTranscript([]);
       setState("connecting");
+      const attempt = ++attemptRef.current;
+      // Stop pressed, another start, or unmount while awaiting permission/SDK.
+      const cancelled = () => attempt !== attemptRef.current || !mounted.current;
 
       try {
         await ensureMic();
+        if (cancelled()) return;
         const client = await getClient();
+        if (cancelled()) return;
 
         clearTimer();
         timerRef.current = setTimeout(() => {
@@ -183,7 +191,16 @@ export function useVapiCall(publicKey: string | undefined) {
         }, CONNECT_TIMEOUT_MS);
 
         await client.start(assistantId);
+        if (cancelled()) {
+          clearTimer();
+          try {
+            client.stop();
+          } catch {
+            /* noop */
+          }
+        }
       } catch (e) {
+        if (cancelled()) return;
         console.warn("[vapi] could not start", e);
         clearTimer();
         try {

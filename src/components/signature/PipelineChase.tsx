@@ -24,7 +24,7 @@ const STEPS = [
   { k: "01 · In", t: "Leads arrive from everywhere: calls, forms, ads, your Google profile." },
   { k: "02 · Stall", t: "Most of them go quiet after the quote. Nobody has time to chase." },
   { k: "03 · Nudge", t: "Each one gets a follow-up on a schedule you approved. Friendly, short, sent from your number." },
-  { k: "04 · Done", t: "They book, or they say no. Either way, you know by morning." },
+  { k: "04 · Done", t: "They book, or they say no. Either way, you can see where each one stands." },
 ];
 
 export function PipelineChase() {

@@ -146,10 +146,10 @@ export const QUOTED: {
   service: string;
   from?: number;
 }[] = [
-  { name: "Lead pipeline and automatic follow-up", service: "crm" },
+  { name: "Customer inquiries and automatic follow-up", service: "crm" },
   { name: "Email summaries", service: "automations" },
   { name: "Answers from your own documents and data", service: "automations" },
-  { name: "Content workflows", service: "automations" },
+  { name: "Drafts for posts and newsletters", service: "automations" },
 ];
 
 export const QUOTED_TERMS = "Quoted after a 20-minute call.";

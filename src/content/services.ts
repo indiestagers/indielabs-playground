@@ -54,7 +54,7 @@ export const SERVICES: Service[] = [
     chips: [
       {
         stat: "28%",
-        problem: "of calls to businesses go unanswered, on average.",
+        problem: "of calls to businesses go unanswered, by CallRail’s average.",
         source: { label: "CallRail, 2025", url: "https://www.callrail.com/blog/missed-calls-costing-your-business" },
         fix: "Vera answers every call, at any hour, in your business name.",
       },
@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
     headline: "Ads that end in a phone call.",
     accent: "Not in a report you don't read.",
     summary:
-      "We run your Google Ads and Business Profile, and every click that turns into a call gets answered and logged.",
+      "We run your Google Ads and Business Profile, and the calls your ads bring in get answered and logged.",
     includes: [
       "Local Services or Search ads, set up and run",
       "Business Profile kept fresh: photos, posts, review replies",
@@ -92,9 +92,9 @@ export const SERVICES: Service[] = [
     chips: [
       {
         stat: "$1,127",
-        problem: "a month: what the typical Google Ads account spends on clicks that never turn into anything.",
+        problem: "a month in wasted clicks for the typical account, across 15,000 Google Ads accounts WordStream studied.",
         source: { label: "WordStream data, 2025, via PPC Land", url: "https://ppc.land/most-google-ads-accounts-waste-1-127-a-month-study-of-15k-accounts-finds/" },
-        fix: "We cut what doesn't bring calls, and log every call against the search that paid for it.",
+        fix: "We cut what doesn't bring calls, and tie each call we can track back to the search that paid for it.",
       },
       {
         stat: "2.7×",
@@ -115,8 +115,8 @@ export const SERVICES: Service[] = [
     href: "/crm",
     nav: "CRM",
     name: "Leads + follow-up",
-    kicker: "Lead pipeline + follow-up",
-    headline: "No lead goes cold.",
+    kicker: "Leads + follow-up",
+    headline: "Every lead gets a follow-up.",
     accent: "The follow-up happens without you.",
     summary:
       "Every call, form and ad lead lands in one list, and the texts and reminders go out on schedule until they book or say no.",
@@ -155,7 +155,7 @@ export const SERVICES: Service[] = [
     chips: [
       {
         stat: "97%",
-        problem: "of consumers read reviews for local businesses before choosing one.",
+        problem: "of consumers read online reviews for local businesses.",
         source: { label: "BrightLocal, 2026", url: "https://www.brightlocal.com/research/local-consumer-review-survey/" },
         fix: "So your site has to match the business they just read about, and load fast on a phone.",
       },

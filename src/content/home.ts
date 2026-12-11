@@ -63,7 +63,7 @@ export const SHIFT: ShiftScene[] = [
     card: {
       kind: "auction",
       query: "emergency plumber near me",
-      bid: "Your ad shows first",
+      bid: "Your ad shows up",
       outcome: "Tap to call → answered by Vera",
     },
   },

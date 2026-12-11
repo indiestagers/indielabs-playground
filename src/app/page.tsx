@@ -104,7 +104,7 @@ export default function Home() {
               Five things.
               <span className="accent-line font-normal text-signal-500">
                 {" "}
-                Each one pays for itself or we say so.
+                We'll tell you if one won't pay off.
               </span>
             </h2>
             <div className="mt-14">

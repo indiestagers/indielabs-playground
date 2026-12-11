@@ -67,9 +67,18 @@ export function SiteHeader() {
       }
     };
     window.addEventListener("keydown", onKey);
+    // The sheet is hidden by CSS at lg+; close it so focus and scroll lock go too.
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => {
+      if (!desktop.matches) return;
+      setOpenOn(null);
+      buttonRef.current?.blur();
+    };
+    desktop.addEventListener("change", onDesktop);
     return () => {
       root.classList.remove("menu-open");
       window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
     };
   }, [open]);
 
