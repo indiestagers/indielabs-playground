@@ -97,8 +97,11 @@ export function ServicesIndex({ services }: { services: Service[] }) {
               <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
               <span className="service-row-name">{s.name}</span>
               <span className="service-row-summary">{s.summary}</span>
-              <span aria-hidden="true" className="service-row-arrow">
-                →
+              <span className="svc-ticket">
+                <span className="svc-ticket-text">{s.action}</span>
+                <span aria-hidden="true" className="svc-ticket-arrow">
+                  →
+                </span>
               </span>
               <span aria-hidden="true" className="svc-inline">
                 <Demo slug={s.slug} />
