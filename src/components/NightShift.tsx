@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { WorkOrder } from "@/components/WorkOrder";
-import { afterIdle } from "@/lib/afterIdle";
+import { afterLoad, nextTask } from "@/lib/afterLoad";
+import { scrollLibs } from "@/lib/scrollLibs";
 import { useEffect, useRef } from "react";
 import { SHIFT, type ShiftScene } from "@/content/home";
 
@@ -124,7 +125,7 @@ function Card({ scene }: { scene: ShiftScene }) {
 function Office() {
   return (
     <div className="office">
-      <div className="office-frame">
+      <div className="office-frame" data-frame>
         {/* eslint-disable-next-line @next/next/no-img-element -- art-directed
             layer inside a fixed-ratio frame; next/image's wrapper fights it. */}
         <img
@@ -132,12 +133,30 @@ function Office() {
           src="/office/night-1280.webp"
           srcSet="/office/night-800.webp 800w, /office/night-1280.webp 1280w"
           sizes="(max-width: 767px) 200vw, 100vw"
+          width={1280}
+          height={720}
           alt=""
           loading="lazy"
           decoding="async"
         />
-        <i className="office-sky" />
-        <i className="office-lamp" />
+        {/* The same photo graded for dawn, cross-faded in by scroll. Fading a
+            pre-filtered copy is a compositor opacity change; animating the
+            filter itself repainted the whole photo every frame. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="office-img office-img-dawn"
+          src="/office/night-1280.webp"
+          srcSet="/office/night-800.webp 800w, /office/night-1280.webp 1280w"
+          sizes="(max-width: 767px) 200vw, 100vw"
+          width={1280}
+          height={720}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          data-dawn-img
+        />
+        <i className="office-sky" data-sky />
+        <i className="office-lamp" data-lamp />
         <i className="office-face" />
         <i className="office-phone" />
       </div>
@@ -156,9 +175,13 @@ export function NightShift() {
     let revert: (() => void) | undefined;
     let cancelled = false;
     // GSAP loads after first paint (keeps it out of the LCP path).
-    const cancelIdle = afterIdle(() => {
-      Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-        ([{ default: gsap }, { ScrollTrigger }]) => {
+    const ready = scrollLibs();
+    const cancelIdle = afterLoad(() => {
+      ready.then(
+        async ([{ default: gsap }, { ScrollTrigger }]) => {
+          // Setup runs in three short tasks (modules, timeline, pin) instead
+          // of one long one, so a reader already scrolling never waits on it.
+          await nextTask();
           if (cancelled) return;
           gsap.registerPlugin(ScrollTrigger);
 
@@ -168,6 +191,18 @@ export function NightShift() {
           const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", el);
           const n = scenes.length;
           let lastLabel = "";
+          let lastActive = -1;
+          let tl: gsap.core.Timeline | undefined;
+          // Scroll writes go to these few layers only, never to the section:
+          // a custom property on the section restyled its whole subtree on
+          // every frame of the pin. Opacity and transform stay on the
+          // compositor.
+          const q = (s: string) => el.querySelector<HTMLElement>(s);
+          const frame = q("[data-frame]");
+          const dawnImg = q("[data-dawn-img]");
+          const sky = q("[data-sky]");
+          const lamp = q("[data-lamp]");
+          const shiftDawn = q("[data-shift-dawn]");
 
           const ctx = gsap.context(() => {
             el.classList.add("is-live");
@@ -179,17 +214,18 @@ export function NightShift() {
             });
 
             // Timeline units: scene i owns [i, i + 1).
-            const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+            const t = gsap.timeline({ defaults: { ease: "power2.out" } });
+            tl = t;
             scenes.forEach((s, i) => {
               if (i > 0) {
-                tl.to(
+                t.to(
                   scenes[i - 1],
                   { autoAlpha: 0, y: -24, duration: 0.18, ease: "power2.in" },
                   i - 0.2,
                 );
-                tl.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i - 0.04);
+                t.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i - 0.04);
               }
-              tl.to(
+              t.to(
                 s.querySelectorAll("[data-step]"),
                 { autoAlpha: 1, y: 0, duration: 0.2 },
                 i + 0.3,
@@ -200,16 +236,21 @@ export function NightShift() {
                 gsap.set(lines, { clipPath: "inset(0 100% 0 0)" });
                 gsap.set(s.querySelector("[data-stamp]"), { autoAlpha: 0, scale: 1.8 });
                 lines.forEach((ln, k) =>
-                  tl.to(ln, { clipPath: "inset(0 0% 0 0)", duration: 0.1, ease: "steps(22)" }, i + 0.08 + k * 0.11),
+                  t.to(ln, { clipPath: "inset(0 0% 0 0)", duration: 0.1, ease: "steps(22)" }, i + 0.08 + k * 0.11),
                 );
                 const end = i + 0.08 + lines.length * 0.11;
-                tl.to(s.querySelector("[data-wo-top]"), { rotate: -2.5, y: -10, x: -4, duration: 0.08, ease: "power3.out" }, end + 0.02);
-                tl.to(s.querySelector("[data-stamp]"), { autoAlpha: 1, scale: 1, duration: 0.06, ease: "back.out(2)" }, end + 0.08);
+                t.to(s.querySelector("[data-wo-top]"), { rotate: -2.5, y: -10, x: -4, duration: 0.08, ease: "power3.out" }, end + 0.02);
+                t.to(s.querySelector("[data-stamp]"), { autoAlpha: 1, scale: 1, duration: 0.06, ease: "back.out(2)" }, end + 0.08);
               }
             });
             // Hold the last scene, then let it settle.
-            tl.to({}, { duration: 0.6 }, n - 0.6);
+            t.to({}, { duration: 0.6 }, n - 0.6);
+          }, el);
+          revert = () => ctx.revert();
 
+          await nextTask();
+          if (cancelled) return;
+          ctx.add(() => {
             ScrollTrigger.create({
               trigger: el,
               start: "top top",
@@ -239,21 +280,23 @@ export function NightShift() {
                   ap.textContent = a;
                   lastLabel = label;
                 }
-                el.style.setProperty("--p", self.progress.toFixed(4));
-                el.style.setProperty(
-                  "--dawn",
-                  String(Math.max(0, (self.progress - 0.6) / 0.4)),
-                );
-                const active = Math.min(n - 1, Math.floor(self.progress * n));
-                const kind = SHIFT[active].card.kind;
-                if (el.dataset.kind !== kind) el.dataset.kind = kind;
-                ticks.forEach((tk, k) =>
-                  tk.toggleAttribute("data-on", k <= active),
-                );
+                const p = self.progress;
+                const dawn = Math.max(0, (p - 0.6) / 0.4);
+                if (frame) frame.style.transform = `translate(var(--tx), -50%) scale(${(1 + p * 0.07).toFixed(4)})`;
+                if (dawnImg) dawnImg.style.opacity = dawn.toFixed(3);
+                if (sky) sky.style.opacity = (0.05 + dawn * 0.6).toFixed(3);
+                if (lamp) lamp.style.opacity = (1 - dawn * 0.55).toFixed(3);
+                if (shiftDawn) shiftDawn.style.opacity = dawn.toFixed(3);
+                const active = Math.min(n - 1, Math.floor(p * n));
+                if (active !== lastActive) {
+                  lastActive = active;
+                  const kind = SHIFT[active].card.kind;
+                  if (el.dataset.kind !== kind) el.dataset.kind = kind;
+                  ticks.forEach((tk, k) => tk.toggleAttribute("data-on", k <= active));
+                }
               },
             });
-          }, el);
-          revert = () => ctx.revert();
+          });
         },
       );
     });
@@ -295,7 +338,7 @@ export function NightShift() {
 
       <div className="shift-stage" aria-hidden="true">
         <Office />
-        <div className="shift-dawn" />
+        <div className="shift-dawn" data-shift-dawn />
         <div className="page shift-grid px-5 md:px-10">
           <div className="shift-clock">
             <p className="eyebrow">The night shift</p>

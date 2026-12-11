@@ -1,6 +1,7 @@
 "use client";
 
-import { afterIdle } from "@/lib/afterIdle";
+import { afterLoad, nextTask } from "@/lib/afterLoad";
+import { scrollLibs } from "@/lib/scrollLibs";
 import { useEffect } from "react";
 import "lenis/dist/lenis.css";
 
@@ -48,12 +49,10 @@ export function SmoothScroll() {
     // GSAP and Lenis load after first paint, not in the first-load bundle.
     let cleanup: (() => void) | undefined;
     let cancelled = false;
-    const cancelIdle = afterIdle(() => {
-      Promise.all([
-        import("lenis"),
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]).then(([{ default: Lenis }, { default: gsap }, { ScrollTrigger }]) => {
+    const ready = scrollLibs();   // fetch + evaluate now; build after load
+    const cancelIdle = afterLoad(() => {
+      ready.then(async ([{ default: gsap }, { ScrollTrigger }, { default: Lenis }]) => {
+        await nextTask();   // module evaluation and Lenis setup in separate tasks
         if (cancelled) return;
         cleanup = start(Lenis, gsap, ScrollTrigger);
       });
@@ -105,14 +104,15 @@ function start(
     // reports the new value, so the event alone misses the change.
     let place: Place = savePlace();
     let lastW = window.innerWidth;
-    let raf = 0;
+    // Sampled once scrolling settles, not every frame: measuring the blocks
+    // mid-scroll forced a layout right after GSAP's writes (layout thrash).
+    let settle = 0;
     const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
         // Width changed and refresh hasn't run yet: keep the frozen place.
         if (window.innerWidth === lastW) place = savePlace();
-      });
+      }, 150);
     };
     const onRefresh = () => {
       if (window.innerWidth === lastW || !place) {
@@ -145,7 +145,7 @@ function start(
       window.clearTimeout(hashTimer);
       ScrollTrigger.removeEventListener("refresh", onRefresh);
       window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
+      window.clearTimeout(settle);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
     };

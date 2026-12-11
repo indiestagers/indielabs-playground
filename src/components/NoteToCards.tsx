@@ -158,7 +158,9 @@ export function NoteToCards() {
           snap: {
             snapTo: SEQ ? [0, FLIGHT_END, 1] : [0, 1],
             duration: { min: 0.25, max: 0.7 },
-            delay: 0.05,
+            // Waits for the wheel to really stop, so the snap never grabs
+            // the page while the reader is still scrolling.
+            delay: 0.15,
             ease: "power2.inOut",
             directional: true,
             // Off, deliberately. With inertia (GSAP's default) the snap

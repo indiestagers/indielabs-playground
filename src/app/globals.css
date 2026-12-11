@@ -297,9 +297,9 @@ html {
   border-bottom: 1px solid transparent;
 }
 .site-header[data-scrolled] {
-  background: color-mix(in srgb, var(--color-ink-950) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* Solid, no backdrop blur: blurring the page under a fixed bar re-ran on
+     every scroll frame (worst in Safari). At 97% nothing reads through. */
+  background: color-mix(in srgb, var(--color-ink-950) 97%, transparent);
   border-bottom-color: var(--color-ink-800);
 }
 
@@ -841,7 +841,7 @@ html.menu-open body {
   height: 80%;
   pointer-events: none;
   background: radial-gradient(60% 60% at 50% 100%, rgb(255 176 32 / 0.28), transparent 70%);
-  opacity: var(--dawn);
+  opacity: 0;
 }
 
 /* Phones (and landscape phones): clock above, scene below, smaller type. */
@@ -879,7 +879,7 @@ html.menu-open body {
   inherits: true;
   initial-value: #6aa8ff;
 }
-.shift { --glow: #6aa8ff; transition: --glow 0.8s ease; }
+.shift { --glow: #6aa8ff; }   /* no transition: an animated inherited property restyles the whole pin */
 .shift[data-kind="auction"] { --glow: #6aa8ff; }
 .shift[data-kind="followup"] { --glow: #7fe0b0; }
 .shift[data-kind="inbox"] { --glow: #e6ebff; }
@@ -900,7 +900,7 @@ html.menu-open body {
   top: 50%;
   width: max(120%, calc(100svh * 1.778));
   aspect-ratio: 16 / 9;
-  transform: translate(var(--tx), -50%) scale(calc(1 + var(--p, 0) * 0.07));
+  transform: translate(var(--tx), -50%);   /* NightShift adds the slow scale */
   transform-origin: 50% 45%;
   will-change: transform;
 }
@@ -909,8 +909,11 @@ html.menu-open body {
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: brightness(calc(0.6 + var(--dawn) * 0.32)) saturate(calc(0.85 + var(--dawn) * 0.25));
+  /* Night grade. The dawn grade lives on a second copy that NightShift
+     fades in (opacity only), not on a filter recomputed every frame. */
+  filter: brightness(0.6) saturate(0.85);
 }
+.office-img-dawn { filter: brightness(0.92) saturate(1.1); opacity: 0; will-change: opacity; }
 /* Dawn through the glass: navy at night, warming to amber at the bottom. */
 .office-sky {
   left: 0;
@@ -921,7 +924,8 @@ html.menu-open body {
           mask: linear-gradient(180deg, #000 45%, transparent 100%);
   background: linear-gradient(180deg, #24365a 0%, #b9643a 58%, #ffb468 100%);
   mix-blend-mode: screen;
-  opacity: calc(0.05 + var(--dawn) * 0.6);
+  opacity: 0.05;
+  will-change: opacity;
 }
 .office-lamp {
   left: 61%;
@@ -931,7 +935,8 @@ html.menu-open body {
   translate: -50% -50%;
   background: radial-gradient(closest-side, rgb(255 168 70 / 0.34), rgb(255 150 50 / 0.1) 48%, transparent 72%);
   mix-blend-mode: screen;
-  opacity: calc(1 - var(--dawn) * 0.55);
+  opacity: 1;
+  will-change: opacity;
   animation: lamp-breathe 4.5s ease-in-out infinite alternate;
 }
 @keyframes lamp-breathe { from { scale: 0.96; } to { scale: 1.04; } }
@@ -1850,7 +1855,19 @@ html.menu-open .voice-pill { display: none; }
   font-size: 0.8125rem;
   line-height: 1.45;
   rotate: var(--tilt, -1deg);
-  filter: drop-shadow(0 18px 28px rgb(0 0 0 / 0.55));
+  /* Shadow on a plain layer behind the paper, not filter: drop-shadow. The
+     filter re-blurred the whole stub (masks, blend, clip-paths) whenever
+     any of it moved, which stalled Safari as the stubs scrolled in. */
+  isolation: isolate;
+}
+.wo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px;
+  box-shadow: 0 18px 28px rgb(0 0 0 / 0.55);
+  pointer-events: none;
 }
 .wo-top, .wo-bot {
   position: relative;
