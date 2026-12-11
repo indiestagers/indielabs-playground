@@ -31,7 +31,7 @@ export const PLAN_MODES: {
     label: "Build it and run it",
     short: "We run it",
     explainer:
-      "A smaller setup fee plus a monthly fee. We pay the running costs and keep it working. Ad budget stays on your card, with no markup.",
+      "A smaller setup fee plus a monthly fee. We pay the running costs and keep it working. Ad budget stays on your card, with no markup. Month to month, cancel any time.",
   },
 ];
 
