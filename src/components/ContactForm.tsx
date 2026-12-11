@@ -1,0 +1,162 @@
+"use client";
+
+import { useState } from "react";
+
+/**
+ * Contact form.
+ *
+ * Posts to whatever endpoint `NEXT_PUBLIC_CONTACT_ENDPOINT` names. Until that
+ * is set the form does not pretend to work — it renders a direct mail link
+ * instead. A form that silently swallows submissions is worse than no form,
+ * and on a lead-gen site it is the most expensive bug you can ship.
+ *
+ * When wiring an Apps Script endpoint, keep `text/plain` + `no-cors`: mobile
+ * browsers strip an `application/json` content-type on no-cors requests,
+ * which silently broke phone submissions on indiestagers.com until it was
+ * changed. See _research/RESEARCH.md.
+ */
+
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+const MAILTO = "hello@indielabs.ai";
+
+const INTERESTS = [
+  "Voice agents",
+  "Q&A over my data",
+  "Email summarising",
+  "Content workflows",
+  "Not sure yet",
+];
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+export function ContactForm() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  if (!ENDPOINT) {
+    return (
+      <div className="rounded-xl border border-ink-800 bg-ink-900/60 p-8">
+        <p className="eyebrow mb-3">Direct</p>
+        <p className="text-ink-300">
+          The form isn&apos;t wired to an inbox yet. Email us and we&apos;ll
+          reply the same day.
+        </p>
+        <a href={`mailto:${MAILTO}`} className="pill pill-solid mt-6">
+          {MAILTO}
+        </a>
+      </div>
+    );
+  }
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    setStatus("sending");
+    try {
+      await fetch(ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        // Deliberately text/plain — see the note at the top of this file.
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data),
+      });
+      // no-cors gives an opaque response, so a resolved promise is the only
+      // success signal available. Network failure still rejects and is caught.
+      setStatus("sent");
+      form.reset();
+    } catch (err) {
+      console.warn("[contact] submit failed", err);
+      setStatus("error");
+    }
+  };
+
+  if (status === "sent") {
+    return (
+      <div className="rounded-xl border border-signal-500/40 bg-ink-900/60 p-8">
+        <p className="accent-line text-2xl text-signal-500">Got it.</p>
+        <p className="mt-3 text-ink-300">
+          We&apos;ll come back to you within one business day.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-5">
+      <Field label="Name" name="name" required />
+      <Field label="Email" name="email" type="email" required />
+
+      <label className="block">
+        <span className="eyebrow mb-2 block">What do you need</span>
+        <select
+          name="interest"
+          required
+          defaultValue=""
+          className="w-full rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 focus:border-signal-500 focus:outline-none"
+        >
+          <option value="" disabled>
+            Pick one
+          </option>
+          {INTERESTS.map((i) => (
+            <option key={i} value={i}>
+              {i}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="block">
+        <span className="eyebrow mb-2 block">Anything else</span>
+        <textarea
+          name="details"
+          rows={4}
+          className="w-full resize-y rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 placeholder:text-ink-600 focus:border-signal-500 focus:outline-none"
+          placeholder="Where does the time actually go right now?"
+        />
+      </label>
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="pill pill-solid disabled:opacity-60"
+      >
+        {status === "sending" ? "Sending…" : "Send it"}
+      </button>
+
+      {status === "error" ? (
+        <p role="alert" className="text-sm text-signal-400">
+          That didn&apos;t send. Email{" "}
+          <a className="underline" href={`mailto:${MAILTO}`}>
+            {MAILTO}
+          </a>{" "}
+          instead and we&apos;ll pick it up.
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+}) {
+  return (
+    <label className="block">
+      <span className="eyebrow mb-2 block">{label}</span>
+      <input
+        type={type}
+        name={name}
+        required={required}
+        className="w-full rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 focus:border-signal-500 focus:outline-none"
+      />
+    </label>
+  );
+}
