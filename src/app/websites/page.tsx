@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
+import { SiteInSite } from "@/components/signature/SiteInSite";
 import { serviceBySlug } from "@/content/services";
 
 const service = serviceBySlug("websites");
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ServicePage service={service} />;
+  return <ServicePage service={service} signature={<SiteInSite />} />;
 }

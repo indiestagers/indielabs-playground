@@ -99,7 +99,7 @@ export const SERVICES: Service[] = [
     headline: "A site people remember.",
     accent: "And one that loads fast on a phone.",
     summary:
-      "Custom sites built around one idea that suits your business. Ember & Oak, a coffee roaster, is the one we point people to.",
+      "Custom sites built around one idea that suits your business. Ember & Oak, our concept build for a coffee roaster, shows the standard.",
     includes: [
       "Up to five pages, designed for phones first",
       "One stand-out effect that suits your business",
