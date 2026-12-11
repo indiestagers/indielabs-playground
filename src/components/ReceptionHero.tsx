@@ -290,7 +290,7 @@ export function ReceptionHero({
       {/* Bottom scrim — guarantees the copy sits on darkness. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[58%] bg-gradient-to-t from-ink-950 via-ink-950/90 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[70%] bg-gradient-to-t from-ink-950 via-ink-950/90 to-transparent md:h-[58%]"
       />
 
       {/* Nav: the shared SiteHeader (fixed, transparent at the top) sits over the hero. */}
@@ -305,7 +305,10 @@ export function ReceptionHero({
               transition={{ delay: 0.2, duration: 0.6 }}
               className="eyebrow mb-5"
             >
-              {AVATAR.name} — {AVATAR.title}
+              {/* One line on phones (the full title wrapped over her chest).
+                  The AI disclosure stays in both. */}
+              <span className="md:hidden">{AVATAR.name} · AI assistant</span>
+              <span className="hidden md:inline">{AVATAR.name} — {AVATAR.title}</span>
             </motion.p>
 
             <h1 className="flex flex-col gap-1.5">
