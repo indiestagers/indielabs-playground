@@ -224,9 +224,24 @@ export function ReceptionHero({
           initial={reduceMotion ? false : { scale: 1.06 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          className="occluded-word text-ink-100/[0.07] select-none whitespace-nowrap"
+          className="occluded-word block select-none"
         >
-          INDIELABS
+          {/* SVG text, not a text node: a 7% ghost word must not be the
+              page's LCP element (Lighthouse measured it at 3.8 s). */}
+          <svg viewBox="0 0 1000 150" className="h-auto w-[min(92vw,78rem)] overflow-visible">
+            <text
+              x="500"
+              y="122"
+              textAnchor="middle"
+              textLength="980"
+              lengthAdjust="spacingAndGlyphs"
+              fill="currentColor"
+              className="text-ink-100/[0.07]"
+              style={{ font: "800 150px var(--font-display)", letterSpacing: "-0.045em" }}
+            >
+              INDIELABS
+            </text>
+          </svg>
         </motion.span>
       </div>
 
@@ -462,7 +477,7 @@ function BeatLine({
 function DeskPlaceholder({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-      {/* Lamp pool, high and slightly off-centre — where her desk will be. */}
+      {/* Lamp pool, high and slightly off-center — where her desk will be. */}
       <motion.div
         className="absolute left-1/2 top-[38%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(255,176,32,0.30),rgba(255,176,32,0.05)_45%,transparent_70%)] blur-2xl"
         animate={reduceMotion ? undefined : { opacity: [0.75, 1, 0.75] }}

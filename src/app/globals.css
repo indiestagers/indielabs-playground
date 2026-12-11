@@ -1563,7 +1563,7 @@ html.menu-open body {
   min-height: 52px;
 }
 .pipe-who { display: grid; font-size: 0.85rem; color: var(--color-ink-100); line-height: 1.25; }
-.pipe-src { font-size: 0.6875rem; color: var(--color-ink-400); }
+.pipe-src { font-size: 0.6875rem; color: var(--color-ink-300); }
 .pipe-track {
   position: relative;
   height: 2px;

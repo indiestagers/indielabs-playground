@@ -9,7 +9,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { NoteToCards } from "@/components/NoteToCards";
 import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
 import { NightSpine } from "@/components/NightSpine";
-import { VoicePill } from "@/components/VoicePill";
+import { LazyVoicePill } from "@/components/LazyVoicePill";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
@@ -37,12 +37,12 @@ export default function AiReceptionistPage() {
       <ReceptionHero
         callClipSrc="/vera/call-3d.mp4"
         toCameraClipSrc="/vera/to-camera-3d.mp4"
-        posterSrc="/vera/poster-3d.jpg"
+        posterSrc="/vera/poster-3d.webp"
         hasAudio={false}
       />
       <SmoothScroll />
       <NightSpine />
-      <VoicePill waitForHero />
+      <LazyVoicePill waitForHero />
 
       <main id="main" className="relative z-10">
         {/* ---- The note she wrote, becoming the work ---------------- */}
