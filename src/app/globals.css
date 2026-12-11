@@ -1947,3 +1947,9 @@ html.menu-open .voice-pill { display: none; }
 .hero-clip-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.9s var(--ease-out-expo); z-index: -10; }
 .hero-clip-video[data-on] { opacity: 0.6; }
 @media (prefers-reduced-motion: reduce) { .hero-clip-video { display: none; } }
+
+/* Room under the last line for the floating call pill on phones. */
+@media (max-width: 767px) {
+  body:has(.voice-pill) footer { padding-bottom: 5.5rem; }
+  body:has(.voice-pill) main section:last-of-type { scroll-margin-bottom: 5.5rem; }
+}
