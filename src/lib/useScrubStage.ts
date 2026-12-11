@@ -17,7 +17,14 @@ import type gsapType from "gsap";
  */
 export function useScrubStage(
   ref: RefObject<HTMLElement | null>,
-  build: (tl: ReturnType<typeof gsapType.timeline>, el: HTMLElement) => void,
+  build: (
+    tl: ReturnType<typeof gsapType.timeline>,
+    el: HTMLElement,
+    /** Initial states. Use this, not `tl.set` at time 0: GSAP reverts
+     *  zero-length tweens at the timeline's start whenever the playhead
+     *  lands back on 0, which blanked the first frame of every stage. */
+    set: typeof gsapType.set,
+  ) => void,
   { steps, perStep = 55 }: { steps: number; perStep?: number },
 ) {
   useEffect(() => {
@@ -36,7 +43,7 @@ export function useScrubStage(
           const ctx = gsap.context(() => {
             el.classList.add("is-live");
             const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-            build(tl, el);
+            build(tl, el, gsap.set.bind(gsap));
             // Pad so the timeline length always equals `steps`.
             if (tl.duration() < steps)
               tl.to({}, { duration: steps - tl.duration() });

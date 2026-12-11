@@ -30,12 +30,20 @@ const BIDDERS = [
 
 const QUERY = "water heater repair near me";
 
+// Searcher at the center of the map; nearby businesses (illustrative).
+const PINS = [
+  { x: 34, y: 38, you: true },
+  { x: 68, y: 30 },
+  { x: 74, y: 66 },
+  { x: 22, y: 70 },
+];
+
 export function AdAuction() {
   const ref = useRef<HTMLElement>(null);
 
   useScrubStage(
     ref,
-    (tl, el) => {
+    (tl, el, set) => {
       const q = el.querySelector<HTMLElement>("[data-query]");
       const caps = el.querySelectorAll<HTMLElement>("[data-cap]");
       const panes = el.querySelectorAll<HTMLElement>("[data-pane]");
@@ -43,9 +51,11 @@ export function AdAuction() {
       const rows = el.querySelectorAll<HTMLElement>("[data-bidder]");
       const typed = { n: 0 };
 
-      tl.set(caps, { autoAlpha: 0, y: 16 }).set(caps[0], { autoAlpha: 1, y: 0 });
-      tl.set(panes, { autoAlpha: 0 }).set(panes[0], { autoAlpha: 1 });
-      tl.set(bars, { scaleX: 0 });
+      set(caps, { autoAlpha: 0, y: 16 });
+      set(caps[0], { autoAlpha: 1, y: 0 });
+      set(panes, { autoAlpha: 0 });
+      set(panes[0], { autoAlpha: 1 });
+      set(bars, { scaleX: 0 });
 
       // 0 → 1: type the query.
       tl.to(typed, {
@@ -88,6 +98,7 @@ export function AdAuction() {
 
   return (
     <section ref={ref} aria-labelledby="auction-title" className="sig sig-auction">
+      <div className="sig-backdrop" aria-hidden="true" />
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
           <p className="eyebrow mb-6">From search to phone call</p>
@@ -115,12 +126,24 @@ export function AdAuction() {
           </div>
 
           <div className="sig-panes">
-            <div data-pane className="auc-pane auc-wait">
-              <span className="auc-dots">
-                <i />
-                <i />
-                <i />
-              </span>
+            {/* While the query is typed: the neighborhood the search comes
+                from, with the businesses about to bid on it. Fills the panel
+                from the first frame instead of a "loading" placeholder. */}
+            <div data-pane className="auc-pane auc-map">
+              <span className="auc-radar" />
+              {PINS.map((p, i) => (
+                <span
+                  key={i}
+                  className={`auc-pin${p.you ? " is-you" : ""}`}
+                  style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                >
+                  {p.you ? <b>You</b> : null}
+                </span>
+              ))}
+              <p className="auc-map-cap">
+                <span className="shift-live" />
+                4 local businesses bidding on this search
+              </p>
             </div>
 
             <div data-pane className="auc-pane">

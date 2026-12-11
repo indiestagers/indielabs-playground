@@ -32,15 +32,20 @@ export function SiteInSite() {
 
   useScrubStage(
     ref,
-    (tl, el) => {
+    (tl, el, set) => {
       const caps = el.querySelectorAll<HTMLElement>("[data-cap]");
       const shots = el.querySelectorAll<HTMLElement>("[data-shot]");
       const win = el.querySelector<HTMLElement>("[data-window]");
       const score = el.querySelector<HTMLElement>("[data-score]");
 
-      tl.set(caps, { autoAlpha: 0, y: 16 }).set(caps[0], { autoAlpha: 1, y: 0 });
-      tl.set(shots, { autoAlpha: 0 }).set(shots[0], { autoAlpha: 1 });
-      tl.set(score, { autoAlpha: 0, y: 20 });
+      set(caps, { autoAlpha: 0, y: 16 });
+      set(caps[0], { autoAlpha: 1, y: 0 });
+      set(shots, { autoAlpha: 0 });
+      set(shots[0], { autoAlpha: 1 });
+      set(score, { autoAlpha: 0, y: 20 });
+      const wash = el.querySelectorAll<HTMLElement>("[data-wash]");
+      set(wash, { autoAlpha: 0 });
+      set(wash[0], { autoAlpha: 1 });
       tl.fromTo(win, { rotateX: 14, scale: 0.92, y: 40 }, { rotateX: 0, scale: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0);
 
       FRAMES.forEach((_, i) => {
@@ -51,6 +56,8 @@ export function SiteInSite() {
         // the new one until it's covered, so the window is never empty.
         tl.to(shots[i], { autoAlpha: 1, duration: 0.3, ease: "none" }, i - 0.15);
         tl.set(shots[i - 1], { autoAlpha: 0 }, i + 0.2);
+        tl.to(wash[i], { autoAlpha: 1, duration: 0.35, ease: "none" }, i - 0.15);
+        tl.set(wash[i - 1], { autoAlpha: 0 }, i + 0.25);
       });
       tl.to(score, { autoAlpha: 1, y: 0, duration: 0.25 }, FRAMES.length - 0.6);
     },
@@ -59,6 +66,14 @@ export function SiteInSite() {
 
   return (
     <section ref={ref} aria-labelledby="sis-title" className="sig sig-sis">
+      {/* The room takes the color of the screen on show: a blurred wash of
+          the same capture (already loaded for the window). */}
+      <div className="sig-backdrop" aria-hidden="true">
+        {FRAMES.map((f) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={f.src} data-wash src={`/work/ember-oak/${f.src}-m.webp`} alt="" loading="lazy" decoding="async" className="sis-wash" />
+        ))}
+      </div>
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
           <p className="eyebrow mb-6">Case study · Ember &amp; Oak</p>
@@ -101,7 +116,8 @@ export function SiteInSite() {
                   width={1440}
                   height={900}
                   alt={i === 0 ? "Ember & Oak home page: Roasted slow. Poured slower." : ""}
-                  loading="lazy"
+                  // First screen eager: the window must never open empty.
+                  loading={i === 0 ? "eager" : "lazy"}
                   decoding="async"
                   className="sis-shot"
                 />

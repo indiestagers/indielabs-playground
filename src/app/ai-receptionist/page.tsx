@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { VoiceStudio } from "@/components/VoiceStudio";
 import { SinglePlan } from "@/components/PlansSection";
-import { ProblemChips } from "@/components/ProblemChip";
+import { ProblemSection } from "@/components/ProblemChip";
 import { serviceBySlug } from "@/content/services";
 import { ReceptionHero } from "@/components/ReceptionHero";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -71,11 +71,7 @@ export default function AiReceptionistPage() {
         </section>
 
         {/* ---- What we spotted ------------------------------------- */}
-        <section aria-label="What we spotted" className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">
-          <div className="mx-auto max-w-5xl">
-            <ProblemChips chips={service.chips} />
-          </div>
-        </section>
+        <ProblemSection chips={service.chips} />
 
         {/* ---- CTA -------------------------------------------------- */}
         <section className="border-t border-ink-800 px-6 py-28 md:px-10 md:py-40">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Service } from "@/content/services";
-import { ProblemChips } from "@/components/ProblemChip";
+import { ProblemSection } from "@/components/ProblemChip";
 import { SinglePlan } from "@/components/PlansSection";
 import { Reveal } from "@/components/Reveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -48,13 +48,7 @@ export function ServicePage({
           </div>
         </section>
 
-        {service.chips.length > 0 ? (
-          <section aria-label="What we spotted" className="border-t border-ink-800">
-            <div className="page px-5 py-20 md:px-10 md:py-28">
-              <ProblemChips chips={service.chips} />
-            </div>
-          </section>
-        ) : null}
+        <ProblemSection chips={service.chips} />
 
         {signature}
 

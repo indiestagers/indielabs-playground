@@ -5,7 +5,9 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { NightShift } from "@/components/NightShift";
 import { PlansSection } from "@/components/PlansSection";
 import { Reveal } from "@/components/Reveal";
+import { ProblemSection } from "@/components/ProblemChip";
 import { SERVICES } from "@/content/services";
+import { ServicesIndex } from "@/components/ServicesIndex";
 import { ABOUT, HERO } from "@/content/home";
 
 export const metadata: Metadata = {
@@ -61,6 +63,12 @@ export default function Home() {
         {/* ---- Signature: the night shift ------------------------- */}
         <NightShift />
 
+        {/* The strongest sourced finding behind each service. */}
+        <ProblemSection
+          eyebrow="Before we built anything"
+          chips={SERVICES.flatMap((s) => s.chips.slice(0, 1))}
+        />
+
         {/* ---- About ---------------------------------------------- */}
         <section aria-labelledby="about-title" className="border-t border-ink-800">
           <div className="page grid gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-[1.1fr_1fr]">
@@ -99,20 +107,9 @@ export default function Home() {
                 Each one pays for itself or we say so.
               </span>
             </h2>
-            <ul className="mt-14 border-t border-ink-800">
-              {SERVICES.map((s, i) => (
-                <li key={s.slug} className="border-b border-ink-800">
-                  <Link href={s.href} className="service-row group">
-                    <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="service-row-name">{s.name}</span>
-                    <span className="service-row-summary">{s.summary}</span>
-                    <span aria-hidden="true" className="service-row-arrow">
-                      →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-14">
+              <ServicesIndex services={SERVICES} />
+            </div>
           </div>
         </section>
 

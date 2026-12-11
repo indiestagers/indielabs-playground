@@ -1082,6 +1082,125 @@ html.menu-open body {
   .menu-button, .menu-sheet { display: none; }
 }
 
+/* ---- Services index with live previews ---------------------- */
+.svc-inline { grid-area: demo; display: block; margin-top: 0.75rem; }
+.service-row { grid-template-areas: "n name arrow" "n sum arrow" "n demo demo"; }
+.svc-preview { display: none; }
+@media (min-width: 1024px) {
+  .svc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 4rem; align-items: start; }
+  .svc-inline { display: none; }
+  .svc .service-row {
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    grid-template-areas: "n name arrow" "n sum arrow";
+  }
+  .svc .service-row[data-active] .service-row-name { color: var(--color-signal-500); }
+  .svc .service-row[data-active] .service-row-arrow { color: var(--color-signal-500); transform: translateX(6px); }
+  .svc-preview {
+    display: grid;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    aspect-ratio: 4 / 3.4;
+    border: 1px solid var(--color-ink-700);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-ink-900);
+    box-shadow: 0 50px 120px -60px rgb(255 176 32 / 0.3);
+  }
+  .svc-pane { grid-area: 1 / 1; opacity: 0; transform: scale(1.03); transition: opacity 0.45s ease, transform 0.6s var(--ease-out-expo); }
+  .svc-pane[data-on] { opacity: 1; transform: none; }
+  .svc-pane .demo { height: 100%; border-radius: 0; }
+}
+
+.demo {
+  position: relative;
+  display: block;
+  height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-ink-900);
+  border: 1px solid var(--color-ink-800);
+}
+.svc-pane .demo { border: 0; }
+.demo-tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-200);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.8);
+}
+/* Vera: her office, the phone glowing, the booking landing. */
+.demo-vera img, .demo-site img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demo-vera img { object-position: 62% 50%; filter: brightness(0.75); }
+.demo-vera-ring {
+  position: absolute;
+  left: 69%;
+  top: 73%;
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 190 90 / 0.9), rgb(255 160 40 / 0.2) 45%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: phone-ring 1.15s ease-in-out infinite;
+}
+.demo-bubble {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--color-signal-500);
+  color: #100b00;
+  font-size: 0.8rem;
+  animation: bubble 4.6s ease-in-out infinite;
+}
+@keyframes bubble { 0%, 30% { opacity: 0; translate: 0 8px; } 40%, 85% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+/* CRM: leads sliding to Booked, on repeat. */
+.demo-pipe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 1.1rem 0;
+  padding: 1.25rem 1.5rem;
+}
+.demo-pipe-h { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-ink-400); }
+.demo-pipe-h:nth-child(2) { text-align: center; }
+.demo-pipe-h:nth-child(3) { text-align: right; }
+.demo-pipe-lane { grid-column: 1 / -1; position: relative; height: 2px; background: var(--color-ink-700); }
+.demo-pipe-lane i {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--color-signal-500);
+  box-shadow: 0 0 14px rgb(255 176 32 / 0.6);
+  animation: lead 5.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes lead { 0% { left: 0; } 35% { left: 50%; } 55% { left: 50%; } 90%, 100% { left: 100%; } }
+/* Websites: the Ember & Oak capture, slowly drifting. */
+.demo-site img { object-position: 50% 0; animation: kb 12s ease-in-out infinite alternate; }
+@keyframes kb { to { scale: 1.08; translate: -2% -3%; } }
+/* Automations: the inbox shrinking to what matters. */
+.demo-inbox { display: grid; align-content: center; gap: 0.5rem; padding: 1.25rem 1.5rem 2.75rem; }
+.demo-inbox i { display: block; height: 12px; border-radius: 3px; background: var(--color-ink-700); animation: sort 5s ease-in-out infinite; }
+.demo-inbox i:nth-child(odd) { width: 82%; }
+.demo-inbox i.is-keep { background: var(--color-signal-500); animation-name: keep; }
+@keyframes sort { 0%, 30% { opacity: 1; } 50%, 85% { opacity: 0.12; } 100% { opacity: 1; } }
+@keyframes keep { 0%, 30% { box-shadow: none; } 50%, 85% { box-shadow: 0 0 18px rgb(255 176 32 / 0.5); } }
+@media (prefers-reduced-motion: reduce) {
+  .demo *, .demo { animation: none !important; }
+  .demo-bubble { opacity: 1; }
+}
+
 /* ============================================================
    Signature stages (service pages). Static by default; `.is-live` turns
    them into one pinned 100svh stage.
@@ -1163,6 +1282,97 @@ html.menu-open body {
   .sig-panel-note { display: none; }
 }
 
+/* ---- Stage backdrops: the whole frame is part of the story ---- */
+.sig-backdrop { display: none; }
+.sig.is-live .sig-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(120% 90% at 65% 50%, #000 35%, transparent 85%);
+  mask-image: radial-gradient(120% 90% at 65% 50%, #000 35%, transparent 85%);
+}
+.sig.is-live .sig-grid { position: relative; z-index: 1; }
+/* Ads: the streets the searches come from, drifting. */
+.sig-auction .sig-backdrop {
+  background:
+    radial-gradient(40% 50% at 68% 50%, rgb(255 176 32 / 0.12), transparent 70%),
+    linear-gradient(90deg, transparent 49.7%, rgb(255 255 255 / 0.045) 49.7% 50.3%, transparent 50.3%) 0 0 / 160px 100%,
+    linear-gradient(0deg, transparent 49.5%, rgb(255 255 255 / 0.045) 49.5% 50.5%, transparent 50.5%) 0 0 / 100% 120px,
+    linear-gradient(28deg, transparent 49%, rgb(255 255 255 / 0.06) 49% 50.2%, transparent 50.2%) 0 0 / 900px 600px;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift { to { background-position: 0 0, 160px 0, 0 120px, 900px 600px; } }
+/* CRM: leads moving along lanes, left to right. */
+.sig-pipe .sig-backdrop {
+  background:
+    radial-gradient(40% 50% at 68% 50%, rgb(255 176 32 / 0.1), transparent 70%),
+    repeating-linear-gradient(90deg, rgb(255 176 32 / 0.32) 0 3px, transparent 3px 46px) 0 22% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.14) 0 3px, transparent 3px 38px) 0 41% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, rgb(255 176 32 / 0.26) 0 3px, transparent 3px 52px) 0 60% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.12) 0 3px, transparent 3px 42px) 0 79% / 100% 2px no-repeat;
+  animation: lanes 9s linear infinite;
+}
+@keyframes lanes { to { background-position: 0 0, 46px 22%, 38px 41%, 52px 60%, 42px 79%; } }
+/* Automations: last night's mail, still falling, faintly. */
+.sig-inbox .sig-backdrop {
+  background:
+    radial-gradient(40% 50% at 68% 50%, rgb(255 176 32 / 0.08), transparent 70%),
+    /* Columns sit in the gutter between caption and panel and past the
+       panel's right edge, never behind the caption text. */
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.06) 0 10px, transparent 10px 34px) 40% 0 / 5% 100% no-repeat,
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.045) 0 10px, transparent 10px 40px) 97% 0 / 4% 100% no-repeat;
+  animation: mail 14s linear infinite;
+}
+@keyframes mail { to { background-position: 0 0, 40% 340px, 97% 400px; } }
+/* Websites: a blurred wash of the screen on show. */
+.sis-wash {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(60px) saturate(1.4);
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-backdrop { animation: none !important; }
+}
+/* Desktop: the panel owns the stage, not a card floating in it. */
+@media (min-width: 900px) and (min-height: 561px) {
+  .sig.is-live .sig-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
+  .sig.is-live .sig-panel {
+    max-width: 680px;
+    padding: 1.75rem;
+    background: color-mix(in srgb, var(--color-ink-900) 86%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .sig.is-live .sig-cap-t { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+}
+/* Big screens: scale the whole panel, so the content fills it instead of
+   the box outgrowing its content. */
+@media (min-width: 1200px) and (min-height: 760px) {
+  .sig.is-live .sig-panel { zoom: 1.2; max-width: 600px; }
+}
+@media (min-width: 1600px) and (min-height: 900px) {
+  .sig.is-live .sig-panel { zoom: 1.35; }
+}
+.inb-src { display: grid; gap: 0.4rem; margin-block: 0.9rem; }
+.inb-src-row {
+  --hot: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-signal-500) calc(var(--hot) * 70%), var(--color-ink-800));
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--color-ink-200);
+  background: rgb(255 176 32 / calc(var(--hot) * 0.08));
+}
+.inb-src-row span:last-child { font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-ink-400); }
+
 /* ---- Ads: auction ---- */
 .auc-search {
   display: flex;
@@ -1184,11 +1394,6 @@ html.menu-open body {
 }
 @keyframes caret { 50% { opacity: 0; } }
 .auc-pane { display: grid; gap: 0.6rem; align-content: start; min-height: 260px; }
-.auc-wait { place-items: center; }
-.auc-dots { display: flex; gap: 6px; }
-.auc-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--color-ink-600); animation: dot 1.2s infinite; }
-.auc-dots i:nth-child(2) { animation-delay: 0.15s; }
-.auc-dots i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes dot { 50% { background: var(--color-signal-500); } }
 .auc-head, .auc-row-top {
   display: grid;
@@ -1271,6 +1476,71 @@ html.menu-open body {
 }
 .auc-log-ok { color: var(--color-signal-400); }
 
+/* Opening pane: the local map the search comes from. */
+.auc-map {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgb(255 255 255 / 0.05) 49.6% 50.4%, transparent 50.4%) 0 0 / 120px 100%,
+    linear-gradient(0deg, transparent 49.4%, rgb(255 255 255 / 0.05) 49.4% 50.6%, transparent 50.6%) 0 0 / 100% 90px,
+    linear-gradient(28deg, transparent 48%, rgb(255 255 255 / 0.08) 48% 51%, transparent 51%),
+    radial-gradient(70% 60% at 50% 50%, var(--color-ink-800), var(--color-ink-900));
+}
+.auc-radar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--color-ink-100);
+  box-shadow: 0 0 0 0 rgb(240 240 245 / 0.35);
+  animation: radar 2.4s ease-out infinite;
+}
+@keyframes radar { to { box-shadow: 0 0 0 140px rgb(240 240 245 / 0); } }
+.auc-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -14px 0 0 -7px;
+  border-radius: 50% 50% 50% 0;
+  rotate: -45deg;
+  background: var(--color-ink-500);
+  animation: pin-bob 2.8s ease-in-out infinite alternate;
+}
+.auc-pin:nth-child(3) { animation-delay: -0.7s; }
+.auc-pin:nth-child(4) { animation-delay: -1.4s; }
+.auc-pin:nth-child(5) { animation-delay: -2.1s; }
+.auc-pin.is-you { background: var(--color-signal-500); box-shadow: 0 0 24px rgb(255 176 32 / 0.6); }
+.auc-pin b {
+  position: absolute;
+  left: 18px;
+  top: -2px;
+  rotate: 45deg;
+  font: 600 0.7rem/1 var(--font-sans);
+  color: var(--color-signal-400);
+}
+@keyframes pin-bob { to { translate: 0 -4px; } }
+.auc-map-cap {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-300);
+}
+@media (prefers-reduced-motion: reduce) {
+  .auc-radar, .auc-pin { animation: none; }
+}
+
 /* ---- CRM: pipeline ---- */
 .pipe-stages {
   display: grid;
@@ -1288,6 +1558,9 @@ html.menu-open body {
 .pipe-rows { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
 .pipe-row {
   --p: 0;
+  --arrive: 0;
+  background: rgb(255 176 32 / calc(var(--arrive) * 0.14));
+  border-radius: 8px;
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr) 5rem;
   align-items: center;
@@ -1480,7 +1753,58 @@ html.menu-open body {
 .stub > * { transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo); }
 .stub > .stub-perf { transition-duration: 0.35s; transition-delay: 0.35s; }
 .stub > .stub-fix { transition-delay: 0.6s; }
-.stub-armed.stub-in > * { opacity: 1; transform: none; }
+/* Must out-rank the hidden states above (.stub-half:first-child is 0,3,0),
+   or an armed stub never shows. */
+.stub-armed.stub-in > .stub-half,
+.stub-armed.stub-in > .stub-perf { opacity: 1; transform: none; }
 
 /* The menu sheet owns the screen while open. */
 html.menu-open .voice-pill { display: none; }
+
+/* ---- Sunrise on the plans: the night shift ends here ------------- */
+/* The home page's night ends at 7:58 AM; the plans section is where the
+   sun comes up. A low dawn glow rises as the section scrolls in (CSS
+   scroll-driven animation; static glow where unsupported or reduced). */
+#plans { position: relative; isolation: isolate; overflow: hidden; }
+#plans::before,
+#plans::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+#plans::before {
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 108%, rgb(255 176 32 / 0.3), rgb(255 120 40 / 0.1) 45%, transparent 72%),
+    linear-gradient(180deg, transparent 55%, rgb(255 150 60 / 0.05));
+  opacity: 0.6;
+}
+/* The sun's rim, just above the horizon line. */
+#plans::after {
+  left: 50%;
+  bottom: -38vw;
+  width: 70vw;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 200 120 / 0.35), rgb(255 160 50 / 0.12) 55%, transparent 72%);
+  filter: blur(10px);
+  opacity: 0.5;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #plans::before {
+      animation: dawn-glow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    #plans::after {
+      animation: sun-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+@keyframes dawn-glow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sun-rise { from { opacity: 0; translate: -50% 18vw; } to { opacity: 1; translate: -50% 0; } }

@@ -32,24 +32,28 @@ export function PipelineChase() {
 
   useScrubStage(
     ref,
-    (tl, el) => {
+    (tl, el, set) => {
       const caps = el.querySelectorAll<HTMLElement>("[data-cap]");
       const rows = el.querySelectorAll<HTMLElement>("[data-lead]");
       const nudges = el.querySelectorAll<HTMLElement>("[data-nudge]");
       const ends = el.querySelectorAll<HTMLElement>("[data-end]");
 
-      tl.set(caps, { autoAlpha: 0, y: 16 }).set(caps[0], { autoAlpha: 1, y: 0 });
-      tl.set(rows, { "--p": 0, autoAlpha: 0, x: -12 });
-      tl.set(nudges, { autoAlpha: 0, scale: 0.9 });
-      tl.set(ends, { autoAlpha: 0 });
+      set(caps, { autoAlpha: 0, y: 16 });
+      set(caps[0], { autoAlpha: 1, y: 0 });
+      set(rows, { "--p": 0 });
+      set(nudges, { autoAlpha: 0, scale: 0.9 });
+      set(ends, { autoAlpha: 0 });
 
       const swap = (i: number) => {
         tl.to(caps[i - 1], { autoAlpha: 0, y: -16, duration: 0.15, ease: "power2.in" }, i - 0.2);
         tl.to(caps[i], { autoAlpha: 1, y: 0, duration: 0.2 }, i);
       };
 
-      // 0 → 1: leads arrive.
-      rows.forEach((r, i) => tl.to(r, { autoAlpha: 1, x: 0, duration: 0.25 }, 0.1 + i * 0.1));
+      // 0 → 1: the leads are on the board from the first frame (an empty
+      // pipeline is an empty screen); each pulses once as it "arrives".
+      rows.forEach((r, i) =>
+        tl.fromTo(r, { "--arrive": 1 }, { "--arrive": 0, duration: 0.35, ease: "power1.out" }, 0.1 + i * 0.1),
+      );
       // 1 → 2: everyone moves to Quoted (one books straight away), then stalls.
       swap(1);
       rows.forEach((r, i) => {
@@ -73,6 +77,7 @@ export function PipelineChase() {
 
   return (
     <section ref={ref} aria-labelledby="pipe-title" className="sig sig-pipe">
+      <div className="sig-backdrop" aria-hidden="true" />
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
           <p className="eyebrow mb-6">The pipeline that chases itself</p>

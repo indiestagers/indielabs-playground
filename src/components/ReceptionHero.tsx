@@ -1,5 +1,7 @@
 "use client";
 
+import { afterIdle } from "@/lib/afterIdle";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
@@ -70,6 +72,24 @@ export function ReceptionHero({
   const hasVideo = Boolean(callClipSrc || toCameraClipSrc);
   /** The clip carrying audio at any moment — only one is ever audible. */
   const activeRef = phase === "call" ? callRef : cameraRef;
+
+  // t0: the moment the performance starts. The beats are timed against the
+  // clips (beats 2–3 match her spoken words), and the clips now attach after
+  // first paint, so the beats wait for clip A to actually play. Without
+  // video, under reduced motion, or if autoplay is refused, they start
+  // shortly after mount instead.
+  const [t0, setT0] = useState(!hasVideo || !callClipSrc);
+  useEffect(() => {
+    if (t0) return;
+    const el = callRef.current;
+    const go = () => setT0(true);
+    const fallback = setTimeout(go, 3500);
+    el?.addEventListener("playing", go, { once: true });
+    return () => {
+      clearTimeout(fallback);
+      el?.removeEventListener("playing", go);
+    };
+  }, [t0]);
 
   const cut = useCallback(() => {
     setPhase((p) => (p === "call" ? "toCamera" : p));
@@ -234,10 +254,11 @@ export function ReceptionHero({
             <h1 className="flex flex-col gap-1.5">
               {BEATS.map((beat) => (
                 <BeatLine
-                  key={beat.text}
+                  // Remount at t0 so the beats run from the clip's real start.
+                  key={`${beat.text}-${t0 ? 1 : 0}`}
                   text={beat.text}
                   tone={beat.tone}
-                  delay={beat.at}
+                  delay={t0 ? beat.at : 3600}
                   reduceMotion={Boolean(reduceMotion)}
                 />
               ))}
@@ -320,9 +341,28 @@ function ClipLayer({
   // wrapped near A's 6.04s end; that is coincidence, and it drifts. Now B is
   // rewound to 0 and started at the cut, so the reveal always plays from its
   // first frame.
+  // Poster first, clips after: the video files (~1.1 MB together) are only
+  // attached once the page has loaded and gone idle, so they never compete
+  // with first paint. Until then the poster shows, which is the clip's own
+  // first frame.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    let cancel = () => {};
+    const arm = () => {
+      cancel = afterIdle(() => setArmed(true), 1200);
+    };
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      window.removeEventListener("load", arm);
+      cancel();
+    };
+  }, []);
+  const liveSrc = armed ? src : undefined;
+
   useEffect(() => {
     const el = ref.current;
-    if (!el || !src) return;
+    if (!el || !liveSrc) return;
 
     if (!visible) {
       el.pause();
@@ -344,7 +384,7 @@ function ClipLayer({
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [visible, src, ref]);
+  }, [visible, liveSrc, ref]);
 
   if (!src) return null;
   return (
@@ -352,7 +392,7 @@ function ClipLayer({
       ref={ref}
       className="hero-clip absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out"
       style={{ opacity: visible ? 0.92 : 0 }}
-      src={src}
+      src={liveSrc}
       poster={poster}
       muted
       loop={loop}

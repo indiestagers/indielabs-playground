@@ -32,12 +32,20 @@ const STEPS = [
 
 const Q = "What did we charge the Ortiz job last spring?";
 
+// Where the answer is looked up (illustrative counts).
+const SOURCES = [
+  { name: "Invoices", n: "1,284 files", hit: true },
+  { name: "Email", n: "9,402 threads" },
+  { name: "Quotes", n: "211 files" },
+  { name: "Job notes", n: "64 docs" },
+];
+
 export function InboxReads() {
   const ref = useRef<HTMLElement>(null);
 
   useScrubStage(
     ref,
-    (tl, el) => {
+    (tl, el, set) => {
       const caps = el.querySelectorAll<HTMLElement>("[data-cap]");
       const rows = el.querySelectorAll<HTMLElement>("[data-mail]");
       const drop = el.querySelectorAll<HTMLElement>("[data-mail]:not([data-keep])");
@@ -47,10 +55,14 @@ export function InboxReads() {
       const ans = el.querySelector<HTMLElement>("[data-answer]");
       const typed = { n: 0 };
 
-      tl.set(caps, { autoAlpha: 0, y: 16 }).set(caps[0], { autoAlpha: 1, y: 0 });
-      tl.set(panes, { autoAlpha: 0 }).set(panes[0], { autoAlpha: 1 });
-      tl.set(ans, { autoAlpha: 0, y: 10 });
-      tl.from(rows, { autoAlpha: 0, y: 14, stagger: 0.04, duration: 0.2 }, 0.05);
+      set(caps, { autoAlpha: 0, y: 16 });
+      set(caps[0], { autoAlpha: 1, y: 0 });
+      set(panes, { autoAlpha: 0 });
+      set(panes[0], { autoAlpha: 1 });
+      set(ans, { autoAlpha: 0, y: 10 });
+      // The overnight mail is in the panel from the first frame; it settles
+      // in with a small lift rather than appearing from nothing.
+      tl.fromTo(rows, { y: 6 }, { y: 0, stagger: 0.03, duration: 0.2 }, 0.05);
 
       const swap = (i: number) => {
         tl.to(caps[i - 1], { autoAlpha: 0, y: -16, duration: 0.15, ease: "power2.in" }, i - 0.2);
@@ -80,12 +92,14 @@ export function InboxReads() {
         },
       }, 3.05);
       tl.to(ans, { autoAlpha: 1, y: 0, duration: 0.2 }, 3.55);
+      tl.to(el.querySelector("[data-hit]"), { "--hot": 1, duration: 0.2 }, 3.5);
     },
     { steps: 4.3, perStep: 55 },
   );
 
   return (
     <section ref={ref} aria-labelledby="inbox-title" className="sig sig-inbox">
+      <div className="sig-backdrop" aria-hidden="true" />
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
           <p className="eyebrow mb-6">The inbox that reads itself</p>
@@ -141,6 +155,14 @@ export function InboxReads() {
                 </span>
                 <span className="auc-caret" />
               </div>
+              <ul className="inb-src">
+                {SOURCES.map((src) => (
+                  <li key={src.name} data-hit={src.hit ? "" : undefined} className="inb-src-row">
+                    <span>{src.name}</span>
+                    <span>{src.n}</span>
+                  </li>
+                ))}
+              </ul>
               <div data-answer className="inb-answer">
                 <p className="inb-answer-a">$4,280, invoiced April 12 and paid on the 26th.</p>
                 <p className="inb-cite">Source: Invoices / 2026 / Ortiz-1193.pdf, page 1</p>

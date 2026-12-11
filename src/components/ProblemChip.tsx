@@ -69,10 +69,48 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
   );
 }
 
+/** The stubs with their header: the "we spotted this, so we built this"
+ *  block used on the home page and every service page that has a
+ *  sourced stat. */
+export function ProblemSection({
+  chips,
+  eyebrow = "Why we built it",
+}: {
+  chips: Chip[];
+  eyebrow?: string;
+}) {
+  if (chips.length === 0) return null;
+  return (
+    <section aria-labelledby="spotted-title" className="border-t border-ink-800">
+      <div className="page px-5 py-20 md:px-10 md:py-28">
+        <div className="mb-12 grid gap-6 md:mb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
+          <div>
+            <p className="eyebrow mb-5">{eyebrow}</p>
+            <h2 id="spotted-title" className="h-display text-4xl text-ink-100 md:text-6xl">
+              We spotted this.{" "}
+              <span className="font-accent font-normal italic tracking-[-0.02em] text-signal-500">
+                So we built this.
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-md text-ink-300 md:justify-self-end">
+            Every number here links to where it came from. Where we couldn&apos;t
+            find a solid one, we left it out.
+          </p>
+        </div>
+        <ProblemChips chips={chips} />
+      </div>
+    </section>
+  );
+}
+
 export function ProblemChips({ chips }: { chips: Chip[] }) {
   if (chips.length === 0) return null;
   return (
-    <ul className="grid gap-4" aria-label="Problems we found, and what we built">
+    <ul
+      className={`grid gap-4${chips.length >= 3 ? " 2xl:grid-cols-2" : ""}`}
+      aria-label="Problems we found, and what we built"
+    >
       {chips.map((c, i) => (
         <ProblemChip key={c.problem} chip={c} index={i} />
       ))}
