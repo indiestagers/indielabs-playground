@@ -43,6 +43,8 @@ type Props = {
   callClipSrc?: string;
   /** Clip B — locked off, facing camera, lip-synced. Loops. */
   toCameraClipSrc?: string;
+  /** Clip B loops instead of holding its last frame (a robot idle loop). */
+  toCameraLoops?: boolean;
   /** Poster frame. Also the LCP image while clip A buffers. */
   posterSrc?: string;
   /**
@@ -57,6 +59,7 @@ type Props = {
 export function ReceptionHero({
   callClipSrc,
   toCameraClipSrc,
+  toCameraLoops = false,
   posterSrc,
   hasAudio = true,
 }: Props) {
@@ -182,8 +185,8 @@ export function ReceptionHero({
               // her line under the note's flight, and the note needs one
               // stable frame to lift off — that's the whole reason the
               // alignment is tractable. See NoteToCards.
-              loop={false}
-              freezeOnEnd
+              loop={toCameraLoops}
+              freezeOnEnd={!toCameraLoops}
             />
           </>
         ) : posterSrc ? (

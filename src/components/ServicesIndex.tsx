@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Service } from "@/content/services";
+import { VERA } from "@/lib/veraMedia";
 
 /**
  * Home services index. Each row is a link; on wide screens hovering or
@@ -19,7 +20,7 @@ function Demo({ slug }: { slug: string }) {
       return (
         <div className="demo demo-vera">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/office/night-800.webp" alt="" loading="lazy" decoding="async" />
+          <img src={VERA.homeThumb} alt="" loading="lazy" decoding="async" />
           <i className="demo-vera-ring" />
           <p className="demo-tag">
             <span className="shift-live" /> Incoming · 11:42 PM

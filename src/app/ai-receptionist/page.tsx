@@ -5,6 +5,7 @@ import { SinglePlan } from "@/components/PlansSection";
 import { ProblemSection } from "@/components/ProblemChip";
 import { serviceBySlug } from "@/content/services";
 import { ReceptionHero } from "@/components/ReceptionHero";
+import { VERA } from "@/lib/veraMedia";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { NoteToCards } from "@/components/NoteToCards";
 import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
@@ -35,9 +36,10 @@ export default function AiReceptionistPage() {
           clips — until then the renders are silent (Veo Lite has no audio
           track) and the sound toggle would be a broken promise. */}
       <ReceptionHero
-        callClipSrc="/vera/call-3d.mp4"
-        toCameraClipSrc="/vera/to-camera-3d.mp4"
-        posterSrc="/vera/poster-3d.webp"
+        callClipSrc={VERA.pickup}
+        toCameraClipSrc={VERA.turn}
+        toCameraLoops={VERA.turnLoops}
+        posterSrc={VERA.poster}
         hasAudio={false}
       />
       <SmoothScroll />

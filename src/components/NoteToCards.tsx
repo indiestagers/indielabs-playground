@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVICES } from "@/content/services";
 import { afterIdle } from "@/lib/afterIdle";
+import { VERA } from "@/lib/veraMedia";
 
 // On the receptionist page the cards hand off to everything else we build.
 const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
@@ -32,16 +33,18 @@ const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
  * IS the hero's final frame, so the canvas taking over is invisible.
  */
 
-/** Scroll length of the pinned sequence, in viewports. */
-const PIN_VIEWPORTS = 1.2;
-/** Fraction of the pin owned by the paper flight; the rest is the cards. */
-const FLIGHT_END = 0.62;
-/** Frame files, 24fps from the 5s render. */
-const FRAME_COUNT = 121;
+const SEQ = VERA.sequence;
+/** Scroll length of the pinned sequence, in viewports. Shorter with no flight. */
+const PIN_VIEWPORTS = SEQ ? 1.2 : 0.8;
+/** Fraction of the pin owned by the paper flight; the rest is the cards.
+ *  Without a sequence the live hero just dims, so the cards come in early. */
+const FLIGHT_END = SEQ ? 0.62 : 0.18;
+/** Frame files, 24fps from the 5s render (none when the look has no sequence). */
+const FRAME_COUNT = SEQ?.count ?? 0;
 const frameSrc = (i: number) =>
-  `/vera/lift-v3/f${String(i + 1).padStart(3, "0")}.jpg`;
+  `${SEQ?.dir}/f${String(i + 1).padStart(3, "0")}.jpg`;
 /** Same crop origin as `.hero-clip`, so the canvas matches the video crop. */
-const CROP_X = 0.52;
+const CROP_X = VERA.cropX;
 
 export function NoteToCards() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -116,7 +119,7 @@ export function NoteToCards() {
       };
       frames[i] = img;
     };
-    load(0);
+    if (FRAME_COUNT) load(0);
     let cancelIdle = () => {};
     let alive = true;
     let refresh = () => {};
@@ -153,7 +156,7 @@ export function NoteToCards() {
           // stranding mid-flight. This is what makes it read as
           // "scroll 1: lift · scroll 2: paper · scroll 3: cards".
           snap: {
-            snapTo: [0, FLIGHT_END, 1],
+            snapTo: SEQ ? [0, FLIGHT_END, 1] : [0, 1],
             duration: { min: 0.25, max: 0.7 },
             delay: 0.05,
             ease: "power2.inOut",
@@ -172,9 +175,10 @@ export function NoteToCards() {
           // the "two videos" bug. At pin start the canvas exactly overlays the
           // hero and frame 0 is identical, so appearing is invisible.
           onToggle: (self) => {
-            canvas.style.opacity = self.isActive ? "1" : "0";
+            canvas.style.opacity = self.isActive && FRAME_COUNT ? "1" : "0";
           },
           onUpdate: (self) => {
+            if (!FRAME_COUNT) return;
             const p = self.progress;
             currentIdx =
               p >= FLIGHT_END
