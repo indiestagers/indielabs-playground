@@ -30,7 +30,7 @@ function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
             </span>
           </p>
           <p className="mt-1 text-sm text-ink-400">
-            plus {formatUSD(p.once)} to set up
+            plus {formatUSD(p.once)} {p.onceLabel ?? "to set up"}
           </p>
         </>
       ) : (

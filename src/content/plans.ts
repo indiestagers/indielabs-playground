@@ -40,6 +40,8 @@ export type Price = {
   once: number;
   /** Monthly fee, USD. Omit for one-time only. */
   monthly?: number;
+  /** What the one-time fee is called next to a monthly fee. Default "to set up". */
+  onceLabel?: string;
   /** Name for the monthly part, e.g. "Care". */
   monthlyLabel?: string;
   /** Small print under the price in this mode. */
@@ -122,6 +124,7 @@ export const PLANS: Plan[] = [
         once: 2500,
         monthly: 129,
         monthlyLabel: "Care",
+        onceLabel: "for the build",
         note: "Care: hosting, updates and an hour of edits a month. Extra work $75 an hour.",
       },
     },
