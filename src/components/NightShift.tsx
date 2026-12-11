@@ -101,6 +101,38 @@ function Card({ scene }: { scene: ShiftScene }) {
   }
 }
 
+/**
+ * Vera's office, full-bleed behind the stage. The photo sits in a frame
+ * locked to its own aspect ratio and sized to cover the stage, so the light
+ * overlays (windows, lamp, phone, screen glow on her face) stay on the
+ * right objects at any viewport. Scroll drives them through CSS variables
+ * and `data-kind` on the section.
+ */
+function Office() {
+  return (
+    <div className="office">
+      <div className="office-frame">
+        {/* eslint-disable-next-line @next/next/no-img-element -- art-directed
+            layer inside a fixed-ratio frame; next/image's wrapper fights it. */}
+        <img
+          className="office-img"
+          src="/office/night-1600.webp"
+          srcSet="/office/night-1000.webp 1000w, /office/night-1600.webp 1600w, /office/night-1920.webp 1920w"
+          sizes="(max-width: 767px) 200vw, 100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <i className="office-sky" />
+        <i className="office-lamp" />
+        <i className="office-face" />
+        <i className="office-phone" />
+      </div>
+      <i className="office-shade" />
+    </div>
+  );
+}
+
 export function NightShift() {
   const root = useRef<HTMLElement>(null);
 
@@ -179,11 +211,14 @@ export function NightShift() {
                   ap.textContent = a;
                   lastLabel = label;
                 }
+                el.style.setProperty("--p", self.progress.toFixed(4));
                 el.style.setProperty(
                   "--dawn",
                   String(Math.max(0, (self.progress - 0.6) / 0.4)),
                 );
                 const active = Math.min(n - 1, Math.floor(self.progress * n));
+                const kind = SHIFT[active].card.kind;
+                if (el.dataset.kind !== kind) el.dataset.kind = kind;
                 ticks.forEach((tk, k) =>
                   tk.toggleAttribute("data-on", k <= active),
                 );
@@ -208,6 +243,7 @@ export function NightShift() {
     <section
       ref={root}
       id="night-shift"
+      data-kind={SHIFT[0].card.kind}
       aria-labelledby="shift-title"
       className="shift"
     >
@@ -226,6 +262,7 @@ export function NightShift() {
       </ol>
 
       <div className="shift-stage" aria-hidden="true">
+        <Office />
         <div className="shift-dawn" />
         <div className="page shift-grid px-5 md:px-10">
           <div className="shift-clock">
