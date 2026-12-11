@@ -68,7 +68,7 @@ export function PlanCard({
           <PriceBlock key={m.id} plan={plan} mode={m.id} />
         ))}
       </div>
-      <ul className="mt-8 space-y-2.5 border-t border-ink-800 pt-6 text-sm text-ink-300">
+      <ul className="plan-tear mt-8 space-y-2.5 pt-6 text-sm text-ink-300">
         {plan.includes.map((item) => (
           <li key={item} className="plan-include">
             {item}
@@ -179,7 +179,7 @@ export function SinglePlan({ slug }: { slug: PlanSlug }) {
           <h2 id={`plan-${slug}`} className="h-display text-4xl md:text-6xl">
             {plan.name}.
             <br />
-            <span className="accent-line font-normal text-signal-500">{plan.line}</span>
+            <span className="accent-line font-normal text-ink-200">{plan.line}</span>
           </h2>
           <div className="mt-10">
             <ModeSwitch id={`single-${slug}`} />

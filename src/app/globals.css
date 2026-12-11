@@ -2038,3 +2038,81 @@ html.menu-open .voice-pill { display: none; }
   transition: opacity 0.3s var(--ease-out-expo);
 }
 .site-header[data-scrolled]::before { opacity: 0; }
+
+/* =====================================================================
+   COLOR GUARDRAILS (Chief, via Muse). These come last on purpose and win.
+   1. Amber is rare: the serif accent line, ONE solid CTA per screen, the
+      logo dot, focus rings. Everything else is white type or paper.
+   2. Only the lamp and the phone screen glow. No amber halos, glowing
+      borders, orbs or gradient washes anywhere else.
+   3. Services and pricing are paper (stubs, perforation, stamps), not glass.
+   4. One amber pill per screen; every other button is ghost.
+   5. No second hue. Stamps and ticket arrows are black ink on paper.
+   ===================================================================== */
+.nav-link[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.menu-link[aria-current="page"] { color: #fff; }
+.footer-link:hover { color: #fff; }
+.stub-stat { color: #f5f5f7; }
+.stub-source:hover { color: #fff; }
+.stub-fix .stub-label { color: var(--color-ink-400); }
+.mode-option input:checked + span { background: var(--color-ink-100); color: var(--color-ink-950); }
+.plan-include::before { background: var(--color-ink-400); }
+.shift-ap, .shift-static-time { color: var(--color-ink-300); }
+.shift-card, .sig-panel, .svc-preview, .sis-window { box-shadow: 0 40px 100px -50px rgb(0 0 0 / 0.8); }
+.shift-live { background: var(--color-ink-100); box-shadow: none; animation: live-blink 1.6s ease-in-out infinite; }
+@keyframes live-blink { 50% { opacity: 0.3; } }
+.shift-outcome { color: var(--color-ink-100); }
+.shift-ad, .auc-ad, .inb-answer { border-color: var(--color-ink-500); }
+.shift-ad-tag { color: var(--color-ink-100); }
+.shift-bubble, .demo-bubble { background: #ece5d6; color: #1d1b17; }
+.shift-list li::before { color: var(--color-ink-400); }
+.shift-rail li[data-on] { border-color: var(--color-ink-100); }
+.shift-dawn, .booked::before, #plans::before, #plans::after { display: none; }
+.office-sky { background: linear-gradient(180deg, #161618 0%, #4a4540 58%, #8a8276 100%); }
+.shift, .shift[data-kind] { --glow: transparent; }
+.service-row:hover .service-row-name,
+.service-row:focus-visible .service-row-name,
+.svc .service-row[data-active] .service-row-name { color: #fff; }
+.demo-pipe-lane i { background: var(--color-ink-100); box-shadow: none; }
+.demo-inbox i.is-keep { background: #ece5d6; }
+@keyframes keep { 0%, 30% { opacity: 0.5; } 50%, 85% { opacity: 1; } }
+.sig-cap-k { color: var(--color-ink-200); }
+.sig-auction .sig-backdrop, .sig-pipe .sig-backdrop, .sig-inbox .sig-backdrop { filter: grayscale(1); }
+.inb-src-row { border-color: color-mix(in srgb, var(--color-ink-200) calc(var(--hot) * 70%), var(--color-ink-800)); background: rgb(255 255 255 / calc(var(--hot) * 0.05)); }
+.inb-row { border-left-color: color-mix(in srgb, var(--color-ink-100) calc(var(--hot) * 100%), transparent); }
+.inb-cite { color: var(--color-ink-300); }
+.auc-caret { background: var(--color-ink-100); }
+@keyframes dot { 50% { background: var(--color-ink-100); } }
+.auc-row { border-color: color-mix(in srgb, var(--color-ink-100) calc(var(--win) * 100%), var(--color-ink-800)); }
+.auc-row.is-you .auc-bar { background: var(--color-ink-100); }
+.auc-ad-title { color: #f5f5f7; }
+.auc-call { background: #ece5d6; color: #1d1b17; box-shadow: 0 0 0 calc(var(--press) * 8px) rgb(255 255 255 / calc(0.1 * var(--press))); }
+.auc-log-ok, .pipe-end { color: var(--color-ink-100); }
+.auc-pin.is-you { background: var(--color-ink-100); box-shadow: none; }
+.auc-pin b { color: var(--color-ink-100); }
+.pipe-row { background: rgb(255 255 255 / calc(var(--arrive) * 0.06)); }
+.pipe-fill { background: var(--color-ink-200); }
+.pipe-dot { background: var(--color-ink-100); box-shadow: 0 0 0 3px var(--color-ink-950); }
+.pipe-nudge { background: #ece5d6; color: #1d1b17; }
+.sis-num { color: #f5f5f7; }
+.shift-sr-link { color: #fff; }
+.wo-stamp { border-color: #1d1b17; color: #1d1b17; }
+.svc-ticket-arrow { color: #1d1b17; }
+.step-n, .faq-item summary::after { color: var(--color-ink-300); }
+/* Pricing reads as a ticket stub: a perforated tear line with a notch
+   bitten out of each edge, instead of a plain card rule. */
+.plan-card { --pad: clamp(1.5rem, 2.5vw, 2.25rem); }
+.plan-tear { position: relative; border-top: 1px dashed var(--color-ink-600); }
+.plan-tear::before,
+.plan-tear::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--color-ink-800);
+  background: var(--color-ink-950);
+}
+.plan-tear::before { left: calc(-1 * var(--pad) - 10px); clip-path: inset(0 0 0 50%); }
+.plan-tear::after { right: calc(-1 * var(--pad) - 10px); clip-path: inset(0 50% 0 0); }

@@ -117,7 +117,7 @@ export function VoicePill({ waitForHero = false }: Props) {
           <Link
             href="/ai-receptionist#studio"
             aria-label={`Talk to ${AVATAR.name} — live voice agent in your browser`}
-            className="group flex items-center gap-3.5 rounded-full border border-ink-700 bg-ink-900 py-3 pr-3 pl-3 transition-colors hover:border-signal-500/60 md:py-3.5"
+            className="group flex items-center gap-3.5 rounded-full border border-ink-700 bg-ink-900 py-3 pr-3 pl-3 transition-colors hover:border-ink-400 md:py-3.5"
           >
             <RingingHandset reduceMotion={Boolean(reduceMotion)} />
 
@@ -162,7 +162,7 @@ function RingingHandset({ reduceMotion }: { reduceMotion: boolean }) {
       {[0, 1].map((i) => (
         <motion.span
           key={i}
-          className="absolute inset-0 rounded-full border border-signal-500/45"
+          className="absolute inset-0 rounded-full border border-ink-100/35"
           animate={
             reduceMotion ? undefined : { scale: [1, 1.55], opacity: [0.65, 0] }
           }
@@ -176,7 +176,7 @@ function RingingHandset({ reduceMotion }: { reduceMotion: boolean }) {
         />
       ))}
 
-      <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_32%,#ffd68a,#ffb020_46%,#a86400_100%)]">
+      <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#ece5d6]">
         <motion.svg
           viewBox="0 0 24 24"
           className="h-5 w-5 md:h-[1.375rem] md:w-[1.375rem]"

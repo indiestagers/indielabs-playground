@@ -71,7 +71,7 @@ export function VoiceStudio() {
               // voice-control users can say what they see.
               className={`pill border transition-colors ${
                 selected
-                  ? "border-signal-500 bg-signal-500 text-[#100b00]"
+                  ? "border-ink-100 bg-ink-100 text-ink-950"
                   : unavailable
                     ? "cursor-not-allowed border-ink-800 text-ink-500"
                     : "border-ink-700 text-ink-300 hover:border-ink-500 hover:text-ink-100"
@@ -149,7 +149,7 @@ export function VoiceStudio() {
           <p
             aria-live="polite"
             className={`text-center text-sm ${
-              error ? "text-signal-400" : "text-ink-400"
+              error ? "text-ink-100" : "text-ink-400"
             }`}
           >
             {status}
@@ -177,7 +177,7 @@ export function VoiceStudio() {
                   <span
                     className={`shrink-0 font-mono text-[0.6875rem] tracking-wider uppercase ${
                       line.role === "assistant"
-                        ? "text-signal-500"
+                        ? "text-ink-100"
                         : "text-ink-400"
                     }`}
                   >
@@ -227,7 +227,7 @@ function CallButton({
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="absolute inset-0 rounded-full border border-signal-500/35"
+          className="absolute inset-0 rounded-full border border-ink-100/30"
           animate={
             ringsActive
               ? { scale: [1, 1.45], opacity: [0.7, 0] }
@@ -249,7 +249,7 @@ function CallButton({
       {/* Core. Scales with measured volume while the agent talks, so the
           button is genuinely reactive rather than looping an animation. */}
       <motion.span
-        className="relative flex h-28 w-28 items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#ffd68a,#ffb020_48%,#a86400_100%)] md:h-32 md:w-32"
+        className="relative flex h-28 w-28 items-center justify-center rounded-full bg-signal-500 md:h-32 md:w-32"
         animate={{
           scale:
             reduceMotion || !live

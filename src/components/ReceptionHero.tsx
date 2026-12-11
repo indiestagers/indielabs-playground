@@ -479,20 +479,20 @@ function DeskPlaceholder({ reduceMotion }: { reduceMotion: boolean }) {
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
       {/* Lamp pool, high and slightly off-center — where her desk will be. */}
       <motion.div
-        className="absolute left-1/2 top-[38%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_50%_40%,rgba(255,176,32,0.30),rgba(255,176,32,0.05)_45%,transparent_70%)] blur-2xl"
+        className="absolute left-1/2 top-[38%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 hidden rounded-full"
         animate={reduceMotion ? undefined : { opacity: [0.75, 1, 0.75] }}
         transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
       />
       {/* The line, ringing. */}
       <motion.span
-        className="absolute left-1/2 top-[38%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal-500"
+        className="absolute left-1/2 top-[38%] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink-100"
         animate={reduceMotion ? undefined : { opacity: [1, 0.25, 1] }}
         transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
       />
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
-          className="absolute left-1/2 top-[38%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-signal-500/25"
+          className="absolute left-1/2 top-[38%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink-100/20"
           animate={
             reduceMotion ? undefined : { scale: [1, 2.6], opacity: [0.5, 0] }
           }

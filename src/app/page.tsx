@@ -95,7 +95,7 @@ export default function Home() {
               <dl className="mt-10 grid gap-px overflow-hidden rounded-md border border-ink-800 bg-ink-800">
                 {ABOUT.principles.map((pr) => (
                   <div key={pr.k} className="bg-ink-950 p-6">
-                    <dt className="eyebrow text-signal-500">{pr.k}</dt>
+                    <dt className="eyebrow text-ink-200">{pr.k}</dt>
                     <dd className="mt-2 text-ink-200">{pr.v}</dd>
                   </div>
                 ))}

@@ -129,7 +129,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/contact" className="pill pill-solid whitespace-nowrap">
+            <Link href="/contact" className="pill pill-ghost whitespace-nowrap">
               Book a call
             </Link>
             <button

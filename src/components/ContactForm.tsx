@@ -85,7 +85,7 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-xl border border-signal-500/40 bg-ink-900/60 p-8">
+      <div className="rounded-xl border border-ink-700 bg-ink-900/60 p-8">
         <p className="accent-line text-2xl text-signal-500">Got it.</p>
         <p className="mt-3 text-ink-300">
           We&apos;ll come back to you within one business day.
@@ -105,7 +105,7 @@ export function ContactForm() {
           name="interest"
           required
           defaultValue=""
-          className="w-full rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 focus:border-signal-500 focus:outline-none"
+          className="w-full rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 focus:border-ink-300 focus:outline-none"
         >
           <option value="" disabled>
             Pick one
@@ -123,7 +123,7 @@ export function ContactForm() {
         <textarea
           name="details"
           rows={4}
-          className="w-full resize-y rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 placeholder:text-ink-500 focus:border-signal-500 focus:outline-none"
+          className="w-full resize-y rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 placeholder:text-ink-500 focus:border-ink-300 focus:outline-none"
           placeholder="Where does the time actually go right now?"
         />
       </label>
@@ -137,7 +137,7 @@ export function ContactForm() {
       </button>
 
       {status === "error" ? (
-        <p role="alert" className="text-sm text-signal-400">
+        <p role="alert" className="text-sm text-ink-100">
           That didn&apos;t send. Email{" "}
           <a className="underline" href={`mailto:${MAILTO}`}>
             {MAILTO}
@@ -167,7 +167,7 @@ function Field({
         type={type}
         name={name}
         required={required}
-        className="w-full rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 focus:border-signal-500 focus:outline-none"
+        className="w-full rounded-lg border border-ink-700 bg-ink-900 px-4 py-3 text-ink-100 focus:border-ink-300 focus:outline-none"
       />
     </label>
   );

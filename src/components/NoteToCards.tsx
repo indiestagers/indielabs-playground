@@ -297,7 +297,7 @@ export function NoteToCards() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="mt-8 inline-block text-ink-500 transition-transform group-hover:translate-x-1 group-hover:text-signal-500"
+                  className="mt-8 inline-block text-ink-500 transition-transform group-hover:translate-x-1 group-hover:text-ink-100"
                 >
                   →
                 </span>
