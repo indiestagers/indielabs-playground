@@ -19,7 +19,7 @@ function Demo({ slug }: { slug: string }) {
       return (
         <div className="demo demo-vera">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/office/night-1000.webp" alt="" loading="lazy" decoding="async" />
+          <img src="/office/empty-1000.webp" alt="" loading="lazy" decoding="async" />
           <i className="demo-vera-ring" />
           <p className="demo-tag">
             <span className="shift-live" /> Incoming · 11:42 PM

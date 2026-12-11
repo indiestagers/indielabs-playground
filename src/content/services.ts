@@ -40,10 +40,10 @@ export const SERVICES: Service[] = [
     nav: "Receptionist",
     name: "AI receptionist",
     kicker: "AI receptionist",
-    headline: "Every call answered.",
-    accent: "Even the ones at 11 PM.",
+    headline: "The call you miss is the job your competitor books.",
+    accent: "Vera answers, day or night.",
     summary:
-      "Vera picks up, answers questions, books the job and texts you the details. Callers hear a natural voice; you get the lead.",
+      "Vera picks up in your business name, says she's an AI assistant, takes the details and books the visit. You get the job on paper.",
     includes: [
       "Answers in your business name, 24/7",
       "Books into your calendar",
@@ -78,8 +78,8 @@ export const SERVICES: Service[] = [
     nav: "Ads",
     name: "Google Ads + Profile",
     kicker: "Google Ads + Business Profile",
-    headline: "Ads that end in a phone call.",
-    accent: "Not in a report you don't read.",
+    headline: "You're paying for leads. Make sure they turn into jobs.",
+    accent: "Every dollar accounted for.",
     summary:
       "We run your Google Ads and Business Profile, and the calls your ads bring in get answered and logged.",
     includes: [
@@ -116,8 +116,8 @@ export const SERVICES: Service[] = [
     nav: "CRM",
     name: "Leads + follow-up",
     kicker: "Leads + follow-up",
-    headline: "Every lead gets a follow-up.",
-    accent: "The follow-up happens without you.",
+    headline: "The first business to reply usually wins the job.",
+    accent: "Be first, every time.",
     summary:
       "Every call, form and ad lead lands in one list, and the texts and reminders go out on schedule until they book or say no.",
     includes: [
@@ -141,8 +141,8 @@ export const SERVICES: Service[] = [
     nav: "Websites",
     name: "Websites",
     kicker: "Websites",
-    headline: "A site people remember.",
-    accent: "And one that loads fast on a phone.",
+    headline: "Your website should book jobs, not just exist.",
+    accent: "Fast on the phone in their hand.",
     summary:
       "Custom sites built around one idea that suits your business. Ember & Oak, our concept build for a coffee roaster, shows the standard.",
     includes: [
@@ -167,8 +167,8 @@ export const SERVICES: Service[] = [
     nav: "Automations",
     name: "Smaller automations",
     kicker: "Smaller automations",
-    headline: "The busywork, handled.",
-    accent: "Quietly, every morning.",
+    headline: "The paperwork is eating your evenings.",
+    accent: "Hand it over.",
     summary:
       "Email summaries, answers from your own documents and data, and content that drafts itself for you to approve.",
     includes: [

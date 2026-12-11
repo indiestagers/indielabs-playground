@@ -17,78 +17,85 @@ export type ShiftScene = {
     | { kind: "auction"; query: string; bid: string; outcome: string }
     | { kind: "followup"; lead: string; waiting: string; text: string }
     | { kind: "inbox"; count: number; lines: string[] }
-    | { kind: "site"; url: string; outcome: string };
+    | { kind: "site"; url: string; outcome: string }
+    | { kind: "stub"; business: string; no: string; lines: string[]; stamp: string };
 };
 
 export const HERO = {
-  eyebrow: "Indielabs · AI for businesses without a tech team",
-  title: "Your business, after you close.",
-  accent: "We built the night shift.",
-  sub: "Calls answered, ads run, leads chased, inbox sorted and a website that works while you sleep. Set up by us, owned by you.",
+  eyebrow: "Indielabs · For local service businesses",
+  title: "Your phone rings at 2:47 AM. Somebody answers.",
+  accent: "Even when you're asleep.",
+  sub: "We set up the systems that answer your calls, follow up your leads and book the job while you run the business. Pay once and own it, or let us run it month to month.",
+  disclosure: "Vera is an AI assistant, and she tells callers so.",
 };
 
 export const SHIFT: ShiftScene[] = [
   {
-    at: 18 * 60 + 2,
-    service: "ai-receptionist",
-    href: "/ai-receptionist",
-    label: "AI receptionist",
-    line: "You lock up. The phone doesn't stop.",
+    at: 18 * 60 + 4,
+    service: "websites",
+    href: "/websites",
+    label: "Website",
+    line: "Your site loads before their thumb lifts. The call button is right at the top.",
     card: {
-      kind: "call",
-      caller: "Incoming call",
-      says: "“Water's coming through the ceiling. Can someone come tonight?”",
-      outcome: "Emergency. Forwarded to the on-call tech.",
+      kind: "site",
+      url: "reyesplumbing.com",
+      outcome: "Tap to call → Vera answers",
     },
   },
   {
-    at: 23 * 60 + 42,
-    service: "ai-receptionist",
-    href: "/ai-receptionist",
-    label: "AI receptionist",
-    line: "Vera books Thursday at ten, then texts you the details.",
-    card: {
-      kind: "call",
-      caller: "Incoming call",
-      says: "“Do you do estimates for a full bathroom?”",
-      outcome: "Booked Thursday, 10:00 AM. Summary sent.",
-    },
-  },
-  {
-    at: 24 * 60 + 70,
+    at: 19 * 60 + 40,
     service: "ads",
     href: "/ads",
     label: "Google Ads",
-    line: "Someone searches for exactly what you do.",
+    line: "Someone searches for exactly what you do. Your ad is there.",
     card: {
       kind: "auction",
       query: "emergency plumber near me",
       bid: "Your ad shows up",
-      outcome: "Tap to call → answered by Vera",
+      outcome: "They fill in the form",
     },
   },
   {
-    at: 24 * 60 + 3 * 60 + 30,
+    at: 19 * 60 + 41,
     service: "crm",
     href: "/crm",
     label: "Follow-up",
-    line: "A quote from Monday is still waiting. It gets a nudge.",
+    line: "The form gets a text back in about a minute, not tomorrow morning.",
     card: {
       kind: "followup",
-      lead: "Dana R. · bathroom estimate",
-      waiting: "Quote sent 3 days ago · no reply",
-      text: "Hi Dana, just checking you got the quote. Want me to hold Thursday for you?",
+      lead: "Sam K. · website form",
+      waiting: "Sent 7:40 PM · leaking water heater",
+      text: "Hi Sam, this is Reyes Plumbing. Thanks for reaching out. Want us to hold a slot tomorrow morning?",
     },
   },
   {
-    at: 24 * 60 + 6 * 60 + 15,
+    at: 24 * 60 + 2 * 60 + 47,
+    service: "ai-receptionist",
+    href: "/ai-receptionist",
+    label: "AI receptionist",
+    line: "A pipe bursts. Vera picks up, says what she is, and books it.",
+    card: {
+      kind: "stub",
+      business: "Reyes Plumbing",
+      no: "0247",
+      lines: [
+        "“Hi, I'm Vera, an AI assistant for Reyes Plumbing.”",
+        "Burst pipe, water shut off",
+        "Address taken",
+        "Tomorrow 7:30 AM slot held",
+      ],
+      stamp: "Booked 2:47 AM",
+    },
+  },
+  {
+    at: 24 * 60 + 5 * 60 + 12,
     service: "automations",
     href: "/automations",
     label: "Email summary",
-    line: "Forty-seven emails become three things to do.",
+    line: "The overnight inbox, sorted: 63 emails in, 6 that need you.",
     card: {
       kind: "inbox",
-      count: 47,
+      count: 63,
       lines: [
         "Reply to the Ortiz invoice question",
         "Approve Saturday's supply order",
@@ -97,16 +104,39 @@ export const SHIFT: ShiftScene[] = [
     },
   },
   {
-    at: 24 * 60 + 7 * 60 + 58,
-    service: "websites",
-    href: "/websites",
-    label: "Website",
-    line: "Before you open, a new customer has already found you.",
+    at: 24 * 60 + 6 * 60 + 40,
+    service: "ai-receptionist",
+    href: "/ai-receptionist",
+    label: "AI receptionist",
+    line: "A clinic patient moves an appointment before the doors open.",
     card: {
-      kind: "site",
-      url: "yourbusiness.com",
-      outcome: "Book online → Thursday, 2:00 PM",
+      kind: "call",
+      caller: "Incoming call · Northside Family Clinic",
+      says: "“Can I move my 9:40 to Friday?”",
+      outcome: "Moved to Friday, 9:40 AM. Front desk notified.",
     },
+  },
+];
+
+/** Dawn: what the night left on the desk. Illustrative, one per trade. */
+export const BOOKED = [
+  {
+    business: "Hart Realty",
+    no: "2318",
+    lines: ["Showing request, 418 Maple St", "Saturday 11:00 AM, pre-approved buyer"],
+    stamp: "Booked 11:18 PM",
+  },
+  {
+    business: "Reyes Plumbing",
+    no: "0247",
+    lines: ["Burst pipe, water shut off", "Tomorrow 7:30 AM slot held"],
+    stamp: "Booked 2:47 AM",
+  },
+  {
+    business: "Northside Family Clinic",
+    no: "0640",
+    lines: ["Moved Mrs. Ortiz from Thursday", "Friday 9:40 AM, front desk notified"],
+    stamp: "Booked 6:40 AM",
   },
 ];
 

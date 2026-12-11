@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { WorkOrder } from "@/components/WorkOrder";
 import { afterIdle } from "@/lib/afterIdle";
 import { useEffect, useRef } from "react";
 import { SHIFT, type ShiftScene } from "@/content/home";
@@ -32,6 +33,10 @@ const fmt = (min: number) => {
 function Card({ scene }: { scene: ShiftScene }) {
   const c = scene.card;
   switch (c.kind) {
+    case "stub":
+      return (
+        <WorkOrder business={c.business} no={c.no} lines={c.lines} stamp={c.stamp} className="wo-live" />
+      );
     case "call":
       return (
         <div className="shift-card">
@@ -81,6 +86,7 @@ function Card({ scene }: { scene: ShiftScene }) {
             {c.lines.map((l) => (
               <li key={l}>{l}</li>
             ))}
+            <li className="shift-more">+ 3 more that need you · {c.count - 6} filed</li>
           </ol>
         </div>
       );
@@ -102,10 +108,10 @@ function Card({ scene }: { scene: ShiftScene }) {
 }
 
 /**
- * Vera's office, full-bleed behind the stage. The photo sits in a frame
+ * The empty office, full-bleed behind the stage. Vera is never shown; the
+ * lamp, the phone and the window light carry her. The photo sits in a frame
  * locked to its own aspect ratio and sized to cover the stage, so the light
- * overlays (windows, lamp, phone, screen glow on her face) stay on the
- * right objects at any viewport. Scroll drives them through CSS variables
+ * overlays stay on the right objects at any viewport. Scroll drives them through CSS variables
  * and `data-kind` on the section.
  */
 function Office() {
@@ -116,8 +122,8 @@ function Office() {
             layer inside a fixed-ratio frame; next/image's wrapper fights it. */}
         <img
           className="office-img"
-          src="/office/night-1600.webp"
-          srcSet="/office/night-1000.webp 1000w, /office/night-1600.webp 1600w, /office/night-1920.webp 1920w"
+          src="/office/empty-1600.webp"
+          srcSet="/office/empty-1000.webp 1000w, /office/empty-1600.webp 1600w, /office/empty-1920.webp 1920w"
           sizes="(max-width: 767px) 200vw, 100vw"
           alt=""
           loading="lazy"
@@ -181,6 +187,18 @@ export function NightShift() {
                 { autoAlpha: 1, y: 0, duration: 0.2 },
                 i + 0.3,
               );
+              // The work order types itself out, tears, and gets stamped.
+              const lines = s.querySelectorAll("[data-line]");
+              if (lines.length) {
+                gsap.set(lines, { clipPath: "inset(0 100% 0 0)" });
+                gsap.set(s.querySelector("[data-stamp]"), { autoAlpha: 0, scale: 1.8 });
+                lines.forEach((ln, k) =>
+                  tl.to(ln, { clipPath: "inset(0 0% 0 0)", duration: 0.1, ease: "steps(22)" }, i + 0.08 + k * 0.11),
+                );
+                const end = i + 0.08 + lines.length * 0.11;
+                tl.to(s.querySelector("[data-wo-top]"), { rotate: -2.5, y: -10, x: -4, duration: 0.08, ease: "power3.out" }, end + 0.02);
+                tl.to(s.querySelector("[data-stamp]"), { autoAlpha: 1, scale: 1, duration: 0.06, ease: "back.out(2)" }, end + 0.08);
+              }
             });
             // Hold the last scene, then let it settle.
             tl.to({}, { duration: 0.6 }, n - 0.6);
@@ -198,8 +216,11 @@ export function NightShift() {
                 const t = self.progress * n - 0.5;
                 const i = Math.max(0, Math.min(n - 2, Math.floor(t)));
                 const f = Math.max(0, Math.min(1, t - i));
-                const min =
-                  t <= 0
+                const activeNow = Math.min(n - 1, Math.floor(self.progress * n));
+                // The clock stops while Vera takes the 2:47 call.
+                const min = SHIFT[activeNow].card.kind === "stub"
+                  ? SHIFT[activeNow].at
+                  : t <= 0
                     ? SHIFT[0].at
                     : t >= n - 1
                       ? SHIFT[n - 1].at

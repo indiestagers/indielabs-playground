@@ -7,6 +7,7 @@ import { serviceBySlug } from "@/content/services";
 import { ReceptionHero } from "@/components/ReceptionHero";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { NoteToCards } from "@/components/NoteToCards";
+import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
 import { NightSpine } from "@/components/NightSpine";
 import { VoicePill } from "@/components/VoicePill";
 import { Reveal } from "@/components/Reveal";
@@ -51,24 +52,25 @@ export default function AiReceptionistPage() {
         <section className="border-t border-ink-800 px-6 py-24 md:px-10 md:py-36">
           <div className="mx-auto max-w-5xl">
             <Reveal>
-              <p className="eyebrow mb-8">What we actually do</p>
+              <p className="eyebrow mb-8">AI receptionist</p>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="font-display text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-ink-100 md:text-5xl">
-                Most businesses don&apos;t need an AI strategy.
-                <span className="text-ink-400">
-                  {" "}
-                  They need the phone answered at 7pm on a Sunday.
-                </span>
-              </p>
+              <h2 className="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.04em] text-ink-100 md:text-6xl">
+                The call you miss is the job your competitor books.
+              </h2>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="accent-line mt-8 text-xl text-signal-500 md:text-3xl">
-                So we build the boring, profitable part.
+              <p className="accent-line mt-6 text-2xl text-signal-500 md:text-4xl">
+                Vera answers, day or night.
+              </p>
+              <p className="mt-6 max-w-md font-mono text-xs tracking-[0.08em] text-ink-400 uppercase">
+                Vera is an AI assistant, and she tells every caller so.
               </p>
             </Reveal>
           </div>
         </section>
+
+        <PainAndSteps slug="ai-receptionist" />
 
         {/* ---- What we spotted ------------------------------------- */}
         <ProblemSection chips={service.chips} />
@@ -126,6 +128,8 @@ export default function AiReceptionistPage() {
           </div>
           <VoiceStudio />
         </section>
+
+        <ServiceFaq slug="ai-receptionist" />
 
         <div id="plan" className="relative z-10 bg-ink-950">
           <SinglePlan slug="answer" />

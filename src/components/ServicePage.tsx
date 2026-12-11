@@ -4,6 +4,7 @@ import type { Service } from "@/content/services";
 import { ProblemSection } from "@/components/ProblemChip";
 import { SinglePlan } from "@/components/PlansSection";
 import { Reveal } from "@/components/Reveal";
+import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { QUOTED_TERMS } from "@/content/plans";
 
@@ -26,7 +27,7 @@ export function ServicePage({
         <section className="relative">
           <div className="page px-5 pt-[calc(var(--header-h)+5rem)] pb-20 md:px-10 md:pt-[calc(var(--header-h)+8rem)] md:pb-28">
             <p className="eyebrow mb-8">{service.kicker}</p>
-            <h1 className="h-display max-w-5xl text-[clamp(2.75rem,8vw,7.5rem)]">
+            <h1 className="h-display max-w-5xl text-[clamp(2.5rem,6.5vw,6rem)]">
               {service.headline}
               <br />
               <span className="accent-line font-normal text-signal-500">
@@ -48,9 +49,11 @@ export function ServicePage({
           </div>
         </section>
 
-        <ProblemSection chips={service.chips} />
+        <PainAndSteps slug={service.slug} />
 
         {signature}
+
+        <ProblemSection chips={service.chips} />
 
         <section aria-labelledby="includes" className="border-t border-ink-800">
           <div className="page grid gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.3fr]">
@@ -70,6 +73,8 @@ export function ServicePage({
             </ul>
           </div>
         </section>
+
+        <ServiceFaq slug={service.slug} />
 
         {service.planSlug ? (
           <div id="plan">

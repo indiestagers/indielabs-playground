@@ -29,7 +29,7 @@ export const AVATAR = {
    * script, the on-screen kinetic type, and the OG description cannot drift
    * apart.
    */
-  revealLine: "I'm not a person — and not one of them could tell.",
+  revealLine: "I'm an AI receptionist, and I tell every caller.",
 
   /**
    * ElevenLabs voice id. MUST match the voice on every demo assistant in

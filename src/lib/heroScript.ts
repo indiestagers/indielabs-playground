@@ -35,7 +35,7 @@ export const BEATS: Beat[] = [
   { at: 7.5, text: "This office closed at six.", tone: "muted" },
   {
     at: 9.3,
-    text: "I'm not a person — and not one of them could tell.",
+    text: "I'm an AI receptionist, and I tell every caller.",
     tone: "accent",
   },
 ];

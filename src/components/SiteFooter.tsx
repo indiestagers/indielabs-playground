@@ -13,8 +13,8 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm text-ink-400">
-            AI for businesses without a tech team. We build it, connect it and
-            keep it working.
+            Calls, leads, ads and websites for local service businesses. We
+            build it, connect it and keep it working.
           </p>
         </div>
         <nav aria-label="Services">
@@ -40,7 +40,7 @@ export function SiteFooter() {
       </div>
       <div className="page flex flex-col gap-2 border-t border-ink-800 px-5 py-6 text-xs text-ink-400 sm:flex-row sm:justify-between md:px-10">
         <span>© {new Date().getFullYear()} Indielabs.</span>
-        <span>Built in-house, like everything we sell.</span>
+        <span>Vera is an AI assistant. Every stat on this site links to its source.</span>
       </div>
     </footer>
   );

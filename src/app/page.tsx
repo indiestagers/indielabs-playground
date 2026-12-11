@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Objections } from "@/components/Objections";
+import { BookedTrio } from "@/components/BookedTrio";
 import { NightShift } from "@/components/NightShift";
 import { PlansSection } from "@/components/PlansSection";
 import { Reveal } from "@/components/Reveal";
@@ -27,7 +29,7 @@ export default function Home() {
         {/* ---- Hero ------------------------------------------------ */}
         <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden">
           <Image
-            src="/vera/hero-3d.jpg"
+            src="/office/empty-1920.jpg"
             alt=""
             fill
             priority
@@ -40,7 +42,7 @@ export default function Home() {
           />
           <div className="page px-5 pt-[calc(var(--header-h)+4rem)] pb-14 md:px-10 md:pb-20">
             <p className="eyebrow mb-6">{HERO.eyebrow}</p>
-            <h1 className="h-display max-w-6xl text-[clamp(3rem,9.5vw,9.5rem)]">
+            <h1 className="h-display max-w-6xl text-[clamp(2.75rem,7.5vw,7.5rem)]">
               {HERO.title}
               <span className="block accent-line font-normal text-signal-500">
                 {HERO.accent}
@@ -53,15 +55,19 @@ export default function Home() {
                   Talk to Vera now
                 </Link>
                 <Link href="#plans" className="pill pill-ghost">
-                  See plans
+                  See the plans
                 </Link>
               </div>
             </div>
+            <p className="mt-6 font-mono text-xs tracking-[0.08em] text-ink-400 uppercase">
+              {HERO.disclosure}
+            </p>
           </div>
         </section>
 
         {/* ---- Signature: the night shift ------------------------- */}
         <NightShift />
+        <BookedTrio />
 
         {/* The strongest sourced finding behind each service. */}
         <ProblemSection
@@ -104,7 +110,7 @@ export default function Home() {
               Five things.
               <span className="accent-line font-normal text-signal-500">
                 {" "}
-                We'll tell you if one won't pay off.
+                We&apos;ll tell you if one won&apos;t pay off.
               </span>
             </h2>
             <div className="mt-14">
@@ -115,14 +121,16 @@ export default function Home() {
 
         <PlansSection />
 
+        <Objections />
+
         {/* ---- Closing --------------------------------------------- */}
         <section className="border-t border-ink-800">
           <div className="page px-5 py-28 text-center md:px-10 md:py-40">
             <p className="eyebrow mb-8">Before you decide anything</p>
-            <h2 className="h-display mx-auto max-w-4xl text-5xl md:text-8xl">
-              Call her.
+            <h2 className="h-display mx-auto max-w-4xl text-5xl md:text-7xl">
+              Tonight, your phone will ring after hours.
               <span className="block accent-line font-normal text-signal-500">
-                She&apos;s up anyway.
+                Decide now who answers it.
               </span>
             </h2>
             <div className="mt-12 flex flex-wrap justify-center gap-3">

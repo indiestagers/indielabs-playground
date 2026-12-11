@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/content/contact";
 
 /**
  * Contact form.
@@ -18,7 +19,7 @@ import { useState } from "react";
  */
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-const MAILTO = "hello@indielabs.ai";
+const MAILTO = CONTACT_EMAIL;
 
 const INTERESTS = [
   "AI receptionist",
@@ -36,15 +37,26 @@ export function ContactForm() {
 
   if (!ENDPOINT) {
     return (
-      <div className="rounded-xl border border-ink-800 bg-ink-900/60 p-8">
-        <p className="eyebrow mb-3">Direct</p>
+      <div className="rounded-xl border border-ink-800 bg-ink-900 p-8">
+        <p className="eyebrow mb-3">Write to us</p>
         <p className="text-ink-300">
-          The form isn&apos;t wired to an inbox yet. Email us and we&apos;ll
-          reply the same day.
+          Tell us your trade, your town, and what keeps slipping. The button
+          opens your email app with our address filled in; a person reads it
+          and replies to set up the call.
         </p>
-        <a href={`mailto:${MAILTO}`} className="pill pill-solid mt-6">
-          {MAILTO}
-        </a>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`mailto:${MAILTO}?subject=${encodeURIComponent("20-minute call")}`}
+            className="pill pill-solid"
+          >
+            Email {MAILTO}
+          </a>
+          {CONTACT_PHONE ? (
+            <a href={`tel:${CONTACT_PHONE.replace(/[^+\d]/g, "")}`} className="pill pill-ghost">
+              Call {CONTACT_PHONE}
+            </a>
+          ) : null}
+        </div>
       </div>
     );
   }
