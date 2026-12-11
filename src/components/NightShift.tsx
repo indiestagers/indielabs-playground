@@ -174,7 +174,7 @@ export function NightShift() {
                   { autoAlpha: 0, y: -24, duration: 0.18, ease: "power2.in" },
                   i - 0.2,
                 );
-                tl.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i);
+                tl.to(s, { autoAlpha: 1, y: 0, duration: 0.22 }, i - 0.04);
               }
               tl.to(
                 s.querySelectorAll("[data-step]"),

@@ -107,7 +107,7 @@ export function NightSpine() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed left-5 bottom-5 z-50 flex flex-col gap-1 transition-opacity duration-500 md:left-8 md:bottom-8 ${
+      className={`pointer-events-none fixed left-5 bottom-5 z-50 hidden flex-col md:flex gap-1 transition-opacity duration-500 md:left-8 md:bottom-8 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

@@ -108,7 +108,7 @@ export default function AiReceptionistPage() {
         </section>
 
         {/* ---- Voice studio --------------------------------------- */}
-        <section id="studio" aria-labelledby="studio-title" className="border-t border-ink-800 pt-24 pb-28 md:pt-32">
+        <section id="studio" aria-labelledby="studio-title" className="relative z-10 border-t border-ink-800 bg-ink-950 pt-24 pb-28 md:pt-32">
           <div className="mx-auto mb-16 max-w-5xl px-6 md:mb-20 md:px-10">
             <p className="eyebrow mb-6">Voice studio</p>
             <h2 id="studio-title" className="max-w-3xl font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-ink-100 md:text-7xl">
@@ -127,7 +127,7 @@ export default function AiReceptionistPage() {
           <VoiceStudio />
         </section>
 
-        <div id="plan">
+        <div id="plan" className="relative z-10 bg-ink-950">
           <SinglePlan slug="answer" />
         </div>
       </main>

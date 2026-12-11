@@ -32,6 +32,13 @@ const STEPS = [
 
 const Q = "What did we charge the Ortiz job last spring?";
 
+// Same split as the summary email's footer.
+const FILED = [
+  { name: "promotions", n: 31 },
+  { name: "receipts", n: 9 },
+  { name: "notifications", n: 4 },
+];
+
 // Where the answer is looked up (illustrative counts).
 const SOURCES = [
   { name: "Invoices", n: "1,284 files", hit: true },
@@ -60,6 +67,7 @@ export function InboxReads() {
       set(panes, { autoAlpha: 0 });
       set(panes[0], { autoAlpha: 1 });
       set(ans, { autoAlpha: 0, y: 10 });
+      set(el.querySelectorAll("[data-filed] > *"), { autoAlpha: 0 });
       // The overnight mail is in the panel from the first frame; it settles
       // in with a small lift rather than appearing from nothing.
       tl.fromTo(rows, { y: 6 }, { y: 0, stagger: 0.03, duration: 0.2 }, 0.05);
@@ -73,6 +81,12 @@ export function InboxReads() {
       swap(1);
       tl.to(drop, { autoAlpha: 0, x: 40, height: 0, paddingBlock: 0, marginBlock: 0, stagger: 0.03, duration: 0.3, ease: "power2.in" }, 1.05);
       tl.to(keep, { "--hot": 1, duration: 0.2 }, 1.45);
+      tl.fromTo(
+        el.querySelectorAll("[data-filed] > *"),
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.25, immediateRender: false },
+        1.35,
+      );
 
       // 2 → 3: the summary email.
       swap(2);
@@ -132,6 +146,14 @@ export function InboxReads() {
                   </li>
                 ))}
               </ul>
+              {/* Where the rest went: fills the space the noise leaves. */}
+              <div data-filed className="inb-filed">
+                {FILED.map((f) => (
+                  <span key={f.name} className="inb-pile">
+                    <b>{f.n}</b> {f.name}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div data-pane className="inb-pane">

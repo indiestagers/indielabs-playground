@@ -31,7 +31,7 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
         el.classList.add("stub-in");
         io.disconnect();
       },
-      { rootMargin: "0px 0px -10% 0px" },
+      { rootMargin: "0px 0px -4% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

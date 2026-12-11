@@ -1751,8 +1751,8 @@ html.menu-open body {
 .stub-armed > .stub-perf { transform: scale(0); }
 .stub-armed > .stub-fix { opacity: 0; transform: translateX(-8px); }
 .stub > * { transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo); }
-.stub > .stub-perf { transition-duration: 0.35s; transition-delay: 0.35s; }
-.stub > .stub-fix { transition-delay: 0.6s; }
+.stub > .stub-perf { transition-duration: 0.3s; transition-delay: 0.18s; }
+.stub > .stub-fix { transition-delay: 0.32s; }
 /* Must out-rank the hidden states above (.stub-half:first-child is 0,3,0),
    or an armed stub never shows. */
 .stub-armed.stub-in > .stub-half,
@@ -1808,3 +1808,21 @@ html.menu-open .voice-pill { display: none; }
 }
 @keyframes dawn-glow { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sun-rise { from { opacity: 0; translate: -50% 18vw; } to { opacity: 1; translate: -50% 0; } }
+
+/* Inbox stage: the piles the noise was filed into. */
+.inb-filed { display: none; }
+.sig.is-live .inb-filed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 1.25rem; }
+.inb-pile {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0.8rem;
+  border: 1px solid var(--color-ink-800);
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--color-ink-900), var(--color-ink-900)) padding-box,
+    repeating-linear-gradient(180deg, var(--color-ink-800) 0 2px, transparent 2px 5px) border-box;
+  box-shadow: 0 4px 0 -1px var(--color-ink-800), 0 8px 0 -2px rgb(255 255 255 / 0.04);
+  font-size: 0.75rem;
+  color: var(--color-ink-400);
+}
+.inb-pile b { font: 700 1.5rem/1 var(--font-display); color: var(--color-ink-100); letter-spacing: -0.03em; }
