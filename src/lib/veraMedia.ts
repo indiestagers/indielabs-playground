@@ -9,18 +9,9 @@
  * - Same night-office world: near-black room, one warm amber lamp, no second hue.
  * - `poster` is the LCP image. It must be the first frame of `pickup`, so the
  *   cut from still to video is invisible. Keep it a webp under ~120 KB.
- * - `sequence` frame 0 must equal the last frame of `turn` (NoteToCards lifts
- *   off it). Set it to null when there is no matching frame sequence, and the
- *   section fades straight to the cards over the live hero instead.
+ * - `turn` stays on screen under the call story (CallStory), dimmed, so it
+ *   should loop cleanly.
  */
-
-export type FrameSequence = {
-  /** Folder under /public holding f001.jpg … (16:9) */
-  dir: string;
-  /** Same frames cut 9:16 around her, for portrait screens. */
-  portraitDir?: string;
-  count: number;
-};
 
 /** Screens that get the 9:16 cut (phones, portrait tablets). */
 export const PORTRAIT_QUERY = "(max-aspect-ratio: 4/5)";
@@ -35,9 +26,7 @@ export type VeraMedia = {
   turnLoops: boolean;
   /** First frame of `pickup`; the LCP image while it buffers. */
   poster: string;
-  /** The note-lift scrub on /ai-receptionist, or null to skip it. */
-  sequence: FrameSequence | null;
-  /** Horizontal crop origin shared by the hero video and the sequence canvas. */
+  /** Horizontal crop origin of the 16:9 hero clips (portrait cuts are centred). */
   cropX: number;
   /** Receptionist row thumbnail in the home services list. */
   homeThumb: string;
@@ -56,7 +45,6 @@ export const VERA: VeraMedia = {
     turn: "/vera/robot/robot-b-720x1280.mp4",
     poster: "/vera/robot/robot-a-poster-720x1280.jpg",
   },
-  sequence: { dir: "/vera/robot/lift-1280", portraitDir: "/vera/robot/lift-720x1280", count: 120 },
   cropX: 0.42,
   homeThumb: "/office/night-800.webp",
 };

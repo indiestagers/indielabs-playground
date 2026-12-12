@@ -220,10 +220,8 @@ export function ReceptionHero({
               src={toCameraClipSrc}
               srcPortrait={portrait?.turn}
               visible={phase === "toCamera"}
-              // Holds its last frame instead of looping. A loop would restart
-              // her line under the note's flight, and the note needs one
-              // stable frame to lift off — that's the whole reason the
-              // alignment is tractable. See NoteToCards.
+              // Loops (the robot cut) or holds its last frame (older looks).
+              // CallStory plays over it while she stays on screen.
               loop={toCameraLoops}
               freezeOnEnd={!toCameraLoops}
             />
@@ -251,41 +249,6 @@ export function ReceptionHero({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,5,6,0.85)_100%)]"
       />
-
-      {/* ---- Wordmark, occluded ------------------------------------- */}
-      {/* Parked in the upper 42% so it never lands behind the copy block.
-          Ghost type behind body text is the fastest way to look amateur. */}
-      <div
-        data-hero-copy
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[42%] flex -translate-y-1/2 justify-center"
-      >
-        <motion.span
-          // Settles by scale only. Fading it in from 0 made this 7% ghost
-          // word the page's LCP, ~1.6 s late on mobile.
-          initial={reduceMotion ? false : { scale: 1.06 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-          className="occluded-word block select-none"
-        >
-          {/* SVG text, not a text node: a 7% ghost word must not be the
-              page's LCP element (Lighthouse measured it at 3.8 s). */}
-          <svg viewBox="0 0 1000 150" className="h-auto w-[min(92vw,78rem)] overflow-visible">
-            <text
-              x="500"
-              y="122"
-              textAnchor="middle"
-              textLength="980"
-              lengthAdjust="spacingAndGlyphs"
-              fill="currentColor"
-              className="text-ink-100/[0.07]"
-              style={{ font: "800 150px var(--font-display)", letterSpacing: "-0.045em" }}
-            >
-              INDIELABS
-            </text>
-          </svg>
-        </motion.span>
-      </div>
 
       {/* Bottom scrim — guarantees the copy sits on darkness. */}
       <div

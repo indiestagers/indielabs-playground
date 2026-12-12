@@ -2137,4 +2137,140 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
    crop follows VERA.cropX; portrait screens get the 9:16 cut, centred. The
    NoteToCards canvas uses the same origins, so its frame 0 lines up. */
 .rh-hero { --hero-x: var(--rh-x, 52%); }
+
+/* ---- /ai-receptionist: one call becoming one booked job (CallStory) ---- */
+.cs-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0; visibility: hidden; }
+/* Captions sit in the lower half on phones (her face stays clear), and in a
+   right-hand column over the dark side of the room on wider screens. */
+/* Story, scrim: one viewport tall at the top of the section. On phones the
+   stacked cards make the section much taller than the screen. */
+.cs-scrim, .cs-story { inset: 0 0 auto 0; height: 100svh; }
+.cs-scrim { background: linear-gradient(to top, var(--color-ink-950) 0%, rgb(5 5 6 / 0.9) 38%, transparent 68%); }
+.cs-story {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 1.5rem 7.5rem;
+  pointer-events: none;
+}
+.cs-col { width: 100%; max-width: 26rem; }
+.cs-example {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-400);
+}
+.cs-stack { display: grid; align-items: end; }
+.cs-stack > .cs-beat { grid-area: 1 / 1; }
+.cs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--color-ink-700);
+  border-radius: 999px;
+  background: var(--color-ink-900);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-200);
+}
+.cs-chip .shift-live { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.cs-lines { display: grid; gap: 0.9rem; }
+.cs-line { display: grid; gap: 0.25rem; }
+.cs-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-400);
+}
+.cs-vera .cs-who { color: var(--color-ink-100); }
+.cs-said { font-size: 1.0625rem; line-height: 1.35; color: var(--color-ink-300); }
+.cs-vera .cs-said { color: var(--color-ink-100); }
+/* Her voice: five bars, transform only, running only on the live line. */
+.cs-wave { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+.cs-wave i {
+  display: block;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--color-ink-100);
+  transform: scaleY(0.25);
+  animation: cs-talk 0.9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.cs-wave i:nth-child(2) { animation-delay: -0.55s; animation-duration: 0.7s; }
+.cs-wave i:nth-child(3) { animation-delay: -0.2s; animation-duration: 1.05s; }
+.cs-wave i:nth-child(4) { animation-delay: -0.75s; animation-duration: 0.8s; }
+.cs-wave i:nth-child(5) { animation-delay: -0.4s; animation-duration: 0.95s; }
+.cs-line.is-live .cs-wave i { animation-play-state: running; }
+@keyframes cs-talk { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+.cs-ticket .wo { margin-inline: auto; max-width: 23rem; }
+.cs-accent { margin-top: 1.4rem; text-align: center; font-size: 1.375rem; }
+.cs-notif {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-ink-700);
+  border-radius: 1.1rem;
+  background: #1a1a1e;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+.cs-app {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: var(--color-ink-950);
+  border: 1px solid var(--color-ink-700);
+}
+.cs-app span { width: 7px; height: 7px; border-radius: 50%; background: var(--color-signal-500); }
+.cs-notif-body { display: grid; gap: 0.15rem; min-width: 0; }
+.cs-notif-head { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8125rem; color: var(--color-ink-400); }
+.cs-notif-head b { font-weight: 600; color: var(--color-ink-100); }
+.cs-notif-text { font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-100); }
+.cs-tally {
+  margin-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-400);
+}
+.cs-tally b { font-weight: 500; color: var(--color-ink-100); font-variant-numeric: tabular-nums; }
+/* Phones: chip and tally on one line each. */
+@media (max-width: 479px) {
+  .cs-chip { gap: 0.5rem; padding-inline: 0.7rem; font-size: 0.625rem; letter-spacing: 0; white-space: nowrap; }
+  .cs-tally { font-size: 0.6875rem; letter-spacing: 0; }
+}
+@media (min-width: 768px) {
+  .cs-scrim { background: linear-gradient(to left, rgb(5 5 6 / 0.94) 0%, rgb(5 5 6 / 0.8) 32%, transparent 62%); }
+  .cs-story { align-items: center; justify-content: flex-end; padding: 0 max(2.5rem, 7vw) 0 0; }
+  .cs-col { max-width: 25rem; }
+  .cs-stack { align-items: center; }
+  .cs-said { font-size: 1.1875rem; }
+}
+/* Reduced motion: no pin. A static transcript plus the ticket, above the
+   cards. (After the rules above so it wins.) */
+@media (prefers-reduced-motion: reduce) {
+  .cs { padding: 6rem 0 5rem; }
+  .cs-layer { display: none; }
+  .cs-story { position: static; height: auto; display: flex; justify-content: center; align-items: flex-start; padding: 0 1.5rem 5rem; }
+  .cs-stack { gap: 2.5rem; }
+  .cs-stack > .cs-beat { grid-area: auto; }
+  .cs-morning { display: none; }
+  .cs-wave i { animation: none; }
+  .cs-cards { padding-top: 0; }
+}
 @media (max-aspect-ratio: 4/5) { .rh-hero { --hero-x: 50%; } }

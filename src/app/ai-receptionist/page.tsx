@@ -7,7 +7,7 @@ import { serviceBySlug } from "@/content/services";
 import { ReceptionHero } from "@/components/ReceptionHero";
 import { VERA } from "@/lib/veraMedia";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { NoteToCards } from "@/components/NoteToCards";
+import { CallStory } from "@/components/CallStory";
 import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
 import { NightSpine } from "@/components/NightSpine";
 import { LazyVoicePill } from "@/components/LazyVoicePill";
@@ -49,8 +49,8 @@ export default function AiReceptionistPage() {
       <LazyVoicePill waitForHero />
 
       <main id="main" className="relative z-10">
-        {/* ---- The note she wrote, becoming the work ---------------- */}
-        <NoteToCards />
+        {/* ---- One call, one booked job; then the cards ------------ */}
+        <CallStory />
 
         {/* ---- The pitch ------------------------------------------- */}
         <section className="border-t border-ink-800 px-6 py-24 md:px-10 md:py-36">
