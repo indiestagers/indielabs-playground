@@ -28,7 +28,7 @@ export function VoiceStudio() {
   const inCall = state === "active" || state === "connecting";
 
   const onPick = (p: Persona) => {
-    if (!p.assistantId) return;
+    if (!p.live) return;
     // Switching persona mid-call would silently talk to the wrong agent.
     if (inCall) stop();
     setActive(p);
@@ -61,7 +61,7 @@ export function VoiceStudio() {
       >
         {PERSONAS.map((p) => {
           const selected = p.slug === active.slug;
-          const unavailable = !p.assistantId;
+          const unavailable = !p.live;
           return (
             <button
               key={p.slug}

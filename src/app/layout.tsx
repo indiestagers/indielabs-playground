@@ -49,6 +49,24 @@ const geistMono = Geist_Mono({
   display: "optional",
 });
 
+/** Set on the GitHub Pages export only (next.config.ts). Same-origin
+ *  everything: no third-party scripts, media or connections. */
+const STATIC_CSP = process.env.NEXT_PUBLIC_STATIC_CSP
+  ? [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "media-src 'self' data: blob:",
+      "font-src 'self' data:",
+      "connect-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-src 'none'",
+    ].join("; ")
+  : null;
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://indielabs.ai"),
   title: {
@@ -66,6 +84,7 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image" },
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -74,6 +93,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${archivo.variable} ${inter.variable} ${instrument.variable} ${geistMono.variable} h-full antialiased`}
     >
+      {STATIC_CSP ? (
+        <head>
+          {/* Static hosts can't send headers, so the policy rides in a meta
+              tag. Inline script/style stay allowed: Next's static export
+              inlines its bootstrap and styles (no nonces without a server). */}
+          <meta httpEquiv="Content-Security-Policy" content={STATIC_CSP} />
+        </head>
+      ) : null}
       <body className="grain min-h-full flex flex-col bg-ink-950 text-ink-100">
         <SiteHeader />
         {children}

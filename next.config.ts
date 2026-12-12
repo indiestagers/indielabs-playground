@@ -30,9 +30,17 @@ const nextConfig: NextConfig = {
           // Also build with NEXT_PUBLIC_VAPI_PUBLIC_KEY unset (see the build
           // script) so no key ships.
           NEXT_PUBLIC_VOICE_CALLS: "off",
+          // Meta-tag CSP (lib in app/layout.tsx); static hosts send no headers.
+          NEXT_PUBLIC_STATIC_CSP: "1",
         },
         // The Vapi SDK never ships on Pages: a stub stands in for it.
-        turbopack: { resolveAlias: { "@vapi-ai/web": "./src/lib/vapiStub.ts" } },
+        turbopack: {
+          resolveAlias: {
+            "@vapi-ai/web": "./src/lib/vapiStub.ts",
+            // …and no call code at all: the hook is a permanently idle stand-in.
+            "@/lib/useVapiCall": "./src/lib/useVapiCallOff.ts",
+          },
+        },
         // redirects() is not supported in an export: /voice-agents and
         // /services are small static pages that redirect instead.
       }

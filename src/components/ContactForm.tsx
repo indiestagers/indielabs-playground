@@ -35,6 +35,20 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
+  // No endpoint and no verified address: nothing to send to. Say so plainly
+  // (no button that goes nowhere); the form never POSTs.
+  if (!ENDPOINT && !MAILTO) {
+    return (
+      <div className="rounded-xl border border-ink-800 bg-ink-900 p-8">
+        <p className="eyebrow mb-3">Book a call</p>
+        <p className="text-ink-300">
+          Online booking opens here soon. Tell us your trade, your town and what
+          keeps slipping, and we&apos;ll set up twenty minutes.
+        </p>
+      </div>
+    );
+  }
+
   if (!ENDPOINT) {
     return (
       <div className="rounded-xl border border-ink-800 bg-ink-900 p-8">
@@ -138,11 +152,17 @@ export function ContactForm() {
 
       {status === "error" ? (
         <p role="alert" className="text-sm text-ink-100">
-          That didn&apos;t send. Email{" "}
-          <a className="underline" href={`mailto:${MAILTO}`}>
-            {MAILTO}
-          </a>{" "}
-          instead and we&apos;ll pick it up.
+          {MAILTO ? (
+            <>
+              That didn&apos;t send. Email{" "}
+              <a className="underline" href={`mailto:${MAILTO}`}>
+                {MAILTO}
+              </a>{" "}
+              instead and we&apos;ll pick it up.
+            </>
+          ) : (
+            "That didn't send. Please try again in a minute."
+          )}
         </p>
       ) : null}
     </form>

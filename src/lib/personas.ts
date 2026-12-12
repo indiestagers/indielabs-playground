@@ -1,3 +1,4 @@
+
 /**
  * Demo persona registry.
  *
@@ -27,11 +28,18 @@ export type Persona = {
   /** Suggested opening lines for the visitor to try. */
   prompts: string[];
   /**
-   * Vapi assistant id. `null` = not built yet; the UI renders the chip
-   * disabled rather than failing at call time.
+   * Vapi assistant id. `null` = not built yet, or the build has the live demo
+   * off (the ids then never reach the bundle). Use `live` for "is this agent
+   * built"; the UI shows unbuilt chips disabled rather than failing at call time.
    */
   assistantId: string | null;
+  /** The agent exists (independent of whether this build can call it). */
+  live: boolean;
 };
+
+// Inlined env compare (not CALLS_ON from lib/voiceDemo): the minifier only
+// folds a literal, so with the demo off the ids are removed from the bundle.
+const CALLS = process.env.NEXT_PUBLIC_VOICE_CALLS !== "off";
 
 export const PERSONAS: Persona[] = [
   {
@@ -46,7 +54,8 @@ export const PERSONAS: Persona[] = [
       "Can I see it this Saturday?",
     ],
     // "Talking Website - Realtor (Generic)"
-    assistantId: "7924e3f2-2b92-4e5e-aca2-fcf9901e6a32",
+    assistantId: CALLS ? "7924e3f2-2b92-4e5e-aca2-fcf9901e6a32" : null,
+    live: true,
   },
   {
     slug: "real-estate-receptionist",
@@ -60,7 +69,8 @@ export const PERSONAS: Persona[] = [
       "What are your office hours?",
     ],
     // "Real Estate Receptionist"
-    assistantId: "3e56e6d2-253b-4a77-8214-5c2525f0780d",
+    assistantId: CALLS ? "3e56e6d2-253b-4a77-8214-5c2525f0780d" : null,
+    live: true,
   },
   {
     slug: "dental",
@@ -74,6 +84,7 @@ export const PERSONAS: Persona[] = [
       "I need to move my cleaning to next week.",
     ],
     assistantId: null,
+    live: false,
   },
   {
     slug: "restaurant",
@@ -86,6 +97,7 @@ export const PERSONAS: Persona[] = [
       "How long is the wait right now?",
     ],
     assistantId: null,
+    live: false,
   },
   {
     slug: "clinic",
@@ -99,10 +111,11 @@ export const PERSONAS: Persona[] = [
       "Can you refill my prescription?",
     ],
     assistantId: null,
+    live: false,
   },
 ];
 
-export const LIVE_PERSONAS = PERSONAS.filter((p) => p.assistantId !== null);
+export const LIVE_PERSONAS = PERSONAS.filter((p) => p.live);
 
 export function getPersona(slug: string): Persona | undefined {
   return PERSONAS.find((p) => p.slug === slug);
