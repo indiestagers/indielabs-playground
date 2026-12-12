@@ -13,6 +13,7 @@ import { SERVICES } from "@/content/services";
 import { ServicesIndex } from "@/components/ServicesIndex";
 import { ABOUT, HERO } from "@/content/home";
 import { withBase } from "@/lib/withBase";
+import { CALLS_ON } from "@/lib/voiceDemo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -54,9 +55,15 @@ export default function Home() {
             <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
               <p className="max-w-lg text-lg text-ink-300">{HERO.sub}</p>
               <div className="flex flex-wrap gap-3">
-                <Link href="/ai-receptionist#studio" className="pill pill-solid">
-                  Talk to Vera now
-                </Link>
+                {CALLS_ON ? (
+                  <Link href="/ai-receptionist#studio" className="pill pill-solid">
+                    Talk to Vera now
+                  </Link>
+                ) : (
+                  <Link href="/contact" className="pill pill-solid">
+                    Book a call
+                  </Link>
+                )}
                 <Link href="#plans" className="pill pill-ghost">
                   See the plans
                 </Link>
@@ -137,12 +144,25 @@ export default function Home() {
               </span>
             </h2>
             <div className="mt-12 flex flex-wrap justify-center gap-3">
-              <Link href="/ai-receptionist#studio" className="pill pill-solid">
-                Talk to Vera in your browser
-              </Link>
-              <Link href="/contact" className="pill pill-ghost">
-                Book a 20-minute call
-              </Link>
+              {CALLS_ON ? (
+                <>
+                  <Link href="/ai-receptionist#studio" className="pill pill-solid">
+                    Talk to Vera in your browser
+                  </Link>
+                  <Link href="/contact" className="pill pill-ghost">
+                    Book a 20-minute call
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link href="/contact" className="pill pill-solid">
+                    Book a 20-minute call
+                  </Link>
+                  <Link href="/ai-receptionist" className="pill pill-ghost">
+                    Meet Vera
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </section>

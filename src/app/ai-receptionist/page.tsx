@@ -12,6 +12,7 @@ import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
 import { NightSpine } from "@/components/NightSpine";
 import { LazyVoicePill } from "@/components/LazyVoicePill";
 import { Reveal } from "@/components/Reveal";
+import { CALLS_ON, DEMO_SOON_NOTE } from "@/lib/voiceDemo";
 
 export const metadata: Metadata = {
   title: "AI receptionist",
@@ -83,31 +84,47 @@ export default function AiReceptionistPage() {
         <section className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
-              <p className="eyebrow mb-8">Try it before you buy it</p>
+              <p className="eyebrow mb-8">
+                {CALLS_ON ? "Try it before you buy it" : DEMO_SOON_NOTE}
+              </p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.04em] text-ink-100 md:text-7xl">
-                Talk to one.
+                {CALLS_ON ? "Talk to one." : "Hear her answer."}
                 <br />
                 <span className="accent-line font-normal text-signal-500">
-                  Right now.
+                  {CALLS_ON ? "Right now." : "On your own number."}
                 </span>
               </h2>
             </Reveal>
             <Reveal delay={0.16}>
               <p className="mx-auto mt-6 max-w-md text-sm text-ink-400">
-                No form, no sales call. Pick a business type and have a real
-                conversation in your browser.
+                {CALLS_ON
+                  ? "No form, no sales call. Pick a business type and have a real conversation in your browser."
+                  : "The live demo in your browser is coming soon. Book a call and hear Vera on your own number."}
               </p>
             </Reveal>
             <Reveal delay={0.24}>
               <div className="mt-10 flex flex-wrap justify-center gap-3">
-                <Link href="#studio" className="pill pill-solid">
-                  Open the voice studio
-                </Link>
-                <Link href="/contact" className="pill pill-ghost">
-                  Book a call instead
-                </Link>
+                {CALLS_ON ? (
+                  <>
+                    <Link href="#studio" className="pill pill-solid">
+                      Open the voice studio
+                    </Link>
+                    <Link href="/contact" className="pill pill-ghost">
+                      Book a call instead
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/contact" className="pill pill-solid">
+                      Book a call
+                    </Link>
+                    <Link href="#studio" className="pill pill-ghost">
+                      See the voice studio
+                    </Link>
+                  </>
+                )}
               </div>
             </Reveal>
           </div>
@@ -121,13 +138,13 @@ export default function AiReceptionistPage() {
               Pick a business.
               <br />
               <span className="accent-line font-normal text-signal-500">
-                Then just talk.
+                {CALLS_ON ? "Then just talk." : "See how she answers."}
               </span>
             </h2>
             <p className="mt-6 max-w-lg text-ink-400">
-              These are the same agents we ship to clients. The only difference
-              is yours knows your business. Nothing to install, nothing to sign
-              up for.
+              {CALLS_ON
+                ? "These are the same agents we ship to clients. The only difference is yours knows your business. Nothing to install, nothing to sign up for."
+                : "These are the same agents we ship to clients. The only difference is yours knows your business. Talking to her in your browser is coming soon."}
             </p>
           </div>
           <VoiceStudio />

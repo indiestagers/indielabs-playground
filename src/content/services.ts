@@ -30,6 +30,8 @@ export type Service = {
   summary: string;
   /** Home index call to action: names what the linked page lets you see or do. */
   action: string;
+  /** Same, for builds with the live voice demo off (optional). */
+  actionNoCalls?: string;
   includes: string[];
   planSlug?: PlanSlug;
   chips: Chip[];
@@ -45,6 +47,7 @@ export const SERVICES: Service[] = [
     headline: "A missed call can be a missed job.",
     accent: "Vera answers, day or night.",
     action: "Talk to Vera. She'll pick up.",
+    actionNoCalls: "Meet Vera. She picks up after hours.",
     summary:
       "Vera picks up in your business name, says she's an AI assistant, takes the details and books the visit. You get the job on paper.",
     includes: [

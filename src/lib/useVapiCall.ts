@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type Vapi from "@vapi-ai/web";
+import { DEMO_MAX_SECONDS } from "@/lib/voiceDemo";
 
 /**
  * Browser-side Vapi call controller.
@@ -46,6 +47,8 @@ export function useVapiCall(publicKey: string | undefined) {
   const [volume, setVolume] = useState(0);
   const [transcript, setTranscript] = useState<TranscriptLine[]>([]);
   const [error, setError] = useState<string | null>(null);
+  /** The last call ended on Vapi's side (the demo time cap), not by us. */
+  const [ended, setEnded] = useState(false);
 
   const vapiRef = useRef<Vapi | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -54,6 +57,8 @@ export function useVapiCall(publicKey: string | undefined) {
   const mounted = useRef(true);
   // Bumped by every start/stop so an in-flight start can tell it was superseded.
   const attemptRef = useRef(0);
+  /** Set when we hang up, so call-end can tell our stop from the cap. */
+  const stoppedByUs = useRef(false);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -64,6 +69,7 @@ export function useVapiCall(publicKey: string | undefined) {
 
   const stop = useCallback(() => {
     attemptRef.current++;
+    stoppedByUs.current = true;
     clearTimer();
     try {
       vapiRef.current?.stop();
@@ -108,6 +114,7 @@ export function useVapiCall(publicKey: string | undefined) {
     client.on("call-end", () => {
       clearTimer();
       if (!mounted.current) return;
+      if (!stoppedByUs.current) setEnded(true);
       setState("idle");
       setAgentSpeaking(false);
       setVolume(0);
@@ -165,6 +172,8 @@ export function useVapiCall(publicKey: string | undefined) {
       }
 
       setError(null);
+      setEnded(false);
+      stoppedByUs.current = false;
       setTranscript([]);
       setState("connecting");
       const attempt = ++attemptRef.current;
@@ -190,7 +199,8 @@ export function useVapiCall(publicKey: string | undefined) {
           setError("Couldn't connect — tap to retry.");
         }, CONNECT_TIMEOUT_MS);
 
-        await client.start(assistantId);
+        // Hard cap per demo call, enforced by Vapi (about $0.15 a call).
+        await client.start(assistantId, { maxDurationSeconds: DEMO_MAX_SECONDS });
         if (cancelled()) {
           clearTimer();
           try {
@@ -231,6 +241,7 @@ export function useVapiCall(publicKey: string | undefined) {
     volume,
     transcript,
     error,
+    ended,
     start,
     stop,
     isConfigured: Boolean(publicKey),

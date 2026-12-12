@@ -26,7 +26,13 @@ const nextConfig: NextConfig = {
           // Read by src/lib/withBase.ts for plain <img>/<video>/srcSet paths.
           NEXT_PUBLIC_BASE_PATH: PAGES_BASE,
           NEXT_PUBLIC_SITE_URL: `https://indiestagers.github.io${PAGES_BASE}/`,
+          // Live voice calls are off on Pages for now (lib/voiceDemo.ts).
+          // Also build with NEXT_PUBLIC_VAPI_PUBLIC_KEY unset (see the build
+          // script) so no key ships.
+          NEXT_PUBLIC_VOICE_CALLS: "off",
         },
+        // The Vapi SDK never ships on Pages: a stub stands in for it.
+        turbopack: { resolveAlias: { "@vapi-ai/web": "./src/lib/vapiStub.ts" } },
         // redirects() is not supported in an export: /voice-agents and
         // /services are small static pages that redirect instead.
       }

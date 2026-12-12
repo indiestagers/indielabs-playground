@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { CALLS_ON } from "@/lib/voiceDemo";
 
 export const metadata: Metadata = {
   title: "Book a call",
@@ -28,12 +29,14 @@ export default function ContactPage() {
               we&apos;d rather say so than sell you a build.
             </p>
 
-            <div className="mt-10 border-t border-ink-800 pt-8">
-              <p className="eyebrow mb-3">Prefer to just try it?</p>
-              <Link href="/ai-receptionist#studio" className="pill pill-ghost">
-                Talk to an agent first <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            {CALLS_ON ? (
+              <div className="mt-10 border-t border-ink-800 pt-8">
+                <p className="eyebrow mb-3">Prefer to just try it?</p>
+                <Link href="/ai-receptionist#studio" className="pill pill-ghost">
+                  Talk to an agent first <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            ) : null}
           </div>
 
           <ContactForm />

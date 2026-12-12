@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:pages": "NEXT_PUBLIC_VAPI_PUBLIC_KEY= PAGES=1 NEXT_DIST_DIR=.next-pages next build"
   },
   "dependencies": {
     "@vapi-ai/web": "^2.6.1",

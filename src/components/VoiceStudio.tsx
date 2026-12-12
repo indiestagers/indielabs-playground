@@ -4,7 +4,9 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PERSONAS, type Persona } from "@/lib/personas";
 import { AVATAR } from "@/lib/avatar";
+import Link from "next/link";
 import { useVapiCall } from "@/lib/useVapiCall";
+import { CALLS_ON, DEMO_ENDED_LINE, DEMO_LIMIT_NOTE, DEMO_SOON_NOTE } from "@/lib/voiceDemo";
 
 /**
  * The voice studio: pick a business, talk to its agent.
@@ -14,12 +16,13 @@ import { useVapiCall } from "@/lib/useVapiCall";
  * matters more than it looks like it does.
  */
 
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY;
+// With the demo off, no key is read (and the export ships none).
+const PUBLIC_KEY = CALLS_ON ? process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY : undefined;
 
 export function VoiceStudio() {
   const [active, setActive] = useState<Persona>(PERSONAS[0]);
   const reduceMotion = useReducedMotion();
-  const { state, agentSpeaking, volume, transcript, error, start, stop } =
+  const { state, agentSpeaking, volume, transcript, error, ended, start, stop } =
     useVapiCall(PUBLIC_KEY);
 
   const inCall = state === "active" || state === "connecting";
@@ -46,7 +49,7 @@ export function VoiceStudio() {
         ? agentSpeaking
           ? `${AVATAR.name} is speaking`
           : "Listening — go ahead"
-        : (error ?? `Talk to ${AVATAR.name}`);
+        : (error ?? (ended ? DEMO_ENDED_LINE : `Talk to ${AVATAR.name}`));
 
   return (
     <div className="mx-auto max-w-5xl px-6 md:px-10">
@@ -133,6 +136,7 @@ export function VoiceStudio() {
         </div>
 
         {/* ---- Call button ------------------------------------------- */}
+        {CALLS_ON ? (
         <div className="flex flex-col items-center gap-5">
           <CallButton
             state={state}
@@ -154,10 +158,35 @@ export function VoiceStudio() {
           >
             {status}
           </p>
+          {ended && !error ? (
+            <Link href="/contact" className="pill pill-ghost">
+              Book a call
+            </Link>
+          ) : null}
           <p className="max-w-[16rem] text-center text-xs text-ink-400">
-            Uses your microphone. Nothing is stored after the call ends.
+            Uses your microphone. {DEMO_LIMIT_NOTE} Nothing is stored after the
+            call ends.
           </p>
         </div>
+        ) : (
+          // Demo off: a quiet, non-interactive disc (no dead button), and the
+          // one way to hear her for now.
+          <div className="flex flex-col items-center gap-5">
+            <div
+              role="img"
+              aria-label={`${AVATAR.name}: ${DEMO_SOON_NOTE.toLowerCase()}`}
+              className="flex h-40 w-40 items-center justify-center rounded-full border border-ink-700 md:h-48 md:w-48"
+            >
+              <span className="flex h-28 w-28 items-center justify-center rounded-full bg-ink-900 md:h-32 md:w-32">
+                <MicIcon muted />
+              </span>
+            </div>
+            <p className="text-center text-sm text-ink-300">{DEMO_SOON_NOTE}</p>
+            <Link href="/contact" className="pill pill-ghost">
+              Book a call to hear {AVATAR.name}
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* ---- Transcript --------------------------------------------- */}
@@ -265,12 +294,12 @@ function CallButton({
   );
 }
 
-function MicIcon() {
+function MicIcon({ muted = false }: { muted?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#100b00"
+      stroke={muted ? "var(--color-ink-400)" : "#100b00"}
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"

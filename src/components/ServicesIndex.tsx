@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { Service } from "@/content/services";
 import { VERA } from "@/lib/veraMedia";
 import { withBase } from "@/lib/withBase";
+import { CALLS_ON } from "@/lib/voiceDemo";
 
 /**
  * Home services index. Each row is a link; on wide screens hovering or
@@ -100,7 +101,9 @@ export function ServicesIndex({ services }: { services: Service[] }) {
               <span className="service-row-name">{s.name}</span>
               <span className="service-row-summary">{s.summary}</span>
               <span className="svc-ticket">
-                <span className="svc-ticket-text">{s.action}</span>
+                <span className="svc-ticket-text">
+                  {!CALLS_ON && s.actionNoCalls ? s.actionNoCalls : s.action}
+                </span>
                 <span aria-hidden="true" className="svc-ticket-arrow">
                   →
                 </span>

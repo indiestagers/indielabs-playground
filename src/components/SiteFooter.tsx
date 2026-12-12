@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SERVICES } from "@/content/services";
+import { CALLS_ON } from "@/lib/voiceDemo";
 
 export function SiteFooter() {
   return (
@@ -34,7 +35,7 @@ export function SiteFooter() {
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/#plans" className="footer-link">Plans</Link></li>
             <li><Link href="/contact" className="footer-link">Book a call</Link></li>
-            <li><Link href="/ai-receptionist#studio" className="footer-link">Talk to Vera</Link></li>
+            <li><Link href="/ai-receptionist#studio" className="footer-link">{CALLS_ON ? "Talk to Vera" : "Voice studio"}</Link></li>
           </ul>
         </nav>
       </div>

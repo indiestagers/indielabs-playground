@@ -8,6 +8,7 @@ import Link from "next/link";
 import { AVATAR } from "@/lib/avatar";
 import { BEATS, FALLBACK_CUT_AT_MS, WORD_STAGGER } from "@/lib/heroScript";
 import { PORTRAIT_QUERY } from "@/lib/veraMedia";
+import { CALLS_ON } from "@/lib/voiceDemo";
 
 /**
  * Hero: the receptionist finishes a call, hangs up, and turns to camera.
@@ -295,9 +296,15 @@ export function ReceptionHero({
               transition={{ delay: 1.8, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <Link href="#studio" className="pill pill-solid">
-                Talk to {AVATAR.name}
-              </Link>
+              {CALLS_ON ? (
+                <Link href="#studio" className="pill pill-solid">
+                  Talk to {AVATAR.name}
+                </Link>
+              ) : (
+                <Link href="/contact" className="pill pill-solid">
+                  Book a call
+                </Link>
+              )}
               <Link href="/#services" className="pill pill-ghost">
                 Everything else we build
               </Link>
