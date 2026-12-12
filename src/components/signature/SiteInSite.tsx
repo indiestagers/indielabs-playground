@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useScrubStage } from "@/lib/useScrubStage";
+import { srcSetBase, withBase } from "@/lib/withBase";
 
 /**
  * /websites signature: "site inside a site". A browser window tilts up into
@@ -71,7 +72,7 @@ export function SiteInSite() {
       <div className="sig-backdrop" aria-hidden="true">
         {FRAMES.map((f) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={f.src} data-wash src={`/work/ember-oak/${f.src}-m.webp`} alt="" loading="lazy" decoding="async" className="sis-wash" />
+          <img key={f.src} data-wash src={withBase(`/work/ember-oak/${f.src}-m.webp`)} alt="" loading="lazy" decoding="async" className="sis-wash" />
         ))}
       </div>
       <div className="page sig-grid px-5 md:px-10">
@@ -110,8 +111,8 @@ export function SiteInSite() {
                 <img
                   key={f.src}
                   data-shot
-                  src={`/work/ember-oak/${f.src}.webp`}
-                  srcSet={`/work/ember-oak/${f.src}-m.webp 960w, /work/ember-oak/${f.src}.webp 1440w`}
+                  src={withBase(`/work/ember-oak/${f.src}.webp`)}
+                  srcSet={srcSetBase(`/work/ember-oak/${f.src}-m.webp 960w, /work/ember-oak/${f.src}.webp 1440w`)}
                   sizes="(max-width: 899px) 92vw, 50vw"
                   width={1440}
                   height={900}

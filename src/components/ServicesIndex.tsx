@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Service } from "@/content/services";
 import { VERA } from "@/lib/veraMedia";
+import { withBase } from "@/lib/withBase";
 
 /**
  * Home services index. Each row is a link; on wide screens hovering or
@@ -62,7 +63,7 @@ function Demo({ slug }: { slug: string }) {
       return (
         <div className="demo demo-site">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/work/ember-oak/hero-m.webp" alt="" loading="lazy" decoding="async" />
+          <img src={withBase("/work/ember-oak/hero-m.webp")} alt="" loading="lazy" decoding="async" />
           <p className="demo-tag">Ember &amp; Oak · concept build</p>
         </div>
       );

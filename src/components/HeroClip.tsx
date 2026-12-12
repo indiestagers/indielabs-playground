@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { afterIdle } from "@/lib/afterIdle";
+import { withBase } from "@/lib/withBase";
 
 /**
  * The empty office, phone waking up. The poster (next/image) is the paint;
@@ -45,13 +46,13 @@ export function HeroClip() {
       muted
       playsInline
       preload="auto"
-      poster="/office/night-1280.jpg"
+      poster={withBase("/office/night-1280.jpg")}
       aria-hidden="true"
       tabIndex={-1}
       onPlaying={() => setOn(true)}
     >
-      <source src="/office/night-clip.webm" type="video/webm" />
-      <source src="/office/night-clip.mp4" type="video/mp4" />
+      <source src={withBase("/office/night-clip.webm")} type="video/webm" />
+      <source src={withBase("/office/night-clip.mp4")} type="video/mp4" />
     </video>
   );
 }

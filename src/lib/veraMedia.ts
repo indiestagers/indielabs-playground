@@ -1,3 +1,5 @@
+import { withBase } from "@/lib/withBase";
+
 /**
  * Every image and clip that shows Vera, in one place.
  *
@@ -36,15 +38,15 @@ export type VeraMedia = {
 // continuous. File names match the Video agent's delivery so a re-rendered A
 // can be dropped over the same files.
 export const VERA: VeraMedia = {
-  pickup: "/vera/robot/robot-a-1280.mp4",
-  turn: "/vera/robot/robot-b-1280.mp4",
+  pickup: withBase("/vera/robot/robot-a-1280.mp4"),
+  turn: withBase("/vera/robot/robot-b-1280.mp4"),
   turnLoops: true,
-  poster: "/vera/robot/robot-a-poster.jpg",
+  poster: withBase("/vera/robot/robot-a-poster.jpg"),
   portrait: {
-    pickup: "/vera/robot/robot-a-720x1280.mp4",
-    turn: "/vera/robot/robot-b-720x1280.mp4",
-    poster: "/vera/robot/robot-a-poster-720x1280.jpg",
+    pickup: withBase("/vera/robot/robot-a-720x1280.mp4"),
+    turn: withBase("/vera/robot/robot-b-720x1280.mp4"),
+    poster: withBase("/vera/robot/robot-a-poster-720x1280.jpg"),
   },
   cropX: 0.42,
-  homeThumb: "/office/night-800.webp",
+  homeThumb: withBase("/office/night-800.webp"),
 };

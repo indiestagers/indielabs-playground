@@ -12,6 +12,7 @@ import { ProblemSection } from "@/components/ProblemChip";
 import { SERVICES } from "@/content/services";
 import { ServicesIndex } from "@/components/ServicesIndex";
 import { ABOUT, HERO } from "@/content/home";
+import { withBase } from "@/lib/withBase";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -30,7 +31,7 @@ export default function Home() {
         {/* ---- Hero ------------------------------------------------ */}
         <section className="home-hero relative isolate flex min-h-[100svh] items-end overflow-hidden">
           <Image
-            src="/office/night-1280.jpg"
+            src={withBase("/office/night-1280.jpg")}
             alt=""
             fill
             priority

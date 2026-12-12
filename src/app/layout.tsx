@@ -50,7 +50,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://indielabs.ai"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://indielabs.ai"),
   title: {
     default: "Indielabs: AI receptionists, ads, follow-up and websites",
     template: "%s | Indielabs",

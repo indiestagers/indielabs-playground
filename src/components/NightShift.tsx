@@ -6,6 +6,7 @@ import { afterLoad, nextTask } from "@/lib/afterLoad";
 import { scrollLibs } from "@/lib/scrollLibs";
 import { useEffect, useRef } from "react";
 import { SHIFT, type ShiftScene } from "@/content/home";
+import { srcSetBase, withBase } from "@/lib/withBase";
 
 /**
  * The night shift: the home page's one signature piece.
@@ -130,8 +131,8 @@ function Office() {
             layer inside a fixed-ratio frame; next/image's wrapper fights it. */}
         <img
           className="office-img"
-          src="/office/shift-night-1280.webp"
-          srcSet="/office/shift-night-800.webp 800w, /office/shift-night-1280.webp 1280w"
+          src={withBase("/office/shift-night-1280.webp")}
+          srcSet={srcSetBase("/office/shift-night-800.webp 800w, /office/shift-night-1280.webp 1280w")}
           sizes="(max-width: 767px) 200vw, 100vw"
           width={1280}
           height={720}
@@ -146,8 +147,8 @@ function Office() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           className="office-img office-img-dawn"
-          src="/office/shift-dawn-1280.webp"
-          srcSet="/office/shift-dawn-800.webp 800w, /office/shift-dawn-1280.webp 1280w"
+          src={withBase("/office/shift-dawn-1280.webp")}
+          srcSet={srcSetBase("/office/shift-dawn-800.webp 800w, /office/shift-dawn-1280.webp 1280w")}
           sizes="(max-width: 767px) 200vw, 100vw"
           width={1280}
           height={720}
