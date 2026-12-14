@@ -29,7 +29,7 @@ export default function ContactPage() {
             <ol className="contact-next mt-5 space-y-4 text-lg text-ink-200">
               <li><span>1</span>On the call, we look at how calls and leads reach you today.</li>
               <li><span>2</span>You get a written price for the plan that fits.</li>
-              <li><span>3</span>If you go ahead, we set it up in accounts you own. If not, that&apos;s the end of it.</li>
+              <li><span>3</span>If you go ahead, we set it up. If not, that&apos;s the end of it.</li>
             </ol>
             <p className="mt-5 max-w-md text-ink-300">The call is free, and there&apos;s no obligation.</p>
 
