@@ -23,7 +23,7 @@ export default function ContactPage() {
               Fifteen minutes, free, with no obligation. If you&apos;re already
               covered, we&apos;ll tell you.
             </p>
-            <p className="mt-4 max-w-md text-ink-300">Based in Kansas City. No long-term contract. Month to month.</p>
+            <p className="mt-4 max-w-md text-ink-300">Based in Kansas City.</p>
             <h2 className="mt-12 font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">What happens next</h2>
             <ol className="contact-next mt-5 space-y-4 text-lg text-ink-200">
               <li><span>1</span>We look at how calls and leads reach you today, and what we&apos;d change.</li>

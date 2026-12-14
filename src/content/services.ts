@@ -80,7 +80,7 @@ export const SERVICES: Service[] = [
     includes: [
       "Local Services or Search ads, set up and run",
       "Business Profile kept fresh: photos, posts, review replies",
-      "Ad calls answered by Vera and logged",
+      "Ad calls logged; the ones you can't get to, Vera answers",
       "A monthly report in plain English: calls, leads, spend",
     ],
     planSlug: "grow",
@@ -111,7 +111,7 @@ export const SERVICES: Service[] = [
     order: {
       label: "Follow-up · 9:43 PM",
       business: "Reyes Plumbing",
-      lines: ["“Thanks for your request. Still want Thursday at 10?”", "Dana R. · missed call", "Replied: yes, 10 works", "Thu 10:00 AM"],
+      lines: ["Dana R. · missed call", "“Sorry we missed you. When suits you?”", "Dana: “Thursday morning?”", "Thu 10:00 AM · Dana confirmed"],
       stamp: "Booked",
       caption: "Example. The business and names are made up.",
     },
@@ -135,7 +135,7 @@ export const SERVICES: Service[] = [
     accent: "Quick to load, with your number at the top.",
     action: "Step inside a site we built",
     summary:
-      "Custom sites built to get you calls. Ember & Oak, our concept build for a coffee roaster, shows the standard.",
+      "Custom sites built to get you calls. We write the words with you, build it, and test it on real phones.",
     includes: [
       "Up to five pages, designed for phones first",
       "A design that looks like your business, not a template",
@@ -167,7 +167,7 @@ export const SERVICES: Service[] = [
     name: "Office paperwork",
     kicker: "Office paperwork",
     headline: "Get your evenings back.",
-    accent: "Let the inbox and the paperwork sort themselves.",
+    accent: "One email each morning: what needs you today.",
     action: "See a morning summary",
     short: {
       inPlan: [],
@@ -182,7 +182,7 @@ export const SERVICES: Service[] = [
       caption: "Example. A made-up inbox.",
     },
     summary:
-      "One email each morning with what needs you and what can wait. Plus answers from your own files, with the page they came from.",
+      "Everything that can wait gets filed. Ask your own files a question and get the answer, with the page it came from.",
     includes: [
       "A morning email summary: what needs you, what can wait",
       "Ask your own documents and data a question, get a cited answer",

@@ -13,7 +13,7 @@ import { useScrubStage } from "@/lib/useScrubStage";
 const STAGES = ["New", "Contacted", "Quoted", "Booked"];
 
 const LEADS = [
-  { name: "Dana R.", src: "Missed call", nudge: "Still want Thursday at 10?", end: 1 },
+  { name: "Dana R.", src: "Missed call", nudge: "When suits you?", end: 1 },
   { name: "Marcus T.", src: "Website form", nudge: "Your quote, one tap to book", end: 0.66, wait: true },
   { name: "Priya S.", src: "Google ad", nudge: null, end: 1 },
   { name: "Joe L.", src: "Business Profile", nudge: "Checking in on the estimate", end: 0.66, wait: true },

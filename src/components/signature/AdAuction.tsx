@@ -14,7 +14,7 @@ import { useScrubStage } from "@/lib/useScrubStage";
 const STEPS = [
   { k: "Search", t: "10:14 PM. Someone types what you do." },
   { k: "Tap", t: "Your ad shows near the top. They tap Call." },
-  { k: "Logged", t: "Vera answers. Where tracking allows, the call is logged with the campaign it came from." },
+  { k: "Logged", t: "You're on a job, so Vera picks up. Where tracking allows, the call is logged with the campaign it came from." },
 ];
 
 

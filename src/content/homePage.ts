@@ -9,7 +9,7 @@ export const HOME_HERO = {
   eyebrow: "Indielabs · For local service businesses",
   title: "We answer your calls and book the jobs.",
   accent: "Even when you're under a sink.",
-  sub: "Vera, our AI receptionist, picks up when you can't, books the job and texts you the details.",
+  sub: "Vera, our AI receptionist, picks up the calls you can't get to, books the job and texts you the details.",
   price: "$297 a month plus $497 to set up. Month to month.",
   disclosure: "Vera is an AI assistant, and she tells callers so.",
   sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
@@ -74,7 +74,7 @@ export const EXAMPLE_CALL = {
   title: "Here's what happens when you can't pick up.",
   note: "Example. The business, names and times are made up.",
   steps: [
-    { at: "9:42 PM", label: "Your phone rings. Vera answers." },
+    { at: "9:42 PM", label: "You can't get to the phone. Vera picks up." },
     { at: "9:44 PM", label: "The job is booked." },
     { at: "9:44 PM", label: "You get a text." },
   ],
@@ -171,6 +171,10 @@ export const HOME_ABOUT = {
 };
 
 export const HOME_FAQ = [
+  {
+    q: "Does Vera take every call?",
+    a: "She picks up the calls you can't get to, after the number of rings you choose. If you'd rather, she can take every call.",
+  },
   {
     q: "What if Vera can't help a caller?",
     a: "She takes a message and texts it to you, or passes the call to a number you pick. You set those rules with us.",

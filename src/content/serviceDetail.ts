@@ -29,7 +29,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
   },
   ads: {
     titles: { how: "What we do each month.", get: "What you get each month.", faq: "Questions about ad money." },
-    pain: "Ads only pay off if someone answers. Every call they bring in goes to Vera.",
+    pain: "Ad calls ring your phone first. If you can't get to one, Vera picks up after a few rings, or takes every call if you prefer.",
     steps: [
       { t: "We build the campaigns in your ad account.", d: "You own it. The ad budget goes on your own card, so you see every invoice from Google." },
       { t: "Paid calls get answered.", d: "Vera comes with the Grow plan, so the calls you paid for don't land in voicemail." },

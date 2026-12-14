@@ -17,7 +17,7 @@ import { CALLS_ON } from "@/lib/voiceDemo";
 export const metadata: Metadata = {
   title: "AI receptionist",
   description:
-    "Vera answers every call 24/7, books the job and texts you the details. Talk to her live in your browser.",
+    "Vera picks up the calls you can't get to, day or night, books the job and texts you the details.",
   alternates: { canonical: "/ai-receptionist" },
 };
 

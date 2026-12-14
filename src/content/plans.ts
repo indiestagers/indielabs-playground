@@ -82,7 +82,7 @@ export const PLANS: Plan[] = [
     },
     includes: {
       handover: [
-        "Answers calls day and night, in your business name",
+        "Answers the calls you can't get to, day and night, in your business name",
         "Books jobs into the times you open",
         "Sends urgent calls to you or your on-call tech",
         "Texts back missed calls",
@@ -90,7 +90,7 @@ export const PLANS: Plan[] = [
         "Set up in accounts you own, then handed over",
       ],
       managed: [
-        "Answers calls day and night, in your business name",
+        "Answers the calls you can't get to, day and night, in your business name",
         "Books jobs into the times you open",
         "Sends urgent calls to you or your on-call tech",
         "Texts back missed calls",
@@ -100,7 +100,7 @@ export const PLANS: Plan[] = [
       ],
     },
     home: [
-      "Answers in your business name, nights and weekends too",
+      "Answers the calls you can't get to, nights and weekends too",
       "Books the job, or takes a message",
       "Texts you each call, and texts back callers you missed",
       "Sends urgent calls to you or your on-call tech",
