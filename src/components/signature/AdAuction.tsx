@@ -127,7 +127,7 @@ export function AdAuction() {
               <div className="auc-ad">
                 <p className="auc-ad-tag">Sponsored</p>
                 <p className="auc-ad-title">Your Plumbing Co. · Open 24/7</p>
-                <p className="auc-ad-desc">Same-night water heater repair. Licensed, insured, 4.9★</p>
+                <p className="auc-ad-desc">Water heater repair, next-day visits. Licensed, insured, 4.9★</p>
                 <span data-call className="auc-call">
                   Call
                 </span>

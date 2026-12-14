@@ -29,7 +29,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
   },
   ads: {
     titles: { how: "What we do each month.", get: "What you get each month.", faq: "Questions about ad money." },
-    pain: "Most agencies send you impressions and click-through rates. You can't deposit impressions. What matters is which searches turned into calls, and which calls turned into jobs.",
+    pain: "What matters is which searches turned into calls, and which calls turned into jobs.",
     steps: [
       { t: "We build the campaigns in your ad account.", d: "You own it. The ad budget goes on your own card, so you see every invoice from Google." },
       { t: "Paid calls get answered.", d: "Vera comes with the Grow plan, so the calls you paid for don't land in voicemail." },
@@ -57,7 +57,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
   },
   websites: {
     titles: { how: "How we build it.", get: "What's in the build.", faq: "Questions about your site." },
-    pain: "Most of your visitors are on a phone, often in a hurry. If the site is slow, cluttered or hides the call button, they tap the next result.",
+    pain: "A website has one job for a trades business: get the phone to ring.",
     steps: [
       { t: "Built around the call.", d: "Tap to call at the top, services in plain words, your service area obvious." },
       { t: "Tested on real phones.", d: "A mid-range Android, not just a designer's laptop. We show you the speed score." },
@@ -71,9 +71,9 @@ export const DETAIL: Record<string, ServiceDetail> = {
   },
   automations: {
     titles: { how: "How it fits your day.", get: "What you can hand over.", faq: "Questions about your data." },
-    pain: "Inbox triage, review replies, quote formatting, chasing documents. None of it is the job you started the business to do, and all of it lands at 9 PM.",
+    pain: "Inbox triage, quote formatting, chasing documents. None of it is the job you started the business to do, and all of it lands at 9 PM.",
     steps: [
-      { t: "Pick what you need.", d: "A morning inbox summary, answers from your own documents, review replies. Each one quoted before we start." },
+      { t: "Pick what you need.", d: "A morning inbox summary, answers from your own documents, quotes and invoices. Each one quoted before we start." },
       { t: "Wired into what you already use.", d: "Email, calendar, files. No new dashboard to learn." },
       { t: "You set the rules for anything a customer sees.", d: "Customer-facing drafts can wait for your approval. We agree on that with you before anything goes live." },
     ],

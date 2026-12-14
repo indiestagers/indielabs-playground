@@ -17,7 +17,7 @@ const MAIL = [
   { from: "Ridgeline Supply", subj: "Approve Saturday's order?", keep: true },
   { from: "Newsletter", subj: "10 tips for spring marketing" },
   { from: "Bank", subj: "Your statement is ready" },
-  { from: "Google Reviews", subj: "2 new reviews for your business", keep: true },
+  { from: "Insurance Co.", subj: "Your policy renews Friday", keep: true },
   { from: "Software Co.", subj: "Your trial ends in 3 days" },
   { from: "Calendar", subj: "Reminder: van service Friday" },
   { from: "LinkedIn", subj: "You appeared in 9 searches" },
@@ -134,7 +134,7 @@ export function InboxReads() {
                     <div className="sig-panes">
             <div data-pane className="inb-pane">
               <div className="inb-head">
-                <span>Inbox</span>
+                <span>Inbox <span className="ex-tag">Example</span></span>
                 <span className="shift-count">47</span>
               </div>
               <ul className="inb-list">
@@ -162,7 +162,7 @@ export function InboxReads() {
                 <ol className="shift-list">
                   <li>Reply to Ana Ortiz: she&apos;s asking what her job cost last spring.</li>
                   <li>Approve Saturday&apos;s supply order ($612). One tap to confirm.</li>
-                  <li>Two new five-star reviews. Draft replies are ready to send.</li>
+                  <li>Your insurance renews Friday. The form is attached and filled in.</li>
                 </ol>
                 <p className="inb-mail-foot">44 others filed: 31 promotions, 9 receipts, 4 notifications.</p>
               </div>

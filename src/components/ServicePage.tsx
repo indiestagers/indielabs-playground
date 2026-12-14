@@ -44,7 +44,19 @@ export function ServicePage({
               </Link>
             </div>
            </div>
-            {service.order ? (
+            {service.phone ? (
+              <figure className="svc-phone-fig">
+                <div className="svc-phone" aria-label={`Example site for ${service.phone.business}`}>
+                  <span className="ex-tag svc-phone-ex">Example</span>
+                  <div className="svc-phone-bar"><span>{service.phone.business}</span><span aria-hidden="true">☰</span></div>
+                  <p className="svc-phone-h">{service.phone.line}</p>
+                  <span className="svc-phone-call">{service.phone.call}</span>
+                  <p className="svc-phone-note">{service.phone.note}</p>
+                  <div className="svc-phone-rows" aria-hidden="true"><span /><span /><span /></div>
+                </div>
+                <figcaption className="hp-hero-order-cap">{service.phone.caption}</figcaption>
+              </figure>
+            ) : service.order ? (
               <figure className="hp-hero-order svc-order">
                 <WorkOrder
                   business={service.order.business}

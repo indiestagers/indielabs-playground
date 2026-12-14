@@ -37,6 +37,8 @@ export type Service = {
   chips: Chip[];
   /** Short pages: what's already in a plan, and what is quoted on its own. */
   short?: { inPlan: string[]; quoted: string[] };
+  /** Websites: a phone mock instead of the paper work order. */
+  phone?: { business: string; line: string; call: string; note: string; caption: string };
   /** The hero's paper work order: what this service leaves on your desk. */
   order?: { label: string; business: string; lines: string[]; stamp: string; caption: string };
 };
@@ -94,7 +96,7 @@ export const SERVICES: Service[] = [
   {
     slug: "crm",
     href: "/crm",
-    nav: "Follow-up",
+    nav: "Text-back and follow-up",
     name: "Text-back and follow-up",
     kicker: "Text-back and follow-up",
     headline: "Follow up while the lead is still interested.",
@@ -107,7 +109,7 @@ export const SERVICES: Service[] = [
     order: {
       label: "Follow-up · 9:43 PM",
       business: "Reyes Plumbing",
-      lines: ["“Thanks for your request. Still want Thursday?”", "Dana R. · missed call", "Replied: yes", "Thu 10:00 AM"],
+      lines: ["“Thanks for your request. Still want Thursday at 10?”", "Dana R. · missed call", "Replied: yes, 10 works", "Thu 10:00 AM"],
       stamp: "Booked",
       caption: "Example. The business and names are made up.",
     },
@@ -131,7 +133,7 @@ export const SERVICES: Service[] = [
     accent: "Quick to load, with your number at the top.",
     action: "Step inside a site we built",
     summary:
-      "Custom sites built around one idea that suits your business. Ember & Oak, our concept build for a coffee roaster, shows the standard.",
+      "Custom sites built to get you calls. Ember & Oak, our concept build for a coffee roaster, shows the standard.",
     includes: [
       "Up to five pages, designed for phones first",
       "A design that looks like your business, not a template",
@@ -139,6 +141,13 @@ export const SERVICES: Service[] = [
       "You own the code and the domain",
     ],
     planSlug: "signature",
+    phone: {
+      business: "Reyes Plumbing",
+      line: "Water heaters, drains and leaks. Overland Park, Olathe and Lenexa.",
+      call: "Call (913) 555-0142",
+      note: "Open today until 9 PM",
+      caption: "Example: the top of a trades site, on a phone.",
+    },
     order: {
       label: "Site checklist",
       business: "Every site we build",
@@ -151,7 +160,7 @@ export const SERVICES: Service[] = [
   {
     slug: "automations",
     href: "/automations",
-    nav: "Paperwork",
+    nav: "Office paperwork",
     name: "Office paperwork",
     kicker: "Office paperwork",
     headline: "Get your evenings back.",
@@ -159,12 +168,12 @@ export const SERVICES: Service[] = [
     action: "See a morning summary",
     short: {
       inPlan: [],
-      quoted: ["A morning email: what needs you, what can wait", "Answers from your own files, with the page they came from", "Review replies drafted for your OK"],
+      quoted: ["A morning email: what needs you, what can wait", "Answers from your own files, with the page they came from", "Quotes and invoices tidied from your notes"],
     },
     order: {
       label: "Morning summary · 6:00 AM",
       business: "47 emails overnight",
-      lines: ["Reply to Ana Ortiz: last spring's job", "Approve Saturday's order ($612)", "Two new reviews to answer", "44 others filed, nothing urgent"],
+      lines: ["Reply to Ana Ortiz: last spring's job", "Approve Saturday's order ($612)", "Insurance renews Friday", "44 others filed, nothing urgent"],
       stamp: "3 to do",
       caption: "Example. A made-up inbox.",
     },

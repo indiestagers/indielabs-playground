@@ -26,6 +26,7 @@ export function WorkOrder({
       className={`wo ${className}`}
       style={tilt ? ({ "--tilt": `${tilt}deg` } as React.CSSProperties) : undefined}
     >
+      <span className="ex-tag wo-ex">Example</span>
       <div data-wo-top className="wo-top">
         <p className="wo-head">
           <span>Work order</span>

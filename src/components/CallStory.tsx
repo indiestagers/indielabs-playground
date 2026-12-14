@@ -18,7 +18,7 @@ import { WorkOrder } from "@/components/WorkOrder";
  *      black-ink BOOKED stamp lands.
  *   3. the owner's morning: a phone notification, then tonight's tally
  *      counting up.
- * Then a shade covers the scene and the page carries on.
+ * The last frame holds, then scrolls away with the page.
  *
  * The robot's B loop (the sticky hero) stays on screen throughout, dimmed.
  * Everything here animates transform and opacity only; the waveform is CSS
@@ -28,7 +28,7 @@ import { WorkOrder } from "@/components/WorkOrder";
  */
 
 /** Scroll length of the pin, in viewports. The story owns STORY_END of it. */
-const PIN_VIEWPORTS = 1.6;
+const PIN_VIEWPORTS = 1.4;
 const STORY_END = 0.74;
 /** When each transcript line lands (timeline progress). */
 const LINE_AT = [0.07, 0.13, 0.19, 0.25];
@@ -64,8 +64,6 @@ export function CallStory() {
         root.querySelector<T>(sel);
       const dim = q("[data-dim]");
       const scrim = q("[data-scrim]");
-      const shade = q("[data-shade]");
-      const story = q("[data-story]");
       const label = q("[data-example]");
       const chip = q("[data-chip]");
       const transcript = q("[data-transcript]");
@@ -150,9 +148,9 @@ export function CallStory() {
         .to(counter, { v: 1, ease: "none", duration: 0.11, onUpdate: count }, 0.57);
 
       // ---- Hand-off: the scene fades and the page carries on -------------
-      tl.to(story, { autoAlpha: 0, duration: 0.04 }, STORY_END)
-        .to(shade, { autoAlpha: 0.97, ease: "power1.in", duration: 0.06 }, STORY_END)
-        .to({}, { duration: 0.02 }, STORY_END + 0.06);
+      // The last frame holds and scrolls away with the page: no fade to
+      // black, so a fast scroller never lands on an empty screen.
+      tl.to({}, { duration: 0.04 }, STORY_END);
 
       // ScrollTrigger caches start/end on init; re-measure once fonts and
       // the page have settled.

@@ -24,7 +24,7 @@ export const PLAN_MODES: {
     label: "We run it, monthly",
     short: "We run it",
     explainer:
-      "A smaller setup fee plus a monthly fee. We keep it running; what the fee covers is listed on the card.",
+      "A smaller setup fee plus a monthly fee. We keep it running.",
   },
   {
     id: "handover",
