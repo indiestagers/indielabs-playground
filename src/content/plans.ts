@@ -114,12 +114,12 @@ export const PLANS: Plan[] = [
     price: {
       handover: {
         once: 3500,
-        note: "You run the ads yourself after handover. Ad budget is always yours.",
+        note: "You run the ads yourself after handover. Google ad spend is extra, paid directly to Google.",
       },
       managed: {
         once: 1997,
         monthly: 997,
-        note: "Ad budget is always yours and never marked up.",
+        note: "Google ad spend is extra, paid directly to Google. We never mark it up.",
       },
     },
     includes: {
@@ -141,7 +141,7 @@ export const PLANS: Plan[] = [
       "Everything in Answer",
       "A new website you own, with no separate build fee",
       "Your Google Business Profile kept up for you",
-      "Google ads run for you. Budget on your card, no markup",
+      "Google ads run for you. Ad spend is extra, paid to Google",
     ],
   },
   {

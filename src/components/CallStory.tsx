@@ -36,9 +36,9 @@ const TRANSCRIPT_END = 0.31;
 
 const LINES: { who: "caller" | "vera"; text: string }[] = [
   { who: "caller", text: "My AC quit. Can anyone come tomorrow?" },
-  { who: "vera", text: "Yes. I have Thursday at 10 or 2. Which works?" },
-  { who: "caller", text: "Ten." },
-  { who: "vera", text: "Booked. You'll get a text with your tech's name." },
+  { who: "vera", text: "Yes. I have Thursday at 10 or 2. Which works, and what's the address?" },
+  { who: "caller", text: "Ten. 412 Maple Drive." },
+  { who: "vera", text: "Booked for 10 at 412 Maple. You'll get a text to confirm." },
 ];
 
 /** Tonight's tally. These are also the server-rendered (final) values. */

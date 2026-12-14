@@ -20,18 +20,16 @@ export default function ContactPage() {
               Let&apos;s see where you&apos;re losing jobs.
             </h1>
             <p className="mt-6 max-w-md text-lg text-ink-200 lg:text-xl">
-              In 15 minutes we look at how you handle calls and leads today, show
-              you what we&apos;d change and give you a price. If you&apos;re
-              already covered, we&apos;ll tell you.
+              Fifteen minutes, free, with no obligation. If you&apos;re already
+              covered, we&apos;ll tell you.
             </p>
             <p className="mt-4 max-w-md text-ink-300">Based in Kansas City. No long-term contract. Month to month.</p>
             <h2 className="mt-12 font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">What happens next</h2>
             <ol className="contact-next mt-5 space-y-4 text-lg text-ink-200">
-              <li><span>1</span>On the call, we look at how calls and leads reach you today.</li>
+              <li><span>1</span>We look at how calls and leads reach you today, and what we&apos;d change.</li>
               <li><span>2</span>You get a written price for the plan that fits.</li>
               <li><span>3</span>If you go ahead, we set it up. If not, that&apos;s the end of it.</li>
             </ol>
-            <p className="mt-5 max-w-md text-ink-300">The call is free, and there&apos;s no obligation.</p>
 
           </div>
 

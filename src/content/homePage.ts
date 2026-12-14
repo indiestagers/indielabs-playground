@@ -82,8 +82,8 @@ export const EXAMPLE_CALL = {
   lines: [
     { who: "Vera", text: "Reyes Plumbing, this is Vera, the AI assistant. How can I help?" },
     { who: "Mike", text: "My water heater's leaking. Can someone come tomorrow?" },
-    { who: "Vera", text: "I can get a plumber to you Thursday at 8 AM. Does that work?" },
-    { who: "Mike", text: "Yes, eight is great." },
+    { who: "Vera", text: "I can get a plumber to you Thursday at 8 AM. Does that work, and what's the address?" },
+    { who: "Mike", text: "Yes. 1408 West 79th Street." },
   ],
   order: {
     business: "Reyes Plumbing",

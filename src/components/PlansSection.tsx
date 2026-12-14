@@ -51,7 +51,7 @@ function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
           <p className="mt-1 text-ink-200">No monthly fee from us</p>
         </>
       )}
-      {p.note ? <p className="mt-4 text-sm text-ink-300 lg:text-base">{p.note}</p> : null}
+      {p.note ? <p className="mt-4 text-base text-ink-200 lg:text-lg">{p.note}</p> : null}
     </div>
   );
 }
@@ -120,7 +120,7 @@ export function ModeSwitch({ id }: { id: string }) {
         ))}
       </div>
       {PLAN_MODES.map((m) => (
-        <p key={m.id} data-mode={m.id} className="mt-4 max-w-xl text-ink-300">
+        <p key={m.id} data-mode={m.id} className="mt-4 max-w-xl text-lg text-ink-200">
           {m.explainer}
         </p>
       ))}
@@ -164,7 +164,7 @@ export function PlansSection() {
                 </span>
               ))}
             </p>
-            <p className="mt-2 text-ink-300">{QUOTED_TERMS}</p>
+            <p className="mt-2 text-lg text-ink-200">{QUOTED_TERMS}</p>
           </div>
           <Link href="/automations" className="pill pill-ghost self-start md:self-auto">
             See what else we build <span aria-hidden="true">→</span>

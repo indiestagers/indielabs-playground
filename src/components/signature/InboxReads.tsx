@@ -25,7 +25,7 @@ const MAIL = [
 
 const STEPS = [
   { k: "6:00 AM", t: "Forty-seven emails came in overnight." },
-  { k: "Sort", t: "Most of it can wait, so it does." },
+  { k: "Sort", t: "Promotions, receipts and notices get filed." },
   { k: "Summary", t: "Three things need you. That's the one email you read." },
   { k: "Ask", t: "Ask your own files a question. Get the answer and the page it came from." },
 ];

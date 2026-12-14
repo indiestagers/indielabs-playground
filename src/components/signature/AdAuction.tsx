@@ -70,6 +70,8 @@ export function AdAuction() {
       tl.to(panes[1], { autoAlpha: 0, duration: 0.15 }, 1.85);
       tl.to(panes[2], { autoAlpha: 1, duration: 0.2 }, 2);
       tl.from(el.querySelector("[data-logrow]"), { autoAlpha: 0, y: 10, duration: 0.25 }, 2.35);
+      tl.fromTo(el.querySelector("[data-ans]"), { opacity: 1 }, { opacity: 0, duration: 0.15, immediateRender: true }, 2.35);
+      tl.fromTo(el.querySelector("[data-bkd]"), { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: true }, 2.4);
     },
     { steps: 3.4, perStep: 40 },
   );
@@ -143,7 +145,7 @@ export function AdAuction() {
             <div data-pane className="auc-pane">
               <div className="auc-ring">
                 <span className="shift-live" />
-                <span>Vera · answering</span>
+                <span className="auc-ring-t"><span data-ans>Vera · answering</span><span data-bkd>Booked by Vera</span></span>
               </div>
               <div data-logrow className="auc-log">
                 <span>10:14 PM</span>

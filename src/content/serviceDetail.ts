@@ -15,7 +15,7 @@ export type ServiceDetail = {
 export const DETAIL: Record<string, ServiceDetail> = {
   "ai-receptionist": {
     titles: { how: "How Vera works.", get: "What Vera does.", faq: "Questions about Vera." },
-    pain: "After hours is when the emergencies come in. If nobody picks up, the next name on Google gets the job.",
+    pain: "If nobody picks up, the next name on Google gets the job.",
     steps: [
       { t: "We set Vera up in your name.", d: "Your services, your service area, your booking rules. She introduces herself as your AI assistant." },
       { t: "She answers and books.", d: "Name, address, the problem and a time from the slots you open. You choose whether bookings need your OK first, which calls count as urgent and where they go." },
@@ -29,7 +29,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
   },
   ads: {
     titles: { how: "What we do each month.", get: "What you get each month.", faq: "Questions about ad money." },
-    pain: "What matters is which searches turned into calls, and which calls turned into jobs.",
+    pain: "Ads only pay off if someone answers. Every call they bring in goes to Vera.",
     steps: [
       { t: "We build the campaigns in your ad account.", d: "You own it. The ad budget goes on your own card, so you see every invoice from Google." },
       { t: "Paid calls get answered.", d: "Vera comes with the Grow plan, so the calls you paid for don't land in voicemail." },
@@ -57,7 +57,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
   },
   websites: {
     titles: { how: "How we build it.", get: "What's in the build.", faq: "Questions about your site." },
-    pain: "A website has one job for a trades business: get the phone to ring.",
+    pain: "Your number, your services, your towns. Nothing for a customer to hunt for.",
     steps: [
       { t: "Built around the call.", d: "Tap to call at the top, services in plain words, your service area obvious." },
       { t: "Tested on real phones.", d: "A mid-range Android, not just a designer's laptop. We show you the speed score." },

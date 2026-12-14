@@ -104,7 +104,7 @@ export const SERVICES: Service[] = [
     accent: "Without living on your phone.",
     action: "See how follow-up works",
     short: {
-      inPlan: ["Text-back for missed calls", "Estimate follow-ups", "The same review request after every job"],
+      inPlan: ["Text-back for missed calls", "Estimate follow-ups", "A review request after every job"],
       extra: "Answer covers missed calls. The extra work brings your form, email and ad leads into the same follow-up.",
       quoted: ["One list for calls, forms and ad leads", "Follow-up by email as well as text", "A campaign to past customers, after a permission check"],
     },

@@ -2535,3 +2535,13 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .svc-phone-rows li { display: flex; justify-content: space-between; padding: 0.7rem 0.1rem; border-top: 1px solid #ddd6c8; font-size: 0.95rem; font-weight: 600; color: #1a1a1a; }
 .svc-phone-rows li span { color: #8a8170; }
 .svc-phone-rows li span, .svc-phone-rows li span:nth-child(n) { height: auto; width: auto; background: none; border-radius: 0; }
+
+/* Loop 8: ad ring swaps to Booked (static view shows the end state);
+   brighter, larger pricing and FAQ text. */
+.auc-ring-t { display: inline-grid; }
+.auc-ring-t > span { grid-area: 1 / 1; }
+.auc-ring-t [data-ans] { opacity: 0; }
+.hp-qa p, .hp-faq .hp-qa p { color: var(--color-ink-100); font-size: 1.125rem; }
+.plan-include { color: var(--color-ink-100); }
+@media (min-width: 1024px) { .hp-qa p, .hp-faq .hp-qa p { font-size: 1.25rem; } }
+@media (max-width: 559px) { .pipe-row { grid-template-columns: minmax(0, 1fr) 6.5rem; } .pipe-end { white-space: nowrap; } }

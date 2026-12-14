@@ -122,7 +122,7 @@ export function PipelineChase() {
                   ) : null}
                 </div>
                 <span data-end className={`pipe-end${l.no || l.wait ? " is-no" : ""}`}>
-                  {l.no ? "Said no · closed" : l.wait ? "Still deciding" : "Booked"}
+                  {l.no ? "Said no" : l.wait ? "Deciding" : "Booked"}
                 </span>
               </li>
             ))}
