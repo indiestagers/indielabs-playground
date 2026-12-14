@@ -28,7 +28,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     pain: "Most agencies send you impressions and click-through rates. You can't deposit impressions. What matters is which searches turned into calls, and which calls turned into jobs.",
     steps: [
       { t: "We build the campaigns in your ad account.", d: "You own it. The ad budget goes on your own card, so you see every invoice from Google." },
-      { t: "Paid calls get answered.", d: "Pair it with Vera and text-back so the clicks you paid for don't land in voicemail." },
+      { t: "Paid calls get answered.", d: "Vera comes with the Grow plan, so the calls you paid for don't land in voicemail." },
       { t: "One page a month.", d: "Spend, calls, bookings and, where calls can be tracked, cost per booked job. When a campaign isn't paying, we say so and suggest what to cut." },
     ],
     faq: [
@@ -46,6 +46,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
     faq: [
       { q: "Will customers hate automated texts?", a: "Messages are short and sent in your name. We agree who gets them, when and how many, and they stop when you step in or the customer opts out." },
+      { q: "Is follow-up part of the Answer plan?", a: "Answer already texts back missed calls, follows up on estimates and sends review requests. One list for every lead source, or a campaign to old leads, is quoted on its own." },
       { q: "Does it replace my current CRM?", a: "It can sit on top of what you have or replace it. Your customer list stays yours either way." },
       { q: "What about old leads?", a: "First we check who on your list can be texted and what permission you have. You approve the message before anything goes out, and anyone who replies stop is removed." },
     ],
@@ -72,7 +73,6 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
     faq: [
       { q: "Where does my data go?", a: "We work inside the accounts you already use, with access you can switch off yourself at any time. Nothing is copied to a new system unless you agree to it." },
-      { q: "What does it cost?", a: "Each automation is quoted before we start. No hourly meter." },
       { q: "What if it makes a mistake?", a: "Anything a customer sees starts as a draft. Internal summaries show where each answer came from." },
     ],
   },

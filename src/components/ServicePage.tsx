@@ -80,11 +80,11 @@ export function ServicePage({
             <div className="page px-5 py-16 md:px-10 md:py-24">
               <p className="eyebrow mb-6">What it costs</p>
               <h2 id="price-title" className="h-display max-w-3xl text-4xl md:text-5xl">
-                Priced per job.
+                Quoted for your business.
                 <span className="hp-soft block">{QUOTED_TERMS}</span>
               </h2>
               <p className="mt-6 max-w-2xl text-lg text-ink-200 lg:text-xl">
-                Each piece is quoted before we start, with no hourly meter. No contract, and you can stop any time.
+                We quote your setup before we start, with no hourly meter. No contract, and you can stop any time.
               </p>
               <Link href="/contact" className="pill pill-solid mt-8">
                 Book a 15-minute call

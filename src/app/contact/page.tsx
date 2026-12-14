@@ -28,9 +28,9 @@ export default function ContactPage() {
 
             {CALLS_ON ? (
               <div className="mt-10 border-t border-ink-800 pt-8">
-                <p className="eyebrow mb-3">Prefer to just try it?</p>
+                <p className="eyebrow mb-3">Want to hear her first?</p>
                 <Link href="/ai-receptionist#studio" className="pill pill-ghost">
-                  Talk to an agent first <span aria-hidden="true">→</span>
+                  Talk to Vera first <span aria-hidden="true">→</span>
                 </Link>
               </div>
             ) : null}

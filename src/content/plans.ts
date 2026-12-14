@@ -24,14 +24,14 @@ export const PLAN_MODES: {
     label: "We run it, monthly",
     short: "We run it",
     explainer:
-      "A smaller setup fee plus a monthly fee. We pay the running costs and keep it working. Ad budget stays on your card, with no markup. Month to month, cancel any time.",
+      "A smaller setup fee plus a monthly fee. We pay the running costs and keep it working.",
   },
   {
     id: "handover",
     label: "Pay once, you run it",
     short: "Hand over",
     explainer:
-      "You pay once. Running costs (calls, texts, hosting, ad budget) go on your own card, in accounts you own.",
+      "You pay once. Running costs go on your own card, in accounts you own.",
   },
 ];
 

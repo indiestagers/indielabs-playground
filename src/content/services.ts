@@ -65,12 +65,6 @@ export const SERVICES: Service[] = [
         fix: "Vera answers at any hour, in your business name, and books the job.",
       },
       {
-        stat: "69%",
-        problem: "of missed business calls don't get a call back within 48 hours.",
-        source: { label: "Quo, 2026 · 16.7M missed calls", url: "https://www.quo.com/blog/small-business-callback-statistics/" },
-        fix: "Any call that slips through gets a text back in your business name.",
-      },
-      {
         stat: "87%",
         problem: "of customers say they must be able to reach a human when a company uses AI.",
         source: { label: "Gartner, 2026", url: "https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0" },
@@ -108,12 +102,6 @@ export const SERVICES: Service[] = [
         problem: "more likely to be seen as reputable with a complete Business Profile, by Google's own count.",
         source: { label: "Google Business Profile Help", url: "https://support.google.com/business/answer/10515606" },
         fix: "We keep your profile complete: photos, posts, hours and review replies.",
-      },
-      {
-        stat: "41%",
-        problem: "of consumers now always read reviews for local businesses, up from 29% a year earlier.",
-        source: { label: "BrightLocal, 2026", url: "https://www.brightlocal.com/research/local-consumer-review-survey/" },
-        fix: "Every customer gets the same plain review request after a finished job, and we draft your replies.",
       },
     ],
   },
@@ -154,14 +142,7 @@ export const SERVICES: Service[] = [
       "You own the code and the domain",
     ],
     planSlug: "signature",
-    chips: [
-      {
-        stat: "97%",
-        problem: "of consumers read online reviews for local businesses.",
-        source: { label: "BrightLocal, 2026", url: "https://www.brightlocal.com/research/local-consumer-review-survey/" },
-        fix: "So your site has to match the business they just read about, and load fast on a phone.",
-      },
-    ],
+    chips: [],
   },
   {
     slug: "automations",
