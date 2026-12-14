@@ -32,11 +32,12 @@ export const AVATAR = {
   revealLine: "I'm an AI receptionist, and I tell every caller.",
 
   /**
-   * ElevenLabs voice id. MUST match the voice on every demo assistant in
-   * Vapi. Fill this in when the custom voice is chosen, then update the
-   * assistants to match.
+   * Vera's voice: Vapi's 11labs preset "sarah" (Chief, 14 Dec 2026). MUST
+   * match the voice on every demo assistant in Vapi and on the reel VO.
+   * Front Desk (3e56e6d2) already uses it; Realtor (7924e3f2) is still on
+   * another voice until its Vapi config is switched.
    */
-  voiceId: null as string | null,
+  voiceId: "sarah" as string | null,
 
   /** Portrait for persona cards and OG. Generated from her Soul ID. */
   portraitSrc: null as string | null,
