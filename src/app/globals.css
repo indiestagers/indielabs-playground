@@ -2481,3 +2481,13 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 @media (min-width: 900px) {
   .sig-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 }
+/* Demo panels: the smallest labels up to a readable size on every screen. */
+.auc-ad-tag, .pipe-src, .inb-mail-foot, .pipe-stages, .pipe-end, .inb-head, .auc-head, .cs-who, .cs-example, .cs-notif-head { font-size: 0.8125rem; }
+.inb-mail-from { font-family: var(--font-sans); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--color-ink-200); }
+.pipe-src, .inb-mail-foot { color: var(--color-ink-200); }
+.pipe-stages, .inb-head, .auc-head, .cs-example { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; }
+.cs-tally { font-size: 0.9375rem; }
+
+.sis-score { display: none; }
+.svc-order { justify-self: end; }
+@media (max-width: 1023px) { .svc-order { justify-self: start; max-width: 22rem; } }

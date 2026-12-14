@@ -20,7 +20,17 @@ function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
   const p = plan.price[mode];
   return (
     <div data-mode={mode} className="plan-price">
-      {p.monthly ? (
+      {p.monthly && p.monthlyLabel ? (
+        <>
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="plan-amount">{formatUSD(p.once)}</span>
+            <span className="text-ink-300">{p.onceLabel ?? "to build"}</span>
+          </p>
+          <p className="mt-1 text-ink-200">
+            then {formatUSD(p.monthly)} a month for {p.monthlyLabel.toLowerCase()}
+          </p>
+        </>
+      ) : p.monthly ? (
         <>
           <p className="flex flex-wrap items-baseline gap-x-2">
             <span className="plan-amount">{formatUSD(p.monthly)}</span>
@@ -183,7 +193,7 @@ export function SinglePlan({ slug }: { slug: PlanSlug }) {
           <div className="mt-10">
             <ModeSwitch id={`single-${slug}`} />
           </div>
-          <p className="mt-8 text-lg text-ink-100">No contract. Month to month. Cancel any time by phone or email.</p>
+          <p className="mt-8 text-lg text-ink-100">No long-term contract. Month to month. Cancel any time by phone or email.</p>
           <Link href="/#plans" className="mt-4 inline-block text-ink-300 underline decoration-ink-600 underline-offset-4 hover:text-ink-100">
             Compare all plans
           </Link>

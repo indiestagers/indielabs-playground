@@ -53,28 +53,6 @@ export default function AiReceptionistPage() {
         {/* ---- One call, one booked job; then the cards ------------ */}
         <CallStory />
 
-        {/* ---- The pitch ------------------------------------------- */}
-        <section className="border-t border-ink-800 px-6 py-24 md:px-10 md:py-36">
-          <div className="mx-auto max-w-5xl">
-            <Reveal>
-              <p className="eyebrow mb-8">AI receptionist</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h2 className="font-display text-4xl leading-[1.02] font-extrabold tracking-[-0.04em] text-ink-100 md:text-6xl">
-                A missed call can be a missed job.
-              </h2>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="hp-soft mt-4 font-display text-2xl font-bold tracking-[-0.03em] md:text-4xl">
-                Vera answers, day or night.
-              </p>
-              <p className="mt-6 max-w-md text-lg text-ink-200">
-                Vera is an AI assistant, and she tells every caller so.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
         <PainAndSteps slug="ai-receptionist" />
 
         {/* ---- What we spotted ------------------------------------- */}

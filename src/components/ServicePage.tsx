@@ -6,7 +6,7 @@ import { SinglePlan } from "@/components/PlansSection";
 import { Reveal } from "@/components/Reveal";
 import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { QUOTED_TERMS } from "@/content/plans";
+import { WorkOrder } from "@/components/WorkOrder";
 
 /**
  * Shared layout for a service page: hero, the spotted→built stubs, the
@@ -25,9 +25,10 @@ export function ServicePage({
       <SmoothScroll />
       <main id="main">
         <section className="relative">
-          <div className="page px-5 pt-[calc(var(--header-h)+5rem)] pb-20 md:px-10 md:pt-[calc(var(--header-h)+8rem)] md:pb-28">
+          <div className="page grid gap-14 px-5 pt-[calc(var(--header-h)+5rem)] pb-20 md:px-10 md:pt-[calc(var(--header-h)+7rem)] md:pb-28 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
+           <div>
             <p className="eyebrow mb-6">{service.kicker}</p>
-            <h1 className="h-display hp-title max-w-5xl text-balance text-[clamp(2.5rem,6vw,5rem)]">
+            <h1 className="h-display hp-title text-balance text-[clamp(2.5rem,5vw,4.5rem)]">
               {service.headline}
               <span className="hp-soft block">{service.accent}</span>
             </h1>
@@ -43,6 +44,20 @@ export function ServicePage({
                 {service.planSlug ? "See the price" : "How pricing works"}
               </Link>
             </div>
+           </div>
+            {service.order ? (
+              <figure className="hp-hero-order svc-order">
+                <WorkOrder
+                  business={service.order.business}
+                  label={service.order.label}
+                  lines={service.order.lines}
+                  stamp={service.order.stamp}
+                  tilt={-1.5}
+                  className="hp-wo"
+                />
+                <figcaption className="hp-hero-order-cap">{service.order.caption}</figcaption>
+              </figure>
+            ) : null}
           </div>
         </section>
 
@@ -81,10 +96,10 @@ export function ServicePage({
               <p className="eyebrow mb-6">What it costs</p>
               <h2 id="price-title" className="h-display max-w-3xl text-4xl md:text-5xl">
                 Quoted for your business.
-                <span className="hp-soft block">{QUOTED_TERMS}</span>
+                <span className="hp-soft block">After a 15-minute call.</span>
               </h2>
               <p className="mt-6 max-w-2xl text-lg text-ink-200 lg:text-xl">
-                We quote your setup before we start, with no hourly meter. No contract, and you can stop any time.
+                No hourly meter, and no long-term contract. You can stop any time.
               </p>
               <Link href="/contact" className="pill pill-solid mt-8">
                 Book a 15-minute call

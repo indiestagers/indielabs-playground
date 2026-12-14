@@ -32,7 +32,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
       { t: "One page a month.", d: "Spend, calls, bookings and, where calls can be tracked, cost per booked job. When a campaign isn't paying, we say so and suggest what to cut." },
     ],
     faq: [
-      { q: "Do you mark up ad spend?", a: "No. You pay Google directly. Our fee is separate and quoted up front." },
+      { q: "What do I pay, and to whom?", a: "Two things, kept apart. Your ad budget goes on your own card, straight to Google, with no markup. Our fee is the Grow plan price below, which covers running the ads, your Business Profile, Vera and your website." },
       { q: "How fast will it work?", a: "Calls can start within days of launch. An honest cost per job needs a few weeks of data. We show you both." },
       { q: "What budget do I need?", a: "It depends on your trade and your city. The 15-minute call gives you a number before you commit to anything." },
     ],

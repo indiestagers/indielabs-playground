@@ -248,7 +248,7 @@ export function CallStory() {
                 </span>
               </div>
               <p data-tally className="cs-tally">
-                Tonight: <b data-n>{TALLY.answered}</b> calls answered ·{" "}
+                Example night: <b data-n>{TALLY.answered}</b> calls answered ·{" "}
                 <b data-n>{TALLY.booked}</b> booked · <b data-n>{TALLY.missed}</b> missed
               </p>
             </div>

@@ -121,6 +121,11 @@ export const HOME_SERVICES = {
       title: "Follow-up so nobody slips",
       line: "People who called or filled in your form get a text back.",
     },
+    {
+      href: "/automations",
+      title: "Inbox and paperwork",
+      line: "One email each morning with what needs you, and what can wait.",
+    },
   ],
 };
 
@@ -139,7 +144,7 @@ export const HOME_PRICES = {
   title: "What it costs.",
   accent: "Month to month. Cancel any time.",
   /** Plain terms, right next to the prices. */
-  terms: "No contract. Month to month. Cancel any time by phone or email.",
+  terms: "No long-term contract. Month to month. Cancel any time by phone or email.",
   /** Which plan to start with, and why each one. */
   start: "Start with Answer. Add Grow when you want more calls.",
   why: {

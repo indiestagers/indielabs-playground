@@ -24,19 +24,19 @@ export default function ContactPage() {
               you what we&apos;d change and give you a price. If you&apos;re
               already covered, we&apos;ll tell you.
             </p>
-            <p className="mt-4 max-w-md text-ink-300">Based in Kansas City. No contract, month to month.</p>
+            <p className="mt-4 max-w-md text-ink-300">Based in Kansas City. No long-term contract. Month to month.</p>
 
-            {CALLS_ON ? (
-              <div className="mt-10 border-t border-ink-800 pt-8">
+          </div>
+
+          <ContactForm />
+          {CALLS_ON ? (
+              <div className="border-t border-ink-800 pt-8 md:col-start-1 md:border-t-0 md:pt-0">
                 <p className="eyebrow mb-3">Want to hear her first?</p>
                 <Link href="/ai-receptionist#studio" className="pill pill-ghost">
                   Talk to Vera first <span aria-hidden="true">→</span>
                 </Link>
               </div>
             ) : null}
-          </div>
-
-          <ContactForm />
         </div>
       </main>
 

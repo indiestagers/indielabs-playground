@@ -35,6 +35,8 @@ export type Service = {
   includes: string[];
   planSlug?: PlanSlug;
   chips: Chip[];
+  /** The hero's paper work order: what this service leaves on your desk. */
+  order?: { label: string; business: string; lines: string[]; stamp: string; caption: string };
 };
 
 export const SERVICES: Service[] = [
@@ -90,6 +92,13 @@ export const SERVICES: Service[] = [
       "A monthly report in plain English: calls, leads, spend",
     ],
     planSlug: "grow",
+    order: {
+      label: "Monthly report",
+      business: "Reyes Plumbing · March",
+      lines: ["Ad spend: $1,840, paid to Google", "Calls from ads: 46", "Booked jobs: 19", "Cost per booked job: $97"],
+      stamp: "Report",
+      caption: "Example. The business and figures are made up.",
+    },
     chips: [
       {
         stat: "$1,127",
@@ -114,6 +123,13 @@ export const SERVICES: Service[] = [
     headline: "Follow up while the lead is still interested.",
     accent: "Without living on your phone.",
     action: "See how follow-up works",
+    order: {
+      label: "Follow-up · 9:43 PM",
+      business: "Reyes Plumbing",
+      lines: ["“Thanks for your request. Still want Thursday?”", "Dana R. · website form", "Replied: yes", "Thu 10:00 AM"],
+      stamp: "Booked",
+      caption: "Example. The business and names are made up.",
+    },
     summary:
       "Every call, form and ad lead lands in one list. Replies and reminders go out on a schedule you approve, and stop when they book, say no or opt out.",
     includes: [
@@ -142,6 +158,13 @@ export const SERVICES: Service[] = [
       "You own the code and the domain",
     ],
     planSlug: "signature",
+    order: {
+      label: "Site checklist",
+      business: "Every site we build",
+      lines: ["Call button at the top of every page", "Services and towns in plain words", "Tested on a mid-range phone", "Domain in your name"],
+      stamp: "Done",
+      caption: "What we check before you see it.",
+    },
     chips: [],
   },
   {
@@ -153,8 +176,15 @@ export const SERVICES: Service[] = [
     headline: "Get your evenings back.",
     accent: "Let the inbox and the paperwork sort themselves.",
     action: "See a morning summary",
+    order: {
+      label: "Morning summary · 6:00 AM",
+      business: "47 emails overnight",
+      lines: ["Reply to Ana Ortiz: invoice #1193", "Approve Saturday's order ($612)", "Two new reviews to answer", "44 others filed, nothing urgent"],
+      stamp: "3 to do",
+      caption: "Example. A made-up inbox.",
+    },
     summary:
-      "Email summaries, answers from your own documents and data, and content that drafts itself for you to approve.",
+      "One email each morning with what needs you and what can wait. Plus answers from your own files, with the page they came from.",
     includes: [
       "A morning email summary: what needs you, what can wait",
       "Ask your own documents and data a question, get a cited answer",

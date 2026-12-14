@@ -296,6 +296,7 @@ function HomePlan({ plan }: { plan: Plan }) {
             ? `then ${formatUSD(p.monthly ?? 0)} a month for care`
             : `plus ${formatUSD(p.once)} to set up`}
         </p>
+        {!site && p.note ? <p className="mt-2 text-[0.9375rem] text-ink-300 lg:text-base">{p.note}</p> : null}
       </div>
       <ul className="hp-plan-list mt-6 space-y-3 pt-6 text-ink-100 lg:text-lg">
         {plan.home.map((item) => (
