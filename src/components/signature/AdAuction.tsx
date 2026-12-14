@@ -79,7 +79,7 @@ export function AdAuction() {
       <div className="sig-backdrop" aria-hidden="true" />
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
-          <p className="eyebrow mb-6">From search to phone call</p>
+          <p className="eyebrow mb-6">Example: from search to phone call</p>
           <h2 id="auction-title" className="sr-only">
             How one Google search becomes a logged phone call
           </h2>
@@ -94,8 +94,7 @@ export function AdAuction() {
         </div>
 
         <div className="sig-panel" aria-hidden="true">
-          <p className="sig-panel-note">Example. Made-up figures.</p>
-          <div className="auc-search">
+                    <div className="auc-search">
             <span className="auc-g">⌕</span>
             <span data-query className="auc-query">
               {QUERY}

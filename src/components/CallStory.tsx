@@ -196,7 +196,7 @@ export function CallStory() {
             <div className="cs-beat">
               <p data-chip className="cs-chip">
                 <span className="shift-live" aria-hidden="true" />
-                Incoming call · 9:42 PM · Mike, Overland Park
+                Incoming call · 11:18 PM · Carla, Lee’s Summit
               </p>
               <ol data-transcript className="cs-lines">
                 {LINES.map((l) => (
@@ -221,11 +221,11 @@ export function CallStory() {
 
             <div data-ticket className="cs-beat cs-ticket">
               <WorkOrder
-                business="Booked by Vera · 9:44 PM"
+                business="Booked by Vera · 11:20 PM"
                 lines={[
                   "“My AC quit. Can anyone come tomorrow?”",
                   "AC repair · Thu 10:00 AM",
-                  "Mike A. · Overland Park",
+                  "Carla M. · Lee’s Summit",
                 ]}
                 stamp="Booked"
               />

@@ -2495,3 +2495,13 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .hp-qa p, .step-d { color: var(--color-ink-200); }
 .plans [data-mode] p.text-ink-300, .plans p.text-ink-300 { color: var(--color-ink-200); }
 @media (max-width: 899px) { .inb-q, .inb-q * { white-space: normal; overflow: visible; text-overflow: clip; } }
+/* Loop 4: legible demo results, one step larger desktop reading text,
+   tighter vertical rhythm between sections. */
+.pipe-end, .pipe-end.is-no { color: var(--color-ink-200); font-size: 0.8125rem; }
+.inb-answer-a { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -0.02em; font-size: 1.375rem; line-height: 1.25; }
+.inb-answer { background: var(--color-ink-900); }
+@media (min-width: 1024px) {
+  .step-d, .hp-qa p, .hp-faq .hp-qa p, .hp-more-line, .stub-problem { font-size: 1.25rem; }
+  .hp-qa h3, .hp-faq .hp-qa h3 { font-size: 1.5rem; }
+  main section.border-t > .page { padding-block: 5rem; }
+}

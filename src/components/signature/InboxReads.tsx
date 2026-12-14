@@ -131,8 +131,7 @@ export function InboxReads() {
         </div>
 
         <div className="sig-panel" aria-hidden="true">
-          <p className="sig-panel-note">Example. A made-up inbox.</p>
-          <div className="sig-panes">
+                    <div className="sig-panes">
             <div data-pane className="inb-pane">
               <div className="inb-head">
                 <span>Inbox</span>

@@ -15,14 +15,14 @@ import {
   HOME_PROBLEMS,
   HOME_SERVICES,
   HOME_STEPS,
+  HOME_STAT,
   ORDER,
 } from "@/content/homePage";
 import { PLANS, formatUSD, type Plan } from "@/content/plans";
 import { withBase } from "@/lib/withBase";
-import { SERVICES } from "@/content/services";
 
 /** The one sourced number on the home page (CallRail, linked). */
-const MISSED = SERVICES.find((x) => x.slug === "ai-receptionist")!.chips[0];
+const MISSED = HOME_STAT;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -94,7 +94,7 @@ export default function Home() {
             </ul>
             <Reveal>
               <p className="mt-12 max-w-2xl text-lg text-ink-100 lg:text-xl">
-                On average, {MISSED.stat} {MISSED.problem.replace(/, by .*$/, ".")}{" "}
+                On average, {MISSED.stat} {MISSED.problem}{" "}
                 {HOME_PROBLEMS.after}
               </p>
               <p className="mt-2 text-sm text-ink-300">

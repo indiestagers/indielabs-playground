@@ -51,7 +51,6 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
     faq: [
       { q: "Will customers hate automated texts?", a: "Messages are short and sent in your name. We agree who gets them, when and how many, and they stop when you step in or the customer opts out." },
-      { q: "Is follow-up part of the Answer plan?", a: "Answer already texts back missed calls, follows up on estimates and sends review requests. One list for every lead source, or a campaign to old leads, is quoted on its own." },
       { q: "Does it replace my current CRM?", a: "It can sit on top of what you have or replace it. Your customer list stays yours either way." },
       { q: "What about old leads?", a: "First we check who on your list can be texted and what permission you have. You approve the message before anything goes out, and anyone who replies stop is removed." },
     ],
@@ -74,7 +73,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     titles: { how: "How it fits your day.", get: "What you can hand over.", faq: "Questions about your data." },
     pain: "Inbox triage, review replies, quote formatting, chasing documents. None of it is the job you started the business to do, and all of it lands at 9 PM.",
     steps: [
-      { t: "Pick what you need.", d: "A morning inbox summary, answers from your own documents, review replies, drafts for posts. Each one quoted before we start." },
+      { t: "Pick what you need.", d: "A morning inbox summary, answers from your own documents, review replies. Each one quoted before we start." },
       { t: "Wired into what you already use.", d: "Email, calendar, files. No new dashboard to learn." },
       { t: "You set the rules for anything a customer sees.", d: "Customer-facing drafts can wait for your approval. We agree on that with you before anything goes live." },
     ],

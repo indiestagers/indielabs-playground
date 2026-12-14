@@ -95,8 +95,7 @@ export function PipelineChase() {
         </div>
 
         <div className="sig-panel pipe-panel" aria-hidden="true">
-          <p className="sig-panel-note">Example. Made-up leads and outcomes.</p>
-          <div className="pipe-stages">
+                    <div className="pipe-stages">
             {STAGES.map((s) => (
               <span key={s}>{s}</span>
             ))}

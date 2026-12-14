@@ -31,7 +31,7 @@ export const PLAN_MODES: {
     label: "Pay once, you run it",
     short: "Hand over",
     explainer:
-      "You pay once. Running costs go on your own card, in accounts you own.",
+      "You pay once and we hand it over. It runs in accounts you own: call, text and hosting costs go on your card, and you look after it from then on.",
   },
 ];
 
@@ -83,6 +83,7 @@ export const PLANS: Plan[] = [
     includes: {
       handover: [
         "Answers calls day and night, in your business name",
+        "Books jobs into the times you open",
         "Sends urgent calls to you or your on-call tech",
         "Texts back missed calls",
         "Texts you a summary after each call",
@@ -90,6 +91,7 @@ export const PLANS: Plan[] = [
       ],
       managed: [
         "Answers calls day and night, in your business name",
+        "Books jobs into the times you open",
         "Sends urgent calls to you or your on-call tech",
         "Texts back missed calls",
         "Texts you a summary after each call",
@@ -172,7 +174,6 @@ export const PLANS: Plan[] = [
         "One stand-out effect that suits your business",
         "Two rounds of changes",
         "You own the code and the domain",
-        "Care: hosting, updates and an hour of edits a month",
       ],
     },
     home: [
@@ -196,7 +197,6 @@ export const QUOTED: {
   { name: "Customer inquiries and automatic follow-up", service: "crm" },
   { name: "Email summaries", service: "automations" },
   { name: "Answers from your own documents and data", service: "automations" },
-  { name: "Drafts for posts and newsletters", service: "automations" },
 ];
 
 export const QUOTED_TERMS = "Quoted after a 15-minute call.";

@@ -35,6 +35,8 @@ export type Service = {
   includes: string[];
   planSlug?: PlanSlug;
   chips: Chip[];
+  /** Short pages: what's already in a plan, and what is quoted on its own. */
+  short?: { inPlan: string[]; quoted: string[] };
   /** The hero's paper work order: what this service leaves on your desk. */
   order?: { label: string; business: string; lines: string[]; stamp: string; caption: string };
 };
@@ -60,12 +62,6 @@ export const SERVICES: Service[] = [
     ],
     planSlug: "answer",
     chips: [
-      {
-        stat: "87%",
-        problem: "of customers say they must be able to reach a human when a company uses AI.",
-        source: { label: "Gartner, 2026", url: "https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0" },
-        fix: "Vera hands emergencies, and anything she shouldn't answer, straight to you.",
-      },
     ],
   },
   {
@@ -95,12 +91,6 @@ export const SERVICES: Service[] = [
     },
     chips: [
       {
-        stat: "$1,127",
-        problem: "a month in wasted clicks on average, across 15,000 Google Ads accounts WordStream studied.",
-        source: { label: "WordStream data, 2025, via PPC Land", url: "https://ppc.land/most-google-ads-accounts-waste-1-127-a-month-study-of-15k-accounts-finds/" },
-        fix: "We cut what doesn't bring calls, and tie each call we can track back to the search that paid for it.",
-      },
-      {
         stat: "2.7×",
         problem: "more likely to be seen as reputable with a complete Business Profile, by Google's own count.",
         source: { label: "Google Business Profile Help", url: "https://support.google.com/business/answer/10515606" },
@@ -112,11 +102,15 @@ export const SERVICES: Service[] = [
     slug: "crm",
     href: "/crm",
     nav: "Follow-up",
-    name: "Lead follow-up",
-    kicker: "Lead follow-up",
+    name: "Text-back and follow-up",
+    kicker: "Text-back and follow-up",
     headline: "Follow up while the lead is still interested.",
     accent: "Without living on your phone.",
     action: "See how follow-up works",
+    short: {
+      inPlan: ["Text-back for missed calls", "Estimate follow-ups", "The same review request after every job"],
+      quoted: ["One list for calls, forms and ad leads", "Follow-up by email as well as text", "A campaign to past customers, after a permission check"],
+    },
     order: {
       label: "Follow-up · 9:43 PM",
       business: "Reyes Plumbing",
@@ -165,11 +159,15 @@ export const SERVICES: Service[] = [
     slug: "automations",
     href: "/automations",
     nav: "Paperwork",
-    name: "Inbox and paperwork",
-    kicker: "Inbox and paperwork",
+    name: "Office paperwork",
+    kicker: "Office paperwork",
     headline: "Get your evenings back.",
     accent: "Let the inbox and the paperwork sort themselves.",
     action: "See a morning summary",
+    short: {
+      inPlan: [],
+      quoted: ["A morning email: what needs you, what can wait", "Answers from your own files, with the page they came from", "Review replies drafted for your OK"],
+    },
     order: {
       label: "Morning summary · 6:00 AM",
       business: "47 emails overnight",

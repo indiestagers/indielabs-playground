@@ -95,6 +95,13 @@ export const EXAMPLE_CALL = {
   },
 };
 
+/** The one stat on the home page. */
+export const HOME_STAT = {
+  stat: "28%",
+  problem: "of calls to businesses go unanswered.",
+  source: { label: "CallRail, 2025", url: "https://www.callrail.com/blog/missed-calls-costing-your-business" },
+};
+
 export const HOME_SERVICES = {
   eyebrow: "What we do",
   title: "Start with your phone.",
@@ -123,7 +130,7 @@ export const HOME_SERVICES = {
     },
     {
       href: "/automations",
-      title: "Inbox and paperwork",
+      title: "Office paperwork",
       line: "One email each morning with what needs you, and what can wait.",
     },
   ],

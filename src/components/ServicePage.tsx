@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import type { Service } from "@/content/services";
 import { ProblemSection } from "@/components/ProblemChip";
 import { SinglePlan } from "@/components/PlansSection";
-import { Reveal } from "@/components/Reveal";
 import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
-import { DETAIL } from "@/content/serviceDetail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { WorkOrder } from "@/components/WorkOrder";
 
@@ -62,51 +60,70 @@ export function ServicePage({
           </div>
         </section>
 
-        <PainAndSteps slug={service.slug} />
+        {service.short ? (
+          <>
+            {signature}
 
-        {signature}
+            <section id="price" aria-labelledby="price-title" className="border-t border-ink-800">
+              <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-20 lg:grid-cols-[1fr_1.2fr]">
+                <div>
+                  <p className="eyebrow mb-6">What it costs</p>
+                  <h2 id="price-title" className="h-display text-4xl md:text-5xl">
+                    Quoted for your business.
+                    <span className="hp-soft block">After a 15-minute call.</span>
+                  </h2>
+                  <p className="mt-6 max-w-xl text-lg text-ink-200 lg:text-xl">
+                    No hourly meter, and no long-term contract. You can stop any time.
+                  </p>
+                  <Link href="/contact" className="pill pill-solid mt-8">
+                    Book a 15-minute call
+                  </Link>
+                </div>
+                <div className="grid gap-10">
+                  {service.short.inPlan.length ? (
+                    <div>
+                      <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">
+                        Already in the Answer plan
+                      </h3>
+                      <ul className="hp-plan-list mt-4 space-y-3 text-lg text-ink-100 lg:text-xl">
+                        {service.short.inPlan.map((item) => (
+                          <li key={item} className="plan-include">{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                  <div>
+                    <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">
+                      {service.short.inPlan.length ? "Quoted on its own" : "What you can hand over"}
+                    </h3>
+                    <ul className="hp-plan-list mt-4 space-y-3 text-lg text-ink-100 lg:text-xl">
+                      {service.short.quoted.map((item) => (
+                        <li key={item} className="plan-include">{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </section>
 
-        <ProblemSection chips={service.chips} />
-
-        <section aria-labelledby="includes" className="border-t border-ink-800">
-          <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.3fr]">
-            <Reveal>
-              <h2 id="includes" className="h-display text-4xl md:text-5xl">
-                {DETAIL[service.slug]?.titles.get ?? "What you get."}
-              </h2>
-            </Reveal>
-            <ul className="hp-plan-list space-y-4 text-lg text-ink-100 lg:text-xl">
-              {service.includes.map((item) => (
-                <li key={item} className="plan-include">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <ServiceFaq slug={service.slug} />
-
-        {service.planSlug ? (
-          <div id="plan">
-            <SinglePlan slug={service.planSlug} />
-          </div>
+            <ServiceFaq slug={service.slug} />
+          </>
         ) : (
-          <section id="price" aria-labelledby="price-title" className="border-t border-ink-800">
-            <div className="page px-5 py-16 md:px-10 md:py-24">
-              <p className="eyebrow mb-6">What it costs</p>
-              <h2 id="price-title" className="h-display max-w-3xl text-4xl md:text-5xl">
-                Quoted for your business.
-                <span className="hp-soft block">After a 15-minute call.</span>
-              </h2>
-              <p className="mt-6 max-w-2xl text-lg text-ink-200 lg:text-xl">
-                No hourly meter, and no long-term contract. You can stop any time.
-              </p>
-              <Link href="/contact" className="pill pill-solid mt-8">
-                Book a 15-minute call
-              </Link>
-            </div>
-          </section>
+          <>
+            <PainAndSteps slug={service.slug} />
+
+            {signature}
+
+            <ProblemSection chips={service.chips} />
+
+            <ServiceFaq slug={service.slug} />
+
+            {service.planSlug ? (
+              <div id="plan">
+                <SinglePlan slug={service.planSlug} />
+              </div>
+            ) : null}
+          </>
         )}
       </main>
     </>

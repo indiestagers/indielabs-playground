@@ -137,7 +137,6 @@ export function ExampleCall() {
               </li>
             ))}
           </ol>
-          <p className="ec-note">{EC.note}</p>
           <a href="#services" className="ec-skip">
             Skip the example <span aria-hidden="true">↓</span>
           </a>

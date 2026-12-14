@@ -24,9 +24,9 @@ const MAILTO = CONTACT_EMAIL;
 const INTERESTS = [
   "AI receptionist",
   "Google ads and Business Profile",
-  "Lead follow-up",
+  "Text-back and follow-up",
   "A website",
-  "Inbox and paperwork",
+  "Office paperwork",
   "Not sure yet",
 ];
 
