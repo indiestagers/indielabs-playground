@@ -34,7 +34,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     faq: [
       { q: "Do you mark up ad spend?", a: "No. You pay Google directly. Our fee is separate and quoted up front." },
       { q: "How fast will it work?", a: "Calls can start within days of launch. An honest cost per job needs a few weeks of data. We show you both." },
-      { q: "What budget do I need?", a: "It depends on your trade and your city. The 20-minute call gives you a number before you commit to anything." },
+      { q: "What budget do I need?", a: "It depends on your trade and your city. The 15-minute call gives you a number before you commit to anything." },
     ],
   },
   crm: {

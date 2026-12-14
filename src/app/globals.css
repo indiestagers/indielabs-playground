@@ -1749,8 +1749,9 @@ html.menu-open body {
 .stub-stat.is-long { font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.05; }
 
 /* ---- CSS reveals (Reveal, ProblemChip) ---------------------- */
-.rv { transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo); }
-.rv-armed { opacity: 0; transform: translateY(14px); }
+/* Short and small: the content arrives, it doesn't perform (simple home, Dec 13). */
+.rv { transition: opacity 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo); }
+.rv-armed { opacity: 0; transform: translateY(10px); }
 .rv-armed.rv-in { opacity: 1; transform: none; }
 
 .stub-armed > .stub-half:first-child { opacity: 0; transform: translateY(10px); }
@@ -2274,3 +2275,90 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .cs-cards { padding-top: 0; }
 }
 @media (max-aspect-ratio: 4/5) { .rh-hero { --hero-x: 50%; } }
+
+/* ---- Home (simple) ------------------------------------------------ */
+.hp-title, .hp-title > span, .hp-problems .h-display, .ec-title { text-wrap: balance; }
+.hp-problems { display: grid; gap: 0.35em; font-size: clamp(1.9rem, 5.2vw, 4.25rem); line-height: 1.05; }
+.hp-problems li { color: var(--color-ink-100); }
+.hp-problems li:nth-child(2) { color: var(--color-ink-300); }
+.hp-problems li:nth-child(3) { color: var(--color-ink-400); }
+
+.hp-card {
+  display: flex; flex-direction: column; gap: 0.75rem; height: 100%;
+  min-height: 15rem; padding: 1.5rem; border: 1px solid var(--color-ink-800);
+  border-radius: 0.5rem; background: var(--color-ink-900);
+  transition: border-color 0.2s, transform 0.2s var(--ease-out-expo);
+}
+.hp-card:hover { border-color: var(--color-ink-600); transform: translateY(-2px); }
+.hp-card:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 3px; }
+.hp-card-n { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; color: var(--color-ink-500); }
+.hp-card-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--color-ink-100); }
+.hp-card-line { color: var(--color-ink-300); }
+.hp-card-more { margin-top: auto; padding-top: 0.75rem; font-size: 0.875rem; color: var(--color-signal-500); }
+.hp-card:hover .hp-card-more span { display: inline-block; transform: translateX(3px); transition: transform 0.2s; }
+
+.hp-steps { display: grid; gap: 2rem; counter-reset: s; }
+@media (min-width: 768px) { .hp-steps { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+.hp-steps li { border-top: 1px solid var(--color-ink-700); padding-top: 1.25rem; }
+.hp-step-n { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-signal-500); }
+.hp-step-title { margin-top: 0.75rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink-100); }
+
+/* Example call. Default = static: four labelled panels (no-JS, reduced
+   motion). .ec-on = armed by ExampleCall: one pinned stage, panels stacked. */
+.ec-inner { display: grid; gap: 2.5rem; padding-block: 5rem; }
+.ec-title { font-size: clamp(2rem, 4.6vw, 3.75rem); max-width: 14ch; }
+.ec-note { margin-top: 1.5rem; font-size: 0.8125rem; color: var(--color-ink-400); }
+.ec-steps, .ec-ticks { display: none; }
+.ec-stage { display: grid; gap: 1rem; }
+@media (min-width: 768px) { .ec-stage { grid-template-columns: 1fr 1fr; } }
+.ec-beat { margin: 0; display: grid; gap: 0.6rem; align-content: start; }
+.ec-cap { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-ink-400); }
+.ec-card { border: 1px solid var(--color-ink-800); border-radius: 0.875rem; background: var(--color-ink-900); padding: 1.25rem 1.35rem; }
+.ec-small { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-ink-400); }
+.ec-big { margin-top: 0.5rem; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink-100); }
+.ec-ring { position: relative; padding-left: 3.4rem; }
+.ec-ring-dot { position: absolute; left: 1.35rem; top: 50%; width: 0.9rem; height: 0.9rem; margin-top: -0.45rem; border-radius: 50%; background: var(--color-signal-500); }
+.ec-ring-dot::after { content: ""; position: absolute; inset: -0.45rem; border-radius: 50%; border: 1px solid var(--color-signal-500); opacity: 0.5; }
+.ec-talk { display: grid; gap: 0.85rem; }
+.ec-talk p { color: var(--color-ink-300); line-height: 1.45; }
+.ec-talk p.is-vera { color: var(--color-ink-100); }
+.ec-who { display: block; margin-bottom: 0.15rem; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-500); }
+.ec-talk p.is-vera .ec-who { color: var(--color-signal-500); }
+.ec-text { border-radius: 1.1rem; background: rgb(255 255 255 / 0.06); backdrop-filter: none; }
+.ec-body { margin-top: 0.5rem; color: var(--color-ink-100); line-height: 1.45; }
+.ec-order { max-width: 22rem; }
+
+.ec.ec-on .ec-inner { height: 100svh; padding-block: calc(var(--header-h) + 1.5rem) 2rem; align-content: center; }
+.ec.ec-on .ec-cap { display: none; }
+.ec.ec-on .ec-stage { display: grid; grid-template-columns: 1fr; place-items: center; min-height: 15rem; }
+.ec.ec-on .ec-beat { grid-area: 1 / 1; width: min(100%, 26rem); }
+.ec.ec-on .ec-order { margin-inline: auto; }
+.ec.ec-on .ec-steps { display: grid; gap: 0.15rem; margin-top: 2rem; }
+.ec.ec-on .ec-steps li { display: flex; gap: 1rem; align-items: baseline; padding: 0.35rem 0; color: var(--color-ink-500); transition: color 0.2s; font-size: 1.125rem; }
+.ec.ec-on .ec-steps li.is-on { color: var(--color-ink-100); }
+.ec-at { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--color-ink-500); min-width: 4.5rem; }
+.ec.ec-on .ec-steps li.is-on .ec-at { color: var(--color-signal-500); }
+@media (min-width: 1024px) {
+  .ec-inner { grid-template-columns: 1fr 1fr; align-items: center; column-gap: 4rem; }
+  .ec.ec-on .ec-stage { min-height: 24rem; }
+  .ec.ec-on .ec-beat { width: min(100%, 32rem); }
+  .ec.ec-on .ec-card { padding: 1.6rem 1.75rem; }
+  .ec.ec-on .ec-big { font-size: 2.1rem; }
+  .ec.ec-on .ec-talk p, .ec.ec-on .ec-body { font-size: 1.1875rem; }
+  .ec.ec-on .ec-order { transform: scale(1.22); }
+}
+/* Phones: steps collapse to 4 ticks + the active line, so it all fits one screen. */
+@media (max-width: 1023px) {
+  .ec.ec-on .ec-inner { gap: 1.25rem; grid-template-rows: auto 1fr; align-content: stretch; }
+  .ec.ec-on .ec-stage { align-self: center; padding-bottom: 8svh; }
+  .ec.ec-on .ec-ticks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 1.25rem; }
+  .ec-ticks span { height: 2px; background: var(--color-ink-800); transition: background-color 0.2s; }
+  .ec-ticks span.is-done { background: var(--color-signal-500); }
+  .ec.ec-on .ec-steps { margin-top: 0.75rem; }
+  .ec.ec-on .ec-steps li { display: none; }
+  .ec.ec-on .ec-steps li.is-on { display: flex; }
+  .ec.ec-on .ec-note { margin-top: 0.75rem; }
+}
+@media (max-height: 700px) and (max-width: 1023px) {
+  .ec-title { font-size: 1.75rem; }
+}

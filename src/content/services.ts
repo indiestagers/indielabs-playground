@@ -120,7 +120,7 @@ export const SERVICES: Service[] = [
   {
     slug: "crm",
     href: "/crm",
-    nav: "CRM",
+    nav: "Follow-up",
     name: "Leads + follow-up",
     kicker: "Leads + follow-up",
     headline: "The first business to reply usually wins the job.",
@@ -173,7 +173,7 @@ export const SERVICES: Service[] = [
   {
     slug: "automations",
     href: "/automations",
-    nav: "Automations",
+    nav: "Other help",
     name: "Smaller automations",
     kicker: "Smaller automations",
     headline: "The paperwork is eating your evenings.",

@@ -1,0 +1,132 @@
+/**
+ * Home page copy (simple version, 13 Dec 2026). Seven short blocks, one idea
+ * each; the detail lives on the service pages. Written for an owner reading
+ * on a phone at lunch: what we do, what it costs, how to start.
+ * Copy draft and owner test: ~/DIVA/work/20261213-indielabs-simple-home/.
+ */
+
+export const HOME_HERO = {
+  eyebrow: "Indielabs · For local service businesses",
+  title: "We answer your calls and book the jobs.",
+  accent: "Even when you're under a sink.",
+  sub: "Vera, our AI receptionist, picks up when you can't, books the job and texts you the details.",
+  price: "From $297 a month plus $497 to set up. Month to month.",
+  disclosure: "Vera is an AI assistant, and she tells callers so.",
+};
+
+export const HOME_PROBLEMS = {
+  eyebrow: "Sound familiar?",
+  lines: [
+    "You miss calls while you're on a job.",
+    "Leads fill in a form and never hear back.",
+    "Your website doesn't make the phone ring.",
+  ],
+  after: "Some of those people just call the next name on Google.",
+};
+
+/** The one scroll moment. Illustrative and labelled as such. */
+export const EXAMPLE_CALL = {
+  eyebrow: "Example call",
+  title: "Here's what happens when you can't pick up.",
+  note: "Example. The business, names and times are made up.",
+  steps: [
+    { at: "9:42 PM", label: "Your phone rings." },
+    { at: "9:42 PM", label: "Vera answers." },
+    { at: "9:44 PM", label: "The job is booked." },
+    { at: "9:44 PM", label: "You get a text." },
+  ],
+  caller: "Mike · Overland Park",
+  lines: [
+    { who: "Vera", text: "Reyes Plumbing, this is Vera, the AI assistant. How can I help?" },
+    { who: "Mike", text: "My water heater's leaking. Can someone come tomorrow?" },
+    { who: "Vera", text: "Yes. I can get a plumber to you Thursday at 8 AM." },
+  ],
+  order: {
+    business: "Reyes Plumbing",
+    no: "0412",
+    lines: ["Water heater leak", "Thu 8:00 AM", "Mike A. · Overland Park"],
+    stamp: "Booked",
+  },
+  text: {
+    from: "Reyes Plumbing · via Vera",
+    body: "New job booked: Mike A., water heater leak, Thu 8:00 AM. Call notes inside.",
+  },
+};
+
+export const HOME_SERVICES = {
+  eyebrow: "What we do",
+  title: "Start with your phone.",
+  accent: "Add the rest when you're ready.",
+  items: [
+    {
+      href: "/ai-receptionist",
+      title: "Answer your calls",
+      line: "Vera picks up day and night, books the job and texts you.",
+    },
+    {
+      href: "/websites",
+      title: "A website that brings calls",
+      line: "Quick on phones, with the call button right at the top.",
+    },
+    {
+      href: "/ads",
+      title: "Google ads, managed for you",
+      line: "You set the budget and pay Google directly. We run the ads.",
+    },
+    {
+      href: "/crm",
+      title: "Follow-up so nobody slips",
+      line: "People who called or filled in your form get a text back, so they don't go cold.",
+    },
+  ],
+};
+
+export const HOME_STEPS = {
+  eyebrow: "How it starts",
+  title: "Three steps. No new software.",
+  steps: [
+    { title: "A 15-minute call.", line: "You tell us what's slipping. We tell you straight if we can help." },
+    { title: "We set it up.", line: "Usually in about a week. You don't have to learn anything new." },
+    { title: "Jobs come to your phone.", line: "Each new call or booking arrives as a text." },
+  ],
+};
+
+export const HOME_PRICES = {
+  eyebrow: "What it costs",
+  title: "What it costs.",
+  accent: "Month to month. Cancel any time.",
+  payOnce:
+    "Prefer to pay once? We set it up in accounts you own and hand it over: Answer {answer} · Grow {grow} · Website {signature}. Running costs then go on your own card.",
+};
+
+export const HOME_ABOUT = {
+  eyebrow: "Who we are",
+  title: "A small team you can call.",
+  body: "We set it up, keep it running and pick up the phone when something's off.",
+  /** Leave null until Chief gives a real name and photo. Nothing renders then. */
+  founder: null as null | { name: string; role: string; photo: string },
+};
+
+export const HOME_FAQ = [
+  {
+    q: "Is there a contract?",
+    a: "No long contract. Month to month, cancel any time.",
+  },
+  {
+    q: "Does Vera sound like a robot?",
+    a: "She sounds like a calm person on the phone, and she tells callers she's an AI assistant. You hear her before you pay anything.",
+  },
+  {
+    q: "What happens to my phone number?",
+    a: "You keep it. Calls you can't get to are passed on to Vera. If you stop, the calls simply ring through to you again.",
+  },
+  {
+    q: "Do I own it?",
+    a: "Your website is yours, code and domain. Who holds which accounts depends on the plan, and it's written into your agreement.",
+  },
+];
+
+export const HOME_CLOSING = {
+  title: "Tonight your phone will ring after hours.",
+  accent: "Who picks up?",
+};

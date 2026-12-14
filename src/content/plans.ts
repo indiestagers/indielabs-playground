@@ -57,7 +57,10 @@ export type Plan = {
   /** Which service page this plan belongs to. */
   service: string;
   price: Record<PlanMode, Price>;
-  includes: string[];
+  /** What's included, per mode: the two modes really are different jobs. */
+  includes: Record<PlanMode, string[]>;
+  /** At most 4 short lines for the home page (monthly view). */
+  home: string[];
 };
 
 export const PLANS: Plan[] = [
@@ -77,13 +80,28 @@ export const PLANS: Plan[] = [
         note: "Includes 300 call minutes a month; extra minutes $0.25.",
       },
     },
-    includes: [
-      "Answers calls 24/7, in your business name",
-      "Sends emergencies straight to you or your on-call tech",
-      "Texts back every missed call within a minute",
-      "Logs each lead and texts you a summary after the call",
-      "Follows up on unbooked estimates and asks for a review after the job",
-      "Weekly report of calls and leads",
+    includes: {
+      handover: [
+        "Answers calls day and night, in your business name",
+        "Sends urgent calls to you or your on-call tech",
+        "Texts back missed calls",
+        "Texts you a summary after each call",
+        "Set up in accounts you own, then handed over",
+      ],
+      managed: [
+        "Answers calls day and night, in your business name",
+        "Sends urgent calls to you or your on-call tech",
+        "Texts back missed calls",
+        "Texts you a summary after each call",
+        "Follows up on estimates and asks every customer for a review",
+        "Weekly report of calls and leads",
+      ],
+    },
+    home: [
+      "Answers in your business name, nights and weekends too",
+      "Books the job, or takes a message",
+      "Texts you the details of each call",
+      "Sends urgent calls to you or your on-call tech",
     ],
   },
   {
@@ -102,12 +120,26 @@ export const PLANS: Plan[] = [
         note: "Ad budget is always yours and never marked up.",
       },
     },
-    includes: [
+    includes: {
+      handover: [
+        "Everything in Answer, handed over",
+        "A new website you own",
+        "Google Business Profile set up and tidied",
+        "Google Ads account set up in your name, with a handover session",
+      ],
+      managed: [
+        "Everything in Answer",
+        "A new website you own",
+        "Google Business Profile kept up: photos, posts, review replies",
+        "Google Ads run for you (Local Services or Search)",
+        "Monthly report: calls, leads, ad spend",
+      ],
+    },
+    home: [
       "Everything in Answer",
       "A new website you own",
-      "Google Business Profile managed: photos, posts, review replies",
-      "Google Ads run for you (Local Services or Search)",
-      "Monthly report: calls, leads, ad spend",
+      "Your Google Business Profile kept up for you",
+      "Google ads run for you. Budget on your card, no markup",
     ],
   },
   {
@@ -128,10 +160,25 @@ export const PLANS: Plan[] = [
         note: "Care: hosting, updates and an hour of edits a month. Extra work $75 an hour.",
       },
     },
-    includes: [
+    includes: {
+      handover: [
+        "Custom site, up to 5 pages, built for phones first",
+        "One stand-out effect that suits your business",
+        "Two rounds of changes",
+        "You own the code and the domain",
+      ],
+      managed: [
+        "Custom site, up to 5 pages, built for phones first",
+        "One stand-out effect that suits your business",
+        "Two rounds of changes",
+        "You own the code and the domain",
+        "Care: hosting, updates and an hour of edits a month",
+      ],
+    },
+    home: [
       "Custom site, up to 5 pages, built for phones first",
-      "One stand-out effect that suits your business",
       "Two rounds of changes",
+      "Hosting, updates and an hour of edits a month",
       "You own the code and the domain",
     ],
   },
@@ -152,7 +199,7 @@ export const QUOTED: {
   { name: "Drafts for posts and newsletters", service: "automations" },
 ];
 
-export const QUOTED_TERMS = "Quoted after a 20-minute call.";
+export const QUOTED_TERMS = "Quoted after a 15-minute call.";
 
 export function planBySlug(slug: PlanSlug): Plan {
   const plan = PLANS.find((p) => p.slug === slug);

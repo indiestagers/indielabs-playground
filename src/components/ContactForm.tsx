@@ -60,7 +60,7 @@ export function ContactForm() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href={`mailto:${MAILTO}?subject=${encodeURIComponent("20-minute call")}`}
+            href={`mailto:${MAILTO}?subject=${encodeURIComponent("15-minute call")}`}
             className="pill pill-solid"
           >
             Email {MAILTO}

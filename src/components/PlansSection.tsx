@@ -68,13 +68,19 @@ export function PlanCard({
           <PriceBlock key={m.id} plan={plan} mode={m.id} />
         ))}
       </div>
-      <ul className="plan-tear mt-8 space-y-2.5 pt-6 text-sm text-ink-300">
-        {plan.includes.map((item) => (
-          <li key={item} className="plan-include">
-            {item}
-          </li>
-        ))}
-      </ul>
+      {PLAN_MODES.map((m) => (
+        <ul
+          key={m.id}
+          data-mode={m.id}
+          className="plan-tear mt-8 space-y-2.5 pt-6 text-sm text-ink-300"
+        >
+          {plan.includes[m.id].map((item) => (
+            <li key={item} className="plan-include">
+              {item}
+            </li>
+          ))}
+        </ul>
+      ))}
       <Link
         href={`/contact?plan=${plan.slug}`}
         className="pill pill-ghost mt-8 self-start"
