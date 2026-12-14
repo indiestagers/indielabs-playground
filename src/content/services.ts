@@ -61,12 +61,6 @@ export const SERVICES: Service[] = [
     planSlug: "answer",
     chips: [
       {
-        stat: "28%",
-        problem: "of calls to businesses go unanswered, by CallRail’s average.",
-        source: { label: "CallRail, 2025", url: "https://www.callrail.com/blog/missed-calls-costing-your-business" },
-        fix: "Vera answers at any hour, in your business name, and books the job.",
-      },
-      {
         stat: "87%",
         problem: "of customers say they must be able to reach a human when a company uses AI.",
         source: { label: "Gartner, 2026", url: "https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0" },
@@ -95,7 +89,7 @@ export const SERVICES: Service[] = [
     order: {
       label: "Monthly report",
       business: "Reyes Plumbing · March",
-      lines: ["Ad spend: $1,840, paid to Google", "Calls from ads: 46", "Booked jobs: 19", "Cost per booked job: $97"],
+      lines: ["Ad spend: $1,840, paid to Google", "Calls from ads: 46", "Booked jobs: 19", "Ad spend per booked job: $97"],
       stamp: "Report",
       caption: "Example. The business and figures are made up.",
     },
@@ -126,12 +120,12 @@ export const SERVICES: Service[] = [
     order: {
       label: "Follow-up · 9:43 PM",
       business: "Reyes Plumbing",
-      lines: ["“Thanks for your request. Still want Thursday?”", "Dana R. · website form", "Replied: yes", "Thu 10:00 AM"],
+      lines: ["“Thanks for your request. Still want Thursday?”", "Dana R. · missed call", "Replied: yes", "Thu 10:00 AM"],
       stamp: "Booked",
       caption: "Example. The business and names are made up.",
     },
     summary:
-      "Every call, form and ad lead lands in one list. Replies and reminders go out on a schedule you approve, and stop when they book, say no or opt out.",
+      "Every call, form and ad lead lands in one list. Replies and reminders go out on a schedule you approve, and stop when they book, say no or opt out. Answer already covers missed-call texts, estimate follow-ups and review requests.",
     includes: [
       "Calls, forms and ad leads in one list",
       "Follow-up texts and emails on a schedule you approve",
@@ -188,7 +182,6 @@ export const SERVICES: Service[] = [
     includes: [
       "A morning email summary: what needs you, what can wait",
       "Ask your own documents and data a question, get a cited answer",
-      "Posts and newsletters drafted for you to approve",
       "Connected to the tools you already use",
     ],
     chips: [],

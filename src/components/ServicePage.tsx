@@ -5,6 +5,7 @@ import { ProblemSection } from "@/components/ProblemChip";
 import { SinglePlan } from "@/components/PlansSection";
 import { Reveal } from "@/components/Reveal";
 import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
+import { DETAIL } from "@/content/serviceDetail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { WorkOrder } from "@/components/WorkOrder";
 
@@ -71,7 +72,7 @@ export function ServicePage({
           <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.3fr]">
             <Reveal>
               <h2 id="includes" className="h-display text-4xl md:text-5xl">
-                What you get.
+                {DETAIL[service.slug]?.titles.get ?? "What you get."}
               </h2>
             </Reveal>
             <ul className="hp-plan-list space-y-4 text-lg text-ink-100 lg:text-xl">

@@ -299,7 +299,7 @@ function HomePlan({ plan }: { plan: Plan }) {
         {!site && p.note ? <p className="mt-2 text-[0.9375rem] text-ink-300 lg:text-base">{p.note}</p> : null}
       </div>
       <ul className="hp-plan-list mt-6 space-y-3 pt-6 text-ink-100 lg:text-lg">
-        {plan.home.map((item) => (
+        {plan.includes.managed.map((item) => (
           <li key={item} className="plan-include">
             {item}
           </li>

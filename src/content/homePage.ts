@@ -146,7 +146,7 @@ export const HOME_PRICES = {
   /** Plain terms, right next to the prices. */
   terms: "No long-term contract. Month to month. Cancel any time by phone or email.",
   /** Which plan to start with, and why each one. */
-  start: "Start with Answer. Add Grow when you want more calls.",
+  start: "Start with Answer. Upgrade to Grow when you want more calls.",
   why: {
     answer: "For you if jobs slip away because nobody picks up.",
     grow: "For you if you also need more people calling in the first place.",

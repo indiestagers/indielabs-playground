@@ -8,14 +8,17 @@ export type ServiceDetail = {
   pain: string;
   steps: { t: string; d: string }[];
   faq: { q: string; a: string }[];
+  /** Section titles, so each page reads as its own page. */
+  titles: { how: string; get: string; faq: string };
 };
 
 export const DETAIL: Record<string, ServiceDetail> = {
   "ai-receptionist": {
-    pain: "You're on a roof, under a sink, or with a customer. The phone rings out, and plenty of callers never leave a message. After hours it's worse: that's when the emergencies come in.",
+    titles: { how: "How Vera works.", get: "What Vera does.", faq: "Questions about Vera." },
+    pain: "After hours is when the emergencies come in, and most callers won't leave a message. They call the next name on Google.",
     steps: [
       { t: "We set Vera up in your name.", d: "Your services, your service area, your booking rules. She introduces herself as your AI assistant." },
-      { t: "She answers and books.", d: "Name, address, the problem, a slot held. You decide which calls count as urgent and where they go." },
+      { t: "She answers and books.", d: "Name, address, the problem and a time from the slots you open. You choose whether bookings need your OK first, which calls count as urgent and where they go." },
       { t: "You get a text.", d: "Every call written up: who, what, when, booked or message taken. A text after each call, and a weekly summary." },
     ],
     faq: [
@@ -25,6 +28,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
   },
   ads: {
+    titles: { how: "What we do each month.", get: "What you get each month.", faq: "Questions about ad money." },
     pain: "Most agencies send you impressions and click-through rates. You can't deposit impressions. What matters is which searches turned into calls, and which calls turned into jobs.",
     steps: [
       { t: "We build the campaigns in your ad account.", d: "You own it. The ad budget goes on your own card, so you see every invoice from Google." },
@@ -38,11 +42,12 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
   },
   crm: {
+    titles: { how: "What happens after a lead comes in.", get: "What you get.", faq: "Questions about texting customers." },
     pain: "A lead fills in your form at 9:41 PM. You reply at 8 AM. In between, they booked whoever answered first.",
     steps: [
       { t: "A fast text back.", d: "Forms, missed calls and ad leads get an automatic reply in your business name, within minutes rather than the next morning." },
-      { t: "Quotes get chased.", d: "A short, polite follow-up on a schedule you approve. It stops when they book, say no or opt out." },
-      { t: "Reviews get asked for.", d: "Every customer gets the same plain review request after a finished job, whatever they thought of it." },
+      { t: "Estimates get a follow-up.", d: "A short, polite follow-up on a schedule you approve. It stops when they book, say no or opt out." },
+      { t: "Every customer gets a review request.", d: "The same plain request after every finished job, whatever they thought of it." },
     ],
     faq: [
       { q: "Will customers hate automated texts?", a: "Messages are short and sent in your name. We agree who gets them, when and how many, and they stop when you step in or the customer opts out." },
@@ -52,6 +57,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
   },
   websites: {
+    titles: { how: "How we build it.", get: "What's in the build.", faq: "Questions about your site." },
     pain: "Most of your visitors are on a phone, often in a hurry. If the site is slow, cluttered or hides the call button, they tap the next result.",
     steps: [
       { t: "Built around the call.", d: "Tap to call at the top, services in plain words, your service area obvious." },
@@ -65,6 +71,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
     ],
   },
   automations: {
+    titles: { how: "How it fits your day.", get: "What you can hand over.", faq: "Questions about your data." },
     pain: "Inbox triage, review replies, quote formatting, chasing documents. None of it is the job you started the business to do, and all of it lands at 9 PM.",
     steps: [
       { t: "Pick what you need.", d: "A morning inbox summary, answers from your own documents, review replies, drafts for posts. Each one quoted before we start." },

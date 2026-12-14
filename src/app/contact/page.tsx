@@ -31,7 +31,7 @@ export default function ContactPage() {
           <ContactForm />
           {CALLS_ON ? (
               <div className="border-t border-ink-800 pt-8 md:col-start-1 md:border-t-0 md:pt-0">
-                <p className="eyebrow mb-3">Want to hear her first?</p>
+                <p className="eyebrow mb-3">Want to hear Vera first?</p>
                 <Link href="/ai-receptionist#studio" className="pill pill-ghost">
                   Talk to Vera first <span aria-hidden="true">→</span>
                 </Link>

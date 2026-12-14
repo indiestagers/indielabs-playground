@@ -2491,3 +2491,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .sis-score { display: none; }
 .svc-order { justify-self: end; }
 @media (max-width: 1023px) { .svc-order { justify-self: start; max-width: 22rem; } }
+/* Brighter reading text on service pages and plans. */
+.hp-qa p, .step-d { color: var(--color-ink-200); }
+.plans [data-mode] p.text-ink-300, .plans p.text-ink-300 { color: var(--color-ink-200); }
+@media (max-width: 899px) { .inb-q, .inb-q * { white-space: normal; overflow: visible; text-overflow: clip; } }

@@ -13,20 +13,10 @@ import { useScrubStage } from "@/lib/useScrubStage";
 
 const STEPS = [
   { k: "Search", t: "10:14 PM. Someone types what you do." },
-  {
-    k: "Auction",
-    t: "Google runs an auction in a fraction of a second. The biggest bid doesn't automatically win; a relevant ad and a good page count too.",
-  },
-  { k: "Tap", t: "In this example, your ad wins the top spot. They tap Call." },
+  { k: "Tap", t: "Your ad shows near the top. They tap Call." },
   { k: "Logged", t: "Vera answers. The call is logged with the search that paid for it." },
 ];
 
-const BIDDERS = [
-  { name: "You", bid: "$11.40", q: "High", rank: 0.94, you: true },
-  { name: "Competitor", bid: "$14.10", q: "Low", rank: 0.71 },
-  { name: "Competitor", bid: "$9.80", q: "Medium", rank: 0.58 },
-  { name: "Competitor", bid: "$7.25", q: "Medium", rank: 0.44 },
-];
 
 const QUERY = "water heater repair near me";
 
@@ -47,15 +37,12 @@ export function AdAuction() {
       const q = el.querySelector<HTMLElement>("[data-query]");
       const caps = el.querySelectorAll<HTMLElement>("[data-cap]");
       const panes = el.querySelectorAll<HTMLElement>("[data-pane]");
-      const bars = el.querySelectorAll<HTMLElement>("[data-bar]");
-      const rows = el.querySelectorAll<HTMLElement>("[data-bidder]");
       const typed = { n: 0 };
 
       set(caps, { autoAlpha: 0, y: 16 });
       set(caps[0], { autoAlpha: 1, y: 0 });
       set(panes, { autoAlpha: 0 });
       set(panes[0], { autoAlpha: 1 });
-      set(bars, { scaleX: 0 });
 
       // 0 → 1: type the query.
       tl.to(typed, {
@@ -72,28 +59,19 @@ export function AdAuction() {
         tl.to(caps[i], { autoAlpha: 1, y: 0, duration: 0.2 }, i);
       };
 
-      // 1 → 2: auction bars race; "You" ends on top despite a lower bid.
+      // 1 → 2: the results page, your ad first, the Call button pressed.
       swap(1);
       tl.to(panes[0], { autoAlpha: 0, duration: 0.15 }, 0.85);
       tl.to(panes[1], { autoAlpha: 1, duration: 0.2 }, 1);
-      bars.forEach((b, i) => {
-        tl.to(b, { scaleX: Number(b.dataset.rank), duration: 0.55, ease: "power3.out" }, 1.15 + i * 0.04);
-      });
-      tl.to(rows[0], { "--win": 1, duration: 0.2 }, 1.7);
+      tl.to(el.querySelector("[data-call]"), { "--press": 1, duration: 0.15 }, 1.5);
 
-      // 2 → 3: the results page, your ad first, the Call button pressed.
+      // 2 → 3: ringing, then the logged call.
       swap(2);
       tl.to(panes[1], { autoAlpha: 0, duration: 0.15 }, 1.85);
       tl.to(panes[2], { autoAlpha: 1, duration: 0.2 }, 2);
-      tl.to(el.querySelector("[data-call]"), { "--press": 1, duration: 0.15 }, 2.5);
-
-      // 3 → 4: ringing, then the logged call.
-      swap(3);
-      tl.to(panes[2], { autoAlpha: 0, duration: 0.15 }, 2.85);
-      tl.to(panes[3], { autoAlpha: 1, duration: 0.2 }, 3);
-      tl.from(el.querySelector("[data-logrow]"), { autoAlpha: 0, y: 10, duration: 0.25 }, 3.35);
+      tl.from(el.querySelector("[data-logrow]"), { autoAlpha: 0, y: 10, duration: 0.25 }, 2.35);
     },
-    { steps: 4.4, perStep: 40 },
+    { steps: 3.4, perStep: 40 },
   );
 
   return (
@@ -142,29 +120,8 @@ export function AdAuction() {
               ))}
               <p className="auc-map-cap">
                 <span className="shift-live" />
-                4 local businesses bidding on this search
+                4 local businesses want this search
               </p>
-            </div>
-
-            <div data-pane className="auc-pane">
-              <div className="auc-head">
-                <span>Advertiser</span>
-                <span>Bid</span>
-                <span>Quality</span>
-              </div>
-              {BIDDERS.map((b, i) => (
-                <div key={i} data-bidder className={`auc-row${b.you ? " is-you" : ""}`}>
-                  <div className="auc-row-top">
-                    <span>{b.name}</span>
-                    <span>{b.bid}</span>
-                    <span>{b.q}</span>
-                  </div>
-                  <span className="auc-track">
-                    <span data-bar data-rank={b.rank} className="auc-bar" style={{ ["--rank" as string]: b.rank }} />
-                  </span>
-                </div>
-              ))}
-              <p className="auc-foot">Google weighs your bid, ad quality and more. A better ad can win for less.</p>
             </div>
 
             <div data-pane className="auc-pane">
