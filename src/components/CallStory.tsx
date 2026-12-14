@@ -173,6 +173,7 @@ export function CallStory() {
     <section
       ref={rootRef}
       data-notecards
+      data-callstory
       aria-label="An example call, and what we build"
       // Transparent so the sticky hero (the robot) shows through. The
       // reduced-motion rule in globals.css makes it opaque again.

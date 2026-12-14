@@ -85,7 +85,12 @@ export function NightSpine() {
       setCalls(Math.round(CALLS_TOTAL * p));
       // Hold it back until past the hero — a clock over the opening line
       // competes with her, and she only gets one first impression.
-      setVisible(window.scrollY > window.innerHeight * 0.6 && p < 0.9);
+      // Only while the example call is on screen: after it, the counter
+      // would float over unrelated sections.
+      const story = document.querySelector("[data-callstory]");
+      const r = story?.getBoundingClientRect();
+      const inStory = !!r && r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
+      setVisible(window.scrollY > window.innerHeight * 0.6 && inStory);
     };
 
     const onScroll = () => {
