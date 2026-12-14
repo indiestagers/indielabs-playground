@@ -36,11 +36,11 @@ export type Service = {
   planSlug?: PlanSlug;
   chips: Chip[];
   /** Short pages: what's already in a plan, and what is quoted on its own. */
-  short?: { inPlan: string[]; quoted: string[] };
+  short?: { inPlan: string[]; quoted: string[]; extra?: string };
   /** Websites: a phone mock instead of the paper work order. */
-  phone?: { business: string; line: string; call: string; note: string; caption: string };
+  phone?: { business: string; line: string; call: string; note: string; caption: string; services: string[] };
   /** The hero's paper work order: what this service leaves on your desk. */
-  order?: { label: string; business: string; lines: string[]; stamp: string; caption: string };
+  order?: { title?: string; label: string; business: string; lines: string[]; stamp: string; caption: string };
 };
 
 export const SERVICES: Service[] = [
@@ -85,7 +85,8 @@ export const SERVICES: Service[] = [
     ],
     planSlug: "grow",
     order: {
-      label: "Monthly report",
+      title: "Monthly report",
+      label: "Last month",
       business: "Reyes Plumbing · March",
       lines: ["Ad spend: $1,840, paid to Google", "Calls from ads: 46", "Booked jobs: 19", "Ad spend per booked job: $97"],
       stamp: "Report",
@@ -104,6 +105,7 @@ export const SERVICES: Service[] = [
     action: "See how follow-up works",
     short: {
       inPlan: ["Text-back for missed calls", "Estimate follow-ups", "The same review request after every job"],
+      extra: "Answer covers missed calls. The extra work brings your form, email and ad leads into the same follow-up.",
       quoted: ["One list for calls, forms and ad leads", "Follow-up by email as well as text", "A campaign to past customers, after a permission check"],
     },
     order: {
@@ -147,6 +149,7 @@ export const SERVICES: Service[] = [
       call: "Call (913) 555-0142",
       note: "Open today until 9 PM",
       caption: "Example: the top of a trades site, on a phone.",
+      services: ["Water heaters", "Drains and sewer", "Leak repair"],
     },
     order: {
       label: "Site checklist",
@@ -171,7 +174,8 @@ export const SERVICES: Service[] = [
       quoted: ["A morning email: what needs you, what can wait", "Answers from your own files, with the page they came from", "Quotes and invoices tidied from your notes"],
     },
     order: {
-      label: "Morning summary · 6:00 AM",
+      title: "Morning summary",
+      label: "6:00 AM",
       business: "47 emails overnight",
       lines: ["Reply to Ana Ortiz: last spring's job", "Approve Saturday's order ($612)", "Insurance renews Friday", "44 others filed, nothing urgent"],
       stamp: "3 to do",

@@ -7,6 +7,7 @@ export function WorkOrder({
   business,
   no,
   label = "Example",
+  title = "Work order",
   lines,
   stamp,
   tilt = 0,
@@ -16,6 +17,8 @@ export function WorkOrder({
   /** Ticket number. Omit it to show `label` instead (no invented numbers). */
   no?: string;
   label?: string;
+  /** Heading on the paper; "Work order" unless it is a report or summary. */
+  title?: string;
   lines: string[];
   stamp: string;
   tilt?: number;
@@ -29,7 +32,7 @@ export function WorkOrder({
       <span className="ex-tag wo-ex">Example</span>
       <div data-wo-top className="wo-top">
         <p className="wo-head">
-          <span>Work order</span>
+          <span>{title}</span>
           <span>{no ? `No. ${no}` : label}</span>
         </p>
         <ul className="wo-lines">

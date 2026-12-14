@@ -125,6 +125,7 @@ export function AdAuction() {
 
             <div data-pane className="auc-pane">
               <div className="auc-ad">
+                <span className="ex-tag auc-ex">Example</span>
                 <p className="auc-ad-tag">Sponsored</p>
                 <p className="auc-ad-title">Your Plumbing Co. · Open 24/7</p>
                 <p className="auc-ad-desc">Water heater repair, next-day visits. Licensed, insured, 4.9★</p>

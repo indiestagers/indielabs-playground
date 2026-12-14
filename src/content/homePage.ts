@@ -10,7 +10,7 @@ export const HOME_HERO = {
   title: "We answer your calls and book the jobs.",
   accent: "Even when you're under a sink.",
   sub: "Vera, our AI receptionist, picks up when you can't, books the job and texts you the details.",
-  price: "From $297 a month plus $497 to set up. Month to month.",
+  price: "$297 a month plus $497 to set up. Month to month.",
   disclosure: "Vera is an AI assistant, and she tells callers so.",
   sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
   /** Where we are. Shown under the buttons. */

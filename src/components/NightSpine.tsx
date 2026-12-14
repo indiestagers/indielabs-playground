@@ -115,7 +115,7 @@ export function NightSpine() {
         {label}
       </span>
       <span className="font-mono text-[0.6875rem] tracking-[0.22em] text-ink-400 tabular-nums">
-        {String(calls).padStart(2, "0")} CALLS ANSWERED
+        EXAMPLE · {String(calls).padStart(2, "0")} CALLS ANSWERED
       </span>
     </div>
   );

@@ -219,7 +219,8 @@ export function CallStory() {
 
             <div data-ticket className="cs-beat cs-ticket">
               <WorkOrder
-                business="Booked by Vera · 11:20 PM"
+                business="Booked by Vera"
+                label="11:20 PM"
                 lines={[
                   "“My AC quit. Can anyone come tomorrow?”",
                   "AC repair · Thu 10:00 AM",

@@ -52,7 +52,7 @@ export function ServicePage({
                   <p className="svc-phone-h">{service.phone.line}</p>
                   <span className="svc-phone-call">{service.phone.call}</span>
                   <p className="svc-phone-note">{service.phone.note}</p>
-                  <div className="svc-phone-rows" aria-hidden="true"><span /><span /><span /></div>
+                  <ul className="svc-phone-rows">{service.phone.services.map((x) => <li key={x}>{x}<span aria-hidden="true">›</span></li>)}</ul>
                 </div>
                 <figcaption className="hp-hero-order-cap">{service.phone.caption}</figcaption>
               </figure>
@@ -61,6 +61,7 @@ export function ServicePage({
                 <WorkOrder
                   business={service.order.business}
                   label={service.order.label}
+                  title={service.order.title}
                   lines={service.order.lines}
                   stamp={service.order.stamp}
                   tilt={-1.5}
@@ -108,6 +109,7 @@ export function ServicePage({
                     <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">
                       {service.short.inPlan.length ? "Quoted on its own" : "Quoted on its own, not part of Answer or Grow"}
                     </h3>
+                    {service.short.extra ? <p className="mt-3 max-w-xl text-lg text-ink-200">{service.short.extra}</p> : null}
                     <ul className="hp-plan-list mt-4 space-y-3 text-lg text-ink-100 lg:text-xl">
                       {service.short.quoted.map((item) => (
                         <li key={item} className="plan-include">{item}</li>

@@ -24,7 +24,7 @@ export const PLAN_MODES: {
     label: "We run it, monthly",
     short: "We run it",
     explainer:
-      "A smaller setup fee plus a monthly fee. We keep it running.",
+      "A one-time setup or build fee, then a monthly fee. We keep it running.",
   },
   {
     id: "handover",
@@ -125,13 +125,13 @@ export const PLANS: Plan[] = [
     includes: {
       handover: [
         "Everything in Answer, handed over",
-        "A new website you own",
+        "A new website you own, with no separate build fee",
         "Google Business Profile set up and tidied",
         "Google Ads account set up in your name, with a handover session",
       ],
       managed: [
         "Everything in Answer",
-        "A new website you own",
+        "A new website you own, with no separate build fee",
         "Google Business Profile kept up: photos, posts, review replies",
         "Google Ads run for you (Local Services or Search)",
         "Monthly report: calls, leads, ad spend",
@@ -139,7 +139,7 @@ export const PLANS: Plan[] = [
     },
     home: [
       "Everything in Answer",
-      "A new website you own",
+      "A new website you own, with no separate build fee",
       "Your Google Business Profile kept up for you",
       "Google ads run for you. Budget on your card, no markup",
     ],
@@ -159,7 +159,7 @@ export const PLANS: Plan[] = [
         monthly: 129,
         monthlyLabel: "Care",
         onceLabel: "for the build",
-        note: "Care: hosting, updates and an hour of edits a month. Extra work $75 an hour.",
+        note: "Care: hosting, updates and an hour of edits a month. Extra work $75 an hour. On Grow, a website is already included.",
       },
     },
     includes: {
