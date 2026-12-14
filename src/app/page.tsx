@@ -41,14 +41,14 @@ export default function Home() {
       <main id="main" className="hp">
         {/* 1 ---- Hero ------------------------------------------------ */}
         <section className="hp-hero">
-          <div className="page grid w-full gap-14 px-5 md:px-10 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <div className="page grid w-full gap-14 px-5 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
             <div>
-              <h1 className="h-display hp-title max-w-[18ch] text-[clamp(2.25rem,4.6vw,4.25rem)]">
+              <h1 className="h-display hp-title max-w-[18ch] text-[clamp(2.25rem,5vw,5rem)]">
                 {HOME_HERO.title}
                 <span className="hp-soft hp-soft-sm block">{HOME_HERO.accent}</span>
               </h1>
-              <p className="mt-8 max-w-xl text-lg text-ink-200 md:text-xl">{HOME_HERO.sub}</p>
-              <p className="mt-3 text-ink-300">{HOME_HERO.price}</p>
+              <p className="mt-8 max-w-xl text-lg text-ink-100 md:text-xl lg:text-[1.375rem] lg:leading-relaxed">{HOME_HERO.sub}</p>
+              <p className="mt-4 text-ink-200 lg:text-xl">{HOME_HERO.price}</p>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link href="/contact" className="pill pill-solid">
                   {BOOK}
@@ -57,7 +57,7 @@ export default function Home() {
                   See an example call
                 </Link>
               </div>
-              <p className="mt-8 text-sm text-ink-400">{HOME_HERO.disclosure}</p>
+              <p className="mt-8 text-sm text-ink-300 lg:text-base">{HOME_HERO.disclosure}</p>
             </div>
             <figure className="hp-hero-card" aria-label="Example of the text you get">
               <p className="hp-hero-card-top">
@@ -86,11 +86,11 @@ export default function Home() {
               ))}
             </ul>
             <Reveal>
-              <p className="mt-12 max-w-xl text-lg text-ink-200">
+              <p className="mt-12 max-w-2xl text-lg text-ink-100 lg:text-xl">
                 On average, {MISSED.stat} {MISSED.problem.replace(/, by .*$/, ".")}{" "}
                 {HOME_PROBLEMS.after}
               </p>
-              <p className="mt-2 text-sm text-ink-400">
+              <p className="mt-2 text-sm text-ink-300">
                 Source:{" "}
                 <a href={MISSED.source.url} className="underline decoration-ink-600 underline-offset-4 hover:text-ink-200" rel="noopener noreferrer" target="_blank">
                   {MISSED.source.label}
@@ -152,7 +152,7 @@ export default function Home() {
                   <Reveal delay={0.05 * i}>
                     <span className="hp-step-n">{i + 1}</span>
                     <p className="hp-step-title">{s.title}</p>
-                    <p className="mt-2 text-ink-300">{s.line}</p>
+                    <p className="mt-2 text-ink-200 lg:text-lg">{s.line}</p>
                   </Reveal>
                 </li>
               ))}
@@ -175,7 +175,7 @@ export default function Home() {
               <h2 id="about-title" className="h-display text-4xl md:text-5xl">
                 {HOME_ABOUT.title}
               </h2>
-              <p className="mt-6 max-w-md text-lg text-ink-300">{HOME_ABOUT.body}</p>
+              <p className="mt-6 max-w-md text-lg text-ink-200 lg:text-xl">{HOME_ABOUT.body}</p>
               {HOME_ABOUT.founder ? (
                 <div className="mt-8 flex items-center gap-4">
                   <Image
@@ -244,7 +244,7 @@ function HomePrices() {
             <span className="hp-soft block">{HOME_PRICES.accent}</span>
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:max-w-5xl">
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
           {monthly.map((plan, i) => (
             <Reveal key={plan.slug} delay={0.05 * i}>
               <HomePlan plan={plan} />
@@ -252,7 +252,7 @@ function HomePrices() {
           ))}
         </div>
         {websiteLine ? (
-          <p className="mt-8 text-lg text-ink-200">
+          <p className="mt-8 text-lg text-ink-100 lg:text-xl">
             {websiteLine}{" "}
             <Link href="/websites" className="underline decoration-ink-600 underline-offset-4 hover:decoration-ink-200">
               See websites
@@ -260,7 +260,7 @@ function HomePrices() {
           </p>
         ) : null}
         {PRICES_ARE_PROPOSALS ? (
-          <p className="mt-3 text-sm text-ink-400">Prices may change before you sign.</p>
+          <p className="mt-3 text-sm text-ink-300 lg:text-base">Prices may change before you sign.</p>
         ) : null}
       </div>
     </section>
@@ -275,19 +275,19 @@ function HomePlan({ plan }: { plan: Plan }) {
       <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink-100">
         {site ? "Website" : plan.name}
       </h3>
-      <p className="mt-2 text-ink-300">{plan.line}</p>
+      <p className="mt-2 text-ink-200 lg:text-lg">{plan.line}</p>
       <div className="mt-6">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="plan-amount">{formatUSD(site ? p.once : (p.monthly ?? 0))}</span>
           <span className="text-ink-300">{site ? "to build" : "a month"}</span>
         </p>
-        <p className="mt-1 text-sm text-ink-300">
+        <p className="mt-1 text-sm text-ink-200 lg:text-base">
           {site
             ? `then ${formatUSD(p.monthly ?? 0)} a month for care`
             : `plus ${formatUSD(p.once)} to set up`}
         </p>
       </div>
-      <ul className="hp-plan-list mt-6 space-y-3 pt-6 text-ink-200">
+      <ul className="hp-plan-list mt-6 space-y-3 pt-6 text-ink-100 lg:text-lg">
         {plan.home.map((item) => (
           <li key={item} className="plan-include">
             {item}
