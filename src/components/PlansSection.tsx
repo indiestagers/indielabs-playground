@@ -187,8 +187,7 @@ export function SinglePlan({ slug }: { slug: PlanSlug }) {
           <p className="eyebrow mb-6">What it costs</p>
           <h2 id={`plan-${slug}`} className="h-display text-4xl md:text-6xl">
             {plan.name}.
-            <br />
-            <span className="hp-soft">{plan.line}</span>
+            <span className="hp-soft block">One plan, two ways to pay.</span>
           </h2>
           <div className="mt-10">
             <ModeSwitch id={`single-${slug}`} />

@@ -15,7 +15,7 @@ export type ServiceDetail = {
 export const DETAIL: Record<string, ServiceDetail> = {
   "ai-receptionist": {
     titles: { how: "How Vera works.", get: "What Vera does.", faq: "Questions about Vera." },
-    pain: "After hours is when the emergencies come in, and most callers won't leave a message. They call the next name on Google.",
+    pain: "After hours is when the emergencies come in. If nobody picks up, the next name on Google gets the job.",
     steps: [
       { t: "We set Vera up in your name.", d: "Your services, your service area, your booking rules. She introduces herself as your AI assistant." },
       { t: "She answers and books.", d: "Name, address, the problem and a time from the slots you open. You choose whether bookings need your OK first, which calls count as urgent and where they go." },

@@ -82,7 +82,8 @@ export const EXAMPLE_CALL = {
   lines: [
     { who: "Vera", text: "Reyes Plumbing, this is Vera, the AI assistant. How can I help?" },
     { who: "Mike", text: "My water heater's leaking. Can someone come tomorrow?" },
-    { who: "Vera", text: "Yes. I can get a plumber to you Thursday at 8 AM." },
+    { who: "Vera", text: "I can get a plumber to you Thursday at 8 AM. Does that work?" },
+    { who: "Mike", text: "Yes, eight is great." },
   ],
   order: {
     business: "Reyes Plumbing",
@@ -171,8 +172,8 @@ export const HOME_ABOUT = {
 
 export const HOME_FAQ = [
   {
-    q: "Is there a contract?",
-    a: "No. Month to month, cancel any time by phone or email.",
+    q: "What if Vera can't help a caller?",
+    a: "She takes a message and texts it to you, or passes the call to a number you pick. You set those rules with us.",
   },
   {
     q: "Does Vera sound like a robot?",

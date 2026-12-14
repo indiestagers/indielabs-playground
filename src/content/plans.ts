@@ -147,7 +147,7 @@ export const PLANS: Plan[] = [
   {
     slug: "signature",
     name: "Signature website",
-    line: "A custom site with one effect people remember.",
+    line: "A custom site built to get you calls.",
     service: "websites",
     price: {
       handover: {
@@ -165,13 +165,13 @@ export const PLANS: Plan[] = [
     includes: {
       handover: [
         "Custom site, up to 5 pages, built for phones first",
-        "One stand-out effect that suits your business",
+        "A design that looks like your business, not a template",
         "Two rounds of changes",
         "You own the code and the domain",
       ],
       managed: [
         "Custom site, up to 5 pages, built for phones first",
-        "One stand-out effect that suits your business",
+        "A design that looks like your business, not a template",
         "Two rounds of changes",
         "You own the code and the domain",
       ],

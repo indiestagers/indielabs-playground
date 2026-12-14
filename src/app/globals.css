@@ -2505,3 +2505,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .hp-qa h3, .hp-faq .hp-qa h3 { font-size: 1.5rem; }
   main section.border-t > .page { padding-block: 5rem; }
 }
+
+/* Loop 5: labels a step brighter; less air between desktop sections. */
+.eyebrow { color: var(--color-ink-200); }
+@media (min-width: 1024px) { main section.border-t > .page { padding-block: 4.5rem; } }

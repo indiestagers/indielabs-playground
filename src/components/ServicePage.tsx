@@ -94,7 +94,7 @@ export function ServicePage({
                   ) : null}
                   <div>
                     <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">
-                      {service.short.inPlan.length ? "Quoted on its own" : "What you can hand over"}
+                      {service.short.inPlan.length ? "Quoted on its own" : "Quoted on its own, not part of Answer or Grow"}
                     </h3>
                     <ul className="hp-plan-list mt-4 space-y-3 text-lg text-ink-100 lg:text-xl">
                       {service.short.quoted.map((item) => (

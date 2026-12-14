@@ -41,7 +41,7 @@ export function SiteFooter() {
       </div>
       <div className="page flex flex-col gap-2 border-t border-ink-800 px-5 py-6 text-sm text-ink-300 sm:flex-row sm:justify-between md:px-10">
         <span>© {new Date().getFullYear()} Indielabs.</span>
-        <span>Vera is an AI assistant. Industry research is linked next to each figure.</span>
+        <span>Vera is an AI assistant, and she tells callers so.</span>
       </div>
     </footer>
   );

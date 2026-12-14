@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
     accent: "See what you spent and what it brought in.",
     action: "Watch a search become a call",
     summary:
-      "We run your Google Ads and Business Profile, and the calls your ads bring in get answered and logged.",
+      "Ads come in the Grow plan, with Vera and a new website. We run your Google Ads and Business Profile, and the calls they bring in get answered and logged.",
     includes: [
       "Local Services or Search ads, set up and run",
       "Business Profile kept fresh: photos, posts, review replies",
@@ -89,14 +89,7 @@ export const SERVICES: Service[] = [
       stamp: "Report",
       caption: "Example. The business and figures are made up.",
     },
-    chips: [
-      {
-        stat: "2.7×",
-        problem: "more likely to be seen as reputable with a complete Business Profile, by Google's own count.",
-        source: { label: "Google Business Profile Help", url: "https://support.google.com/business/answer/10515606" },
-        fix: "We keep your profile complete: photos, posts, hours and review replies.",
-      },
-    ],
+    chips: [],
   },
   {
     slug: "crm",
@@ -119,7 +112,7 @@ export const SERVICES: Service[] = [
       caption: "Example. The business and names are made up.",
     },
     summary:
-      "Every call, form and ad lead lands in one list. Replies and reminders go out on a schedule you approve, and stop when they book, say no or opt out. Answer already covers missed-call texts, estimate follow-ups and review requests.",
+      "Replies and reminders go out in your name, on a schedule you approve, and stop when they book, say no or opt out.",
     includes: [
       "Calls, forms and ad leads in one list",
       "Follow-up texts and emails on a schedule you approve",
@@ -135,13 +128,13 @@ export const SERVICES: Service[] = [
     name: "Websites",
     kicker: "Websites",
     headline: "A website that makes it easy to call.",
-    accent: "Fast on the phone in their hand.",
+    accent: "Quick to load, with your number at the top.",
     action: "Step inside a site we built",
     summary:
       "Custom sites built around one idea that suits your business. Ember & Oak, our concept build for a coffee roaster, shows the standard.",
     includes: [
       "Up to five pages, designed for phones first",
-      "One stand-out effect that suits your business",
+      "A design that looks like your business, not a template",
       "Fast: we test every page before you see it",
       "You own the code and the domain",
     ],
@@ -171,7 +164,7 @@ export const SERVICES: Service[] = [
     order: {
       label: "Morning summary · 6:00 AM",
       business: "47 emails overnight",
-      lines: ["Reply to Ana Ortiz: invoice #1193", "Approve Saturday's order ($612)", "Two new reviews to answer", "44 others filed, nothing urgent"],
+      lines: ["Reply to Ana Ortiz: last spring's job", "Approve Saturday's order ($612)", "Two new reviews to answer", "44 others filed, nothing urgent"],
       stamp: "3 to do",
       caption: "Example. A made-up inbox.",
     },

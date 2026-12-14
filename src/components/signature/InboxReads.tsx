@@ -11,7 +11,7 @@ import { useScrubStage } from "@/lib/useScrubStage";
  */
 
 const MAIL = [
-  { from: "Ortiz, Ana", subj: "Question about invoice #1193", keep: true },
+  { from: "Ortiz, Ana", subj: "What did we pay last spring?", keep: true },
   { from: "Supply Co.", subj: "Your weekly deals are here" },
   { from: "Hardware Store", subj: "Your order has shipped" },
   { from: "Ridgeline Supply", subj: "Approve Saturday's order?", keep: true },
@@ -160,7 +160,7 @@ export function InboxReads() {
                 <p className="inb-mail-from">Your morning summary · 6:00 AM</p>
                 <p className="inb-mail-h">Three things need you today</p>
                 <ol className="shift-list">
-                  <li>Reply to Ana Ortiz: she&apos;s asking about the second line on invoice #1193.</li>
+                  <li>Reply to Ana Ortiz: she&apos;s asking what her job cost last spring.</li>
                   <li>Approve Saturday&apos;s supply order ($612). One tap to confirm.</li>
                   <li>Two new five-star reviews. Draft replies are ready to send.</li>
                 </ol>
