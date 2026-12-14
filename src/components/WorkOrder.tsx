@@ -6,13 +6,16 @@
 export function WorkOrder({
   business,
   no,
+  label = "Example",
   lines,
   stamp,
   tilt = 0,
   className = "",
 }: {
   business: string;
-  no: string;
+  /** Ticket number. Omit it to show `label` instead (no invented numbers). */
+  no?: string;
+  label?: string;
   lines: string[];
   stamp: string;
   tilt?: number;
@@ -26,7 +29,7 @@ export function WorkOrder({
       <div data-wo-top className="wo-top">
         <p className="wo-head">
           <span>Work order</span>
-          <span>No. {no}</span>
+          <span>{no ? `No. ${no}` : label}</span>
         </p>
         <ul className="wo-lines">
           {lines.map((l) => (

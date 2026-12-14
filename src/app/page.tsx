@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ExampleCall } from "@/components/ExampleCall";
+import { ProofSlot } from "@/components/ProofSlot";
+import { WorkOrder } from "@/components/WorkOrder";
 import { Reveal } from "@/components/Reveal";
 import {
   HOME_ABOUT,
@@ -13,6 +15,7 @@ import {
   HOME_PROBLEMS,
   HOME_SERVICES,
   HOME_STEPS,
+  ORDER,
 } from "@/content/homePage";
 import { PLANS, PRICES_ARE_PROPOSALS, formatUSD, type Plan } from "@/content/plans";
 import { withBase } from "@/lib/withBase";
@@ -57,15 +60,19 @@ export default function Home() {
                   See an example call
                 </Link>
               </div>
-              <p className="mt-8 text-sm text-ink-300 lg:text-base">{HOME_HERO.disclosure}</p>
+              <p className="mt-8 text-ink-200 lg:text-lg">{HOME_HERO.locality}</p>
+              <p className="mt-2 text-sm text-ink-300 lg:text-base">{HOME_HERO.disclosure}</p>
             </div>
-            <figure className="hp-hero-card" aria-label="Example of the text you get">
-              <p className="hp-hero-card-top">
-                <span>Text from Vera</span>
-                <span>9:44 PM</span>
-              </p>
-              <p className="hp-hero-card-body">{HOME_HERO.sample}</p>
-              <figcaption className="hp-hero-card-cap">Example. Names are made up.</figcaption>
+            <figure className="hp-hero-order">
+              <WorkOrder
+                business={ORDER.business}
+                label={ORDER.label}
+                lines={ORDER.lines}
+                stamp={ORDER.stamp}
+                tilt={-1.5}
+                className="hp-wo"
+              />
+              <figcaption className="hp-hero-order-cap">{ORDER.caption}</figcaption>
             </figure>
           </div>
         </section>
@@ -101,6 +108,8 @@ export default function Home() {
         </section>
 
         {/* 3 ---- The one scroll moment ------------------------------- */}
+        <ProofSlot />
+
         <ExampleCall />
 
         {/* 4 ---- What we do ------------------------------------------ */}
@@ -241,7 +250,7 @@ function HomePrices() {
         <Reveal>
           <h2 id="plans-title" className="h-display text-4xl md:text-6xl">
             {HOME_PRICES.title}
-            <span className="hp-soft block">{HOME_PRICES.accent}</span>
+            <span className="hp-soft block">{HOME_PRICES.start}</span>
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
@@ -251,6 +260,7 @@ function HomePrices() {
             </Reveal>
           ))}
         </div>
+        <p className="hp-terms mt-6">{HOME_PRICES.terms}</p>
         {websiteLine ? (
           <p className="mt-8 text-lg text-ink-100 lg:text-xl">
             {websiteLine}{" "}
@@ -272,10 +282,13 @@ function HomePlan({ plan }: { plan: Plan }) {
   const site = plan.slug === "signature";
   return (
     <article className="plan-card h-full">
-      <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink-100">
-        {site ? "Website" : plan.name}
-      </h3>
-      <p className="mt-2 text-ink-200 lg:text-lg">{plan.line}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink-100">
+          {site ? "Website" : plan.name}
+        </h3>
+        {plan.slug === "answer" ? <span className="hp-badge">Most start here</span> : null}
+      </div>
+      <p className="mt-2 text-ink-200 lg:text-lg">{HOME_PRICES.why[plan.slug] ?? plan.line}</p>
       <div className="mt-6">
         <p className="flex flex-wrap items-baseline gap-x-2">
           <span className="plan-amount">{formatUSD(site ? p.once : (p.monthly ?? 0))}</span>

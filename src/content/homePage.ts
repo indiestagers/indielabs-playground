@@ -13,7 +13,50 @@ export const HOME_HERO = {
   price: "From $297 a month plus $497 to set up. Month to month.",
   disclosure: "Vera is an AI assistant, and she tells callers so.",
   sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
+  /** Where we are. Shown under the buttons. */
+  locality: "Based in Kansas City. We set it up with you, by phone or in person.",
 };
+
+/** The paper work order: our one signature visual. It is what a booked job
+ *  looks like, so it appears where a job gets booked (hero, example call). */
+export const ORDER = {
+  business: "Reyes Plumbing",
+  label: "Vera · 9:44 PM",
+  lines: [
+    "“My water heater's leaking. Can someone come tomorrow?”",
+    "Water heater leak",
+    "Thu 8:00 AM",
+    "Mike A. · Overland Park",
+  ],
+  stamp: "Booked",
+  caption: "Example. The business and names are made up.",
+};
+
+/**
+ * Proof: the one real thing on the page. Chief picks which; until it is real
+ * this stays null and nothing renders (no stock, no AI faces, no fake quote).
+ * - recording: a real Vera call (audio in /public) and a short transcript.
+ * - photo: a real owner or founder photo with name, business and town.
+ */
+export type Proof =
+  | {
+      kind: "recording";
+      title: string;
+      audio: string;
+      duration: string;
+      transcript: { who: string; text: string }[];
+      note: string;
+    }
+  | {
+      kind: "photo";
+      photo: string;
+      alt: string;
+      name: string;
+      role: string;
+      quote?: string;
+    };
+
+export const PROOF: Proof | null = null;
 
 export const HOME_PROBLEMS = {
   eyebrow: "Sound familiar?",
@@ -95,12 +138,20 @@ export const HOME_PRICES = {
   eyebrow: "What it costs",
   title: "What it costs.",
   accent: "Month to month. Cancel any time.",
+  /** Plain terms, right next to the prices. */
+  terms: "No contract. Month to month. Cancel any time by phone or email.",
+  /** Which plan to start with, and why each one. */
+  start: "Most owners start with Answer.",
+  why: {
+    answer: "For you if jobs slip away because nobody picks up.",
+    grow: "For you if you also need more people calling in the first place.",
+  } as Record<string, string>,
   website: "Just need a website? {build} to build, then {care} a month for hosting and care.",
 };
 
 export const HOME_ABOUT = {
   eyebrow: "Who we are",
-  title: "A small team you can call.",
+  title: "A small team in Kansas City you can call.",
   body: "We set it up, keep it running and pick up the phone when something's off.",
   /** Leave null until Chief gives a real name and photo. Nothing renders then. */
   founder: null as null | { name: string; role: string; photo: string },

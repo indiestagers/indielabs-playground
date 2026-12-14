@@ -2415,3 +2415,27 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .ec-title { font-size: clamp(2.5rem, 4.2vw, 4rem); }
   .hp .plan-card { padding: 2.5rem; }
 }
+
+/* ---- Home v3: the work order is the signature; proof and trust ---- */
+.hp-hero-order { margin: 0; justify-self: end; width: 100%; max-width: 30rem; }
+.hp-wo { max-width: none; font-size: 1rem; }
+.hp-wo .wo-head { font-size: 0.75rem; }
+.hp-wo .wo-lines li.wo-said { font-size: 1.125rem; }
+.hp-wo .wo-biz { font-size: 0.875rem; }
+.hp-hero-order-cap { margin-top: 1.25rem; font-size: 0.875rem; color: var(--color-ink-300); }
+@media (max-width: 1023px) { .hp-hero-order { justify-self: start; max-width: 24rem; } .hp-wo { font-size: 0.9375rem; } }
+.ec-wo { max-width: 24rem; margin-inline: auto; }
+@media (min-width: 1024px) { .ec-wo { max-width: 30rem; font-size: 1rem; } .ec-wo .wo-head { font-size: 0.75rem; } }
+.ec-skip { display: none; margin-top: 1rem; font-size: 0.9375rem; color: var(--color-ink-300); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-ink-600); }
+.ec.ec-on .ec-skip { display: inline-block; }
+.ec-skip:hover { color: var(--color-ink-100); }
+.hp-terms { font-size: 1.125rem; color: var(--color-ink-100); }
+@media (min-width: 1024px) { .hp-terms { font-size: 1.25rem; } }
+.hp-badge { padding: 0.2rem 0.65rem; border: 1px solid var(--color-ink-600); border-radius: 999px; font-size: 0.8125rem; color: var(--color-ink-200); }
+.hp-proof-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.75rem; background: var(--color-ink-900); }
+.hp-audio audio { color-scheme: dark; }
+/* Reading size on phones: body copy at 17px or more. */
+@media (max-width: 1023px) {
+  .hp-steps p:not(.hp-step-title), .hp-qa p, .hp-more-line, .hp-card-line, .hp-plan-list li { font-size: 1.0625rem; }
+  .hp .plan-card p.text-sm { font-size: 1rem; }
+}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { EXAMPLE_CALL as EC } from "@/content/homePage";
+import { EXAMPLE_CALL as EC, ORDER } from "@/content/homePage";
+import { WorkOrder } from "@/components/WorkOrder";
 import { afterLoad, nextTask } from "@/lib/afterLoad";
 import { scrollLibs } from "@/lib/scrollLibs";
 
@@ -137,6 +138,9 @@ export function ExampleCall() {
             ))}
           </ol>
           <p className="ec-note">{EC.note}</p>
+          <a href="#services" className="ec-skip">
+            Skip the example <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
         <div className="ec-stage">
@@ -158,16 +162,13 @@ export function ExampleCall() {
 
           <figure data-beat className="ec-beat">
             <figcaption className="ec-cap">2 · {EC.steps[1].label}</figcaption>
-            <div className="ec-card ec-booked">
-              <p className="ec-small">
-                <span>Booked</span>
-                <span>{EC.order.business}</span>
-              </p>
-              <p className="ec-big">{EC.order.lines[0]}</p>
-              <p className="ec-body">
-                {EC.order.lines[1]} · {EC.order.lines[2]}
-              </p>
-            </div>
+            <WorkOrder
+              business={ORDER.business}
+              label={ORDER.label}
+              lines={ORDER.lines.slice(1)}
+              stamp={ORDER.stamp}
+              className="ec-wo"
+            />
           </figure>
 
           <figure data-beat className="ec-beat">
