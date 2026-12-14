@@ -46,6 +46,9 @@ export default function Home() {
         <section className="hp-hero">
           <div className="page grid w-full gap-10 px-5 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
             <div>
+              <p className="hp-intro">
+                <span className="hp-intro-name">{HOME_HERO.intro.name}</span> {HOME_HERO.intro.rest}
+              </p>
               <h1 className="h-display hp-title max-w-[18ch] text-[clamp(2.25rem,5vw,5rem)]">
                 {HOME_HERO.title}
                 <span className="hp-soft hp-soft-sm block">{HOME_HERO.accent}</span>

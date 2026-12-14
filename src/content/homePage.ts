@@ -6,7 +6,11 @@
  */
 
 export const HOME_HERO = {
-  eyebrow: "Indielabs · For local service businesses",
+  /** Who we are, one calm line above the headline (Chief, 14 Dec). */
+  intro: {
+    name: "We're Indielabs,",
+    rest: "a small Kansas City team. We set up phone answering, websites and Google ads for local service businesses, and keep them running.",
+  },
   title: "We answer your calls and book the jobs.",
   accent: "Even when you're under a sink.",
   sub: "Vera, our AI receptionist, picks up the calls you can't get to, books the job and texts you the details.",
@@ -14,7 +18,7 @@ export const HOME_HERO = {
   disclosure: "Vera is an AI assistant, and she tells callers so.",
   sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
   /** Where we are. Shown under the buttons. */
-  locality: "Based in Kansas City. We set it up with you, by phone or in person.",
+  locality: "We set it up with you, by phone or in person.",
 };
 
 /** The paper work order: our one signature visual. It is what a booked job

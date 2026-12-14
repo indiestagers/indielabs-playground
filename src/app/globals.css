@@ -2545,3 +2545,8 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .plan-include { color: var(--color-ink-100); }
 @media (min-width: 1024px) { .hp-qa p, .hp-faq .hp-qa p { font-size: 1.25rem; } }
 @media (max-width: 559px) { .pipe-row { grid-template-columns: minmax(0, 1fr) 6.5rem; } .pipe-end { white-space: nowrap; } }
+
+/* Who-we-are line above the home headline (14 Dec). Quiet: body size, muted. */
+.hp-intro { max-width: 34rem; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.55; color: var(--color-ink-200); }
+.hp-intro-name { color: var(--color-ink-100); font-weight: 500; }
+@media (min-width: 1024px) { .hp-intro { max-width: 46rem; margin-bottom: 2rem; font-size: 1.125rem; } }
