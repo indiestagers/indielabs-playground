@@ -6,10 +6,11 @@
  */
 
 export const HOME_HERO = {
-  /** Who we are, one calm line above the headline (Chief, 14 Dec). */
+  /** Who we are, above the headline (Chief, 14 Dec): a tagline, then one plain
+   *  line. Options and Codex's owner-read critique: copy.md in the work folder. */
   intro: {
-    name: "We're Indielabs,",
-    rest: "a small Kansas City team. We set up phone answering, websites and Google ads for local service businesses, and keep them running.",
+    tagline: "The front office you never had to hire.",
+    line: "We're Indielabs. We set up and run your phone answering, website and Google ads.",
   },
   title: "We answer your calls and book the jobs.",
   accent: "Even when you're under a sink.",
@@ -18,7 +19,7 @@ export const HOME_HERO = {
   disclosure: "Vera is an AI assistant, and she tells callers so.",
   sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
   /** Where we are. Shown under the buttons. */
-  locality: "We set it up with you, by phone or in person.",
+  locality: "Based in Kansas City. We set it up with you, by phone or in person.",
 };
 
 /** The paper work order: our one signature visual. It is what a booked job
