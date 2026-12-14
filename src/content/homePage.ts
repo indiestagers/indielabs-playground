@@ -12,10 +12,10 @@ export const HOME_HERO = {
     tagline: "The front office you never had to hire.",
     line: "We're Indielabs. We set up and run your phone answering, website and Google ads.",
   },
-  title: "We answer your calls and book the jobs.",
+  title: "Work keeps coming in.",
   accent: "Even when you're under a sink.",
-  sub: "Vera, our AI receptionist, picks up the calls you can't get to, books the job and texts you the details.",
-  price: "$297 a month plus $497 to set up. Month to month.",
+  sub: "Vera, our AI receptionist, picks up the calls you can't get to and books the job, and we build your website, run your Google ads and follow up with leads by text.",
+  price: "Plans from $297 a month. Month to month.",
   disclosure: "Vera is an AI assistant, and she tells callers so.",
   sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
   /** Where we are. Shown under the buttons. */
