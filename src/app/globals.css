@@ -2439,3 +2439,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .hp-steps p:not(.hp-step-title), .hp-qa p, .hp-more-line, .hp-card-line, .hp-plan-list li { font-size: 1.0625rem; }
   .hp .plan-card p.text-sm { font-size: 1rem; }
 }
+
+/* v3 review: a little more air in the big headline; smaller main service card. */
+.hp-title { letter-spacing: -0.02em; line-height: 1.04; }
+@media (min-width: 1024px) { .hp-card-main { min-height: 16rem; } .hp-steps { margin-top: 2.5rem; } }

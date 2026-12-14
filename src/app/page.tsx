@@ -44,7 +44,7 @@ export default function Home() {
       <main id="main" className="hp">
         {/* 1 ---- Hero ------------------------------------------------ */}
         <section className="hp-hero">
-          <div className="page grid w-full gap-14 px-5 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
+          <div className="page grid w-full gap-10 px-5 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
             <div>
               <h1 className="h-display hp-title max-w-[18ch] text-[clamp(2.25rem,5vw,5rem)]">
                 {HOME_HERO.title}
@@ -60,7 +60,7 @@ export default function Home() {
                   See an example call
                 </Link>
               </div>
-              <p className="mt-8 text-ink-200 lg:text-lg">{HOME_HERO.locality}</p>
+              <p className="mt-8 hidden text-ink-200 lg:block lg:text-lg">{HOME_HERO.locality}</p>
               <p className="mt-2 text-sm text-ink-300 lg:text-base">{HOME_HERO.disclosure}</p>
             </div>
             <figure className="hp-hero-order">
@@ -149,7 +149,7 @@ export default function Home() {
 
         {/* 5 ---- How it starts --------------------------------------- */}
         <section aria-labelledby="steps-title" className="border-t border-ink-800">
-          <div className="page px-5 py-24 md:px-10 md:py-36">
+          <div className="page px-5 py-20 md:px-10 md:py-24">
             <Reveal>
               <h2 id="steps-title" className="h-display max-w-4xl text-4xl md:text-6xl">
                 {HOME_STEPS.title}
@@ -286,7 +286,7 @@ function HomePlan({ plan }: { plan: Plan }) {
         <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink-100">
           {site ? "Website" : plan.name}
         </h3>
-        {plan.slug === "answer" ? <span className="hp-badge">Most start here</span> : null}
+        {plan.slug === "answer" ? <span className="hp-badge">Start here</span> : null}
       </div>
       <p className="mt-2 text-ink-200 lg:text-lg">{HOME_PRICES.why[plan.slug] ?? plan.line}</p>
       <div className="mt-6">

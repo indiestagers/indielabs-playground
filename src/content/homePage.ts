@@ -141,7 +141,7 @@ export const HOME_PRICES = {
   /** Plain terms, right next to the prices. */
   terms: "No contract. Month to month. Cancel any time by phone or email.",
   /** Which plan to start with, and why each one. */
-  start: "Most owners start with Answer.",
+  start: "Start with Answer. Add Grow when you want more calls.",
   why: {
     answer: "For you if jobs slip away because nobody picks up.",
     grow: "For you if you also need more people calling in the first place.",
@@ -160,7 +160,7 @@ export const HOME_ABOUT = {
 export const HOME_FAQ = [
   {
     q: "Is there a contract?",
-    a: "No. Month to month, cancel any time. If you'd rather pay once, we set it up in accounts you own and hand it over: Answer {answer}, Grow {grow}. Running costs then go on your own card.",
+    a: "No. Month to month, cancel any time by phone or email.",
   },
   {
     q: "Does Vera sound like a robot?",
