@@ -100,7 +100,7 @@ export const PLANS: Plan[] = [
     home: [
       "Answers in your business name, nights and weekends too",
       "Books the job, or takes a message",
-      "Texts you the details of each call",
+      "Texts you each call, and texts back callers you missed",
       "Sends urgent calls to you or your on-call tech",
     ],
   },

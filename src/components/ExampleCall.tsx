@@ -2,16 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { EXAMPLE_CALL as EC } from "@/content/homePage";
-import { WorkOrder } from "@/components/WorkOrder";
 import { afterLoad, nextTask } from "@/lib/afterLoad";
 import { scrollLibs } from "@/lib/scrollLibs";
 
 /**
- * The home page's one scroll moment: phone rings → Vera answers → job booked
- * → the owner gets a text. Four beats in one short pin (PIN_VIEWPORTS),
+ * The home page's one scroll moment: the phone rings and Vera answers → the
+ * job is booked → the owner gets a text. Three beats in one short pin (PIN_VIEWPORTS),
  * scrubbed, never snapped.
+ * Plain cards, neutral colours: it should read like a product, not a show.
  *
- * Server markup is the static version: four labelled panels in a grid. That
+ * Server markup is the static version: three labelled panels in a grid. That
  * is what no-JS and reduced-motion readers get. With motion on, the section
  * is "armed" (`.ec-on`) before the reader reaches it: the panels stack in one
  * stage and the step list on the left tracks the active beat. Arming only
@@ -23,8 +23,8 @@ import { scrollLibs } from "@/lib/scrollLibs";
  */
 
 /** Scroll length of the pin, in viewports. */
-const PIN_VIEWPORTS = 1.6;
-const BEATS = 4;
+const PIN_VIEWPORTS = 1.3;
+const BEATS = 3;
 
 export function ExampleCall() {
   const rootRef = useRef<HTMLElement>(null);
@@ -51,7 +51,6 @@ export function ExampleCall() {
         const steps = gsap.utils.toArray<HTMLElement>("[data-step]", root);
         const ticks = gsap.utils.toArray<HTMLElement>("[data-tick]", root);
         const lines = gsap.utils.toArray<HTMLElement>("[data-say]", root);
-        const stamp = root.querySelector<HTMLElement>("[data-stamp]");
 
         let active = -1;
         const setActive = (p: number) => {
@@ -66,8 +65,8 @@ export function ExampleCall() {
 
         const ctx = gsap.context(() => {
           gsap.set(beats.slice(1), { autoAlpha: 0, y: 16 });
-          gsap.set(lines, { autoAlpha: 0, y: 10 });
-          gsap.set(stamp, { autoAlpha: 0, scale: 1.8 });
+          // Vera's greeting is there from the start; the rest of the call follows.
+          gsap.set(lines.slice(1), { autoAlpha: 0, y: 10 });
 
           const tl = gsap.timeline({
             defaults: { ease: "power2.out", duration: 0.3 },
@@ -90,12 +89,10 @@ export function ExampleCall() {
               i,
             );
           }
-          // Inside beat 2: the conversation, line by line.
-          lines.forEach((l, k) => tl.to(l, { autoAlpha: 1, y: 0, duration: 0.2 }, 1.15 + k * 0.25));
-          // Inside beat 3: the stamp lands.
-          tl.to(stamp, { autoAlpha: 1, scale: 1, duration: 0.15, ease: "power3.in" }, 2.4);
+          // Inside beat 1: the conversation, line by line.
+          lines.slice(1).forEach((l, k) => tl.to(l, { autoAlpha: 1, y: 0, duration: 0.2 }, 0.15 + k * 0.3));
           // Hold the last beat for a moment before the pin lets go.
-          tl.to({}, { duration: 0.6 }, 3.4);
+          tl.to({}, { duration: 0.5 }, 2.4);
           setActive(0);
         }, root);
 
@@ -122,7 +119,7 @@ export function ExampleCall() {
     >
       <div className="ec-inner page px-5 md:px-10">
         <div className="ec-copy">
-          <p className="eyebrow mb-5">{EC.eyebrow}</p>
+          <p className="ec-label">{EC.eyebrow}</p>
           <h2 id="example-title" className="h-display ec-title">
             {EC.title}
           </h2>
@@ -145,16 +142,11 @@ export function ExampleCall() {
         <div className="ec-stage">
           <figure data-beat className="ec-beat">
             <figcaption className="ec-cap">1 · {EC.steps[0].label}</figcaption>
-            <div className="ec-card ec-ring">
-              <span className="ec-ring-dot" aria-hidden="true" />
-              <p className="ec-small">Incoming call · {EC.steps[0].at}</p>
-              <p className="ec-big">{EC.caller}</p>
-            </div>
-          </figure>
-
-          <figure data-beat className="ec-beat">
-            <figcaption className="ec-cap">2 · {EC.steps[1].label}</figcaption>
             <div className="ec-card ec-talk">
+              <p className="ec-small">
+                <span>Incoming call · {EC.caller}</span>
+                <span>{EC.steps[0].at}</span>
+              </p>
               {EC.lines.map((l) => (
                 <p key={l.text} data-say className={l.who === "Vera" ? "is-vera" : undefined}>
                   <span className="ec-who">{l.who}</span>
@@ -165,22 +157,25 @@ export function ExampleCall() {
           </figure>
 
           <figure data-beat className="ec-beat">
-            <figcaption className="ec-cap">3 · {EC.steps[2].label}</figcaption>
-            <WorkOrder
-              business={EC.order.business}
-              no={EC.order.no}
-              lines={EC.order.lines}
-              stamp={EC.order.stamp}
-              className="ec-order"
-            />
+            <figcaption className="ec-cap">2 · {EC.steps[1].label}</figcaption>
+            <div className="ec-card ec-booked">
+              <p className="ec-small">
+                <span>Booked</span>
+                <span>{EC.order.business}</span>
+              </p>
+              <p className="ec-big">{EC.order.lines[0]}</p>
+              <p className="ec-body">
+                {EC.order.lines[1]} · {EC.order.lines[2]}
+              </p>
+            </div>
           </figure>
 
           <figure data-beat className="ec-beat">
-            <figcaption className="ec-cap">4 · {EC.steps[3].label}</figcaption>
+            <figcaption className="ec-cap">3 · {EC.steps[2].label}</figcaption>
             <div className="ec-card ec-text">
               <p className="ec-small">
                 <span>{EC.text.from}</span>
-                <span>{EC.steps[3].at}</span>
+                <span>{EC.steps[2].at}</span>
               </p>
               <p className="ec-body">{EC.text.body}</p>
             </div>

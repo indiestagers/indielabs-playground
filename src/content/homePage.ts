@@ -12,6 +12,7 @@ export const HOME_HERO = {
   sub: "Vera, our AI receptionist, picks up when you can't, books the job and texts you the details.",
   price: "From $297 a month plus $497 to set up. Month to month.",
   disclosure: "Vera is an AI assistant, and she tells callers so.",
+  sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
 };
 
 export const HOME_PROBLEMS = {
@@ -30,8 +31,7 @@ export const EXAMPLE_CALL = {
   title: "Here's what happens when you can't pick up.",
   note: "Example. The business, names and times are made up.",
   steps: [
-    { at: "9:42 PM", label: "Your phone rings." },
-    { at: "9:42 PM", label: "Vera answers." },
+    { at: "9:42 PM", label: "Your phone rings. Vera answers." },
     { at: "9:44 PM", label: "The job is booked." },
     { at: "9:44 PM", label: "You get a text." },
   ],
@@ -43,7 +43,6 @@ export const EXAMPLE_CALL = {
   ],
   order: {
     business: "Reyes Plumbing",
-    no: "0412",
     lines: ["Water heater leak", "Thu 8:00 AM", "Mike A. · Overland Park"],
     stamp: "Booked",
   },
@@ -57,6 +56,7 @@ export const HOME_SERVICES = {
   eyebrow: "What we do",
   title: "Start with your phone.",
   accent: "Add the rest when you're ready.",
+  /** items[0] is the main service and gets the big card. */
   items: [
     {
       href: "/ai-receptionist",
@@ -76,7 +76,7 @@ export const HOME_SERVICES = {
     {
       href: "/crm",
       title: "Follow-up so nobody slips",
-      line: "People who called or filled in your form get a text back, so they don't go cold.",
+      line: "People who called or filled in your form get a text back.",
     },
   ],
 };
@@ -95,8 +95,7 @@ export const HOME_PRICES = {
   eyebrow: "What it costs",
   title: "What it costs.",
   accent: "Month to month. Cancel any time.",
-  payOnce:
-    "Prefer to pay once? We set it up in accounts you own and hand it over: Answer {answer} · Grow {grow} · Website {signature}. Running costs then go on your own card.",
+  website: "Just need a website? {build} to build, then {care} a month for hosting and care.",
 };
 
 export const HOME_ABOUT = {
@@ -110,7 +109,7 @@ export const HOME_ABOUT = {
 export const HOME_FAQ = [
   {
     q: "Is there a contract?",
-    a: "No long contract. Month to month, cancel any time.",
+    a: "No. Month to month, cancel any time. If you'd rather pay once, we set it up in accounts you own and hand it over: Answer {answer}, Grow {grow}. Running costs then go on your own card.",
   },
   {
     q: "Does Vera sound like a robot?",
@@ -127,6 +126,5 @@ export const HOME_FAQ = [
 ];
 
 export const HOME_CLOSING = {
-  title: "Tonight your phone will ring after hours.",
-  accent: "Who picks up?",
+  title: "Who answers your phone after hours?",
 };

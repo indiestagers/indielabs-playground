@@ -173,7 +173,7 @@ export const SERVICES: Service[] = [
   {
     slug: "automations",
     href: "/automations",
-    nav: "Other help",
+    nav: "Smaller jobs",
     name: "Smaller automations",
     kicker: "Smaller automations",
     headline: "The paperwork is eating your evenings.",

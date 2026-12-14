@@ -16,7 +16,8 @@ import { SERVICES } from "@/content/services";
  */
 
 const LINKS = [
-  ...SERVICES.map((s) => ({ href: s.href, label: s.nav })),
+  // Smaller jobs stay in the footer; the menu is the four main services.
+  ...SERVICES.filter((s) => s.slug !== "automations").map((s) => ({ href: s.href, label: s.nav })),
   { href: "/#plans", label: "Plans" },
 ];
 
