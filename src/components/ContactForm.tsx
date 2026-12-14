@@ -23,10 +23,10 @@ const MAILTO = CONTACT_EMAIL;
 
 const INTERESTS = [
   "AI receptionist",
-  "Google Ads + Business Profile",
-  "Leads + follow-up",
+  "Google ads and Business Profile",
+  "Lead follow-up",
   "A website",
-  "A smaller automation",
+  "Inbox and paperwork",
   "Not sure yet",
 ];
 

@@ -1,14 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SERVICES } from "@/content/services";
 import { WorkOrder } from "@/components/WorkOrder";
 
 // On the receptionist page the cards hand off to everything else we build.
-const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
 
 /**
  * One call becoming one booked job, told by scroll over the live robot.
@@ -21,7 +18,7 @@ const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
  *      black-ink BOOKED stamp lands.
  *   3. the owner's morning: a phone notification, then tonight's tally
  *      counting up.
- * Then a shade covers the scene and the heading and cards come in.
+ * Then a shade covers the scene and the page carries on.
  *
  * The robot's B loop (the sticky hero) stays on screen throughout, dimmed.
  * Everything here animates transform and opacity only; the waveform is CSS
@@ -31,7 +28,7 @@ const OTHERS = SERVICES.filter((s) => s.slug !== "ai-receptionist");
  */
 
 /** Scroll length of the pin, in viewports. The story owns STORY_END of it. */
-const PIN_VIEWPORTS = 2;
+const PIN_VIEWPORTS = 1.6;
 const STORY_END = 0.74;
 /** When each transcript line lands (timeline progress). */
 const LINE_AT = [0.07, 0.13, 0.19, 0.25];
@@ -79,8 +76,6 @@ export function CallStory() {
       const notif = q("[data-notif]");
       const tally = q("[data-tally]");
       const nums = gsap.utils.toArray<HTMLElement>("[data-n]", root);
-      const heading = q("[data-heading]");
-      const cards = gsap.utils.toArray<HTMLElement>("[data-card]", root);
       // Lives in the hero, outside this context's scope: element refs.
       const heroCopy = document.querySelectorAll("[data-hero-copy]");
 
@@ -90,8 +85,6 @@ export function CallStory() {
       gsap.set(stamp, { autoAlpha: 0, scale: 1.9 });
       gsap.set(notif, { y: -28 });
       gsap.set(tally, { y: 10 });
-      gsap.set(cards, { autoAlpha: 0, yPercent: 10, scale: 0.96 });
-      gsap.set(heading, { autoAlpha: 0, y: 14 });
       nums.forEach((n) => (n.textContent = "0"));
 
       // The newest Vera line "speaks" (its waveform runs) until the next
@@ -156,17 +149,10 @@ export function CallStory() {
         .to(tally, { autoAlpha: 1, y: 0, duration: 0.03 }, 0.56)
         .to(counter, { v: 1, ease: "none", duration: 0.11, onUpdate: count }, 0.57);
 
-      // ---- Hand-off to the cards -----------------------------------------
+      // ---- Hand-off: the scene fades and the page carries on -------------
       tl.to(story, { autoAlpha: 0, duration: 0.04 }, STORY_END)
         .to(shade, { autoAlpha: 0.97, ease: "power1.in", duration: 0.06 }, STORY_END)
-        .to(heading, { autoAlpha: 1, y: 0, duration: 0.05 }, STORY_END + 0.06)
-        .to(
-          cards,
-          { autoAlpha: 1, yPercent: 0, scale: 1, ease: "power3.out", duration: 0.08, stagger: 0.02 },
-          STORY_END + 0.08,
-        )
-        // Hold the finished grid briefly before unpinning.
-        .to({}, { duration: 0.04 }, 0.96);
+        .to({}, { duration: 0.02 }, STORY_END + 0.06);
 
       // ScrollTrigger caches start/end on init; re-measure once fonts and
       // the page have settled.
@@ -270,45 +256,6 @@ export function CallStory() {
         </div>
       </div>
 
-      {/* ---- What we build ----------------------------------------------- */}
-      <div className="cs-cards relative z-30 mx-auto w-full max-w-6xl px-6 pt-24 pb-10 md:px-10 md:py-0">
-        <div data-heading className="mb-10 md:mb-14">
-          <p className="eyebrow mb-4">What we build</p>
-          <h2 className="max-w-2xl font-display text-3xl leading-[1.02] font-extrabold tracking-[-0.04em] text-ink-100 md:text-5xl">
-            Vera isn&apos;t the only one working late.
-            <span className="hp-soft">
-              {" "}
-              Four more things we build.
-            </span>
-          </h2>
-        </div>
-
-        {/* Four cards. On phones these stack rather than shrink. */}
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {OTHERS.map((s, i) => (
-            <li key={s.slug} data-card>
-              <Link
-                href={s.href}
-                className="group flex h-full flex-col justify-between rounded-xl border border-ink-800 bg-ink-900/40 p-6 transition-colors hover:border-ink-600 md:p-7"
-              >
-                <span>
-                  <span className="eyebrow">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="mt-4 block font-display text-xl font-bold tracking-[-0.02em] text-ink-100 md:text-2xl">
-                    {s.name}
-                  </span>
-                  <span className="mt-3 block text-sm text-ink-400">{s.summary}</span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="mt-8 inline-block text-ink-500 transition-transform group-hover:translate-x-1 group-hover:text-ink-100"
-                >
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

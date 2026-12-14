@@ -62,7 +62,7 @@ export function SiteInSite() {
       });
       tl.to(score, { autoAlpha: 1, y: 0, duration: 0.25 }, FRAMES.length - 0.6);
     },
-    { steps: FRAMES.length + 0.3, perStep: 50 },
+    { steps: FRAMES.length + 0.3, perStep: 40 },
   );
 
   return (

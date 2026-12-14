@@ -93,7 +93,7 @@ export function AdAuction() {
       tl.to(panes[3], { autoAlpha: 1, duration: 0.2 }, 3);
       tl.from(el.querySelector("[data-logrow]"), { autoAlpha: 0, y: 10, duration: 0.25 }, 3.35);
     },
-    { steps: 4.4, perStep: 55 },
+    { steps: 4.4, perStep: 40 },
   );
 
   return (

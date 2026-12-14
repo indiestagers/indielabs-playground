@@ -108,7 +108,7 @@ export function InboxReads() {
       tl.to(ans, { autoAlpha: 1, y: 0, duration: 0.2 }, 3.55);
       tl.to(el.querySelector("[data-hit]"), { "--hot": 1, duration: 0.2 }, 3.5);
     },
-    { steps: 4.3, perStep: 55 },
+    { steps: 4.3, perStep: 40 },
   );
 
   return (

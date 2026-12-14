@@ -14,9 +14,9 @@ const STAGES = ["New", "Contacted", "Quoted", "Booked"];
 
 const LEADS = [
   { name: "Dana R.", src: "Missed call", nudge: "Still want Thursday?", end: 1 },
-  { name: "Marcus T.", src: "Website form", nudge: "Your quote, one tap to book", end: 1 },
+  { name: "Marcus T.", src: "Website form", nudge: "Your quote, one tap to book", end: 0.66, wait: true },
   { name: "Priya S.", src: "Google ad", nudge: null, end: 1 },
-  { name: "Joe L.", src: "Business Profile", nudge: "Checking in on the estimate", end: 1 },
+  { name: "Joe L.", src: "Business Profile", nudge: "Checking in on the estimate", end: 0.66, wait: true },
   { name: "Alan K.", src: "Referral", nudge: "Any questions on the quote?", end: 0.66, no: true },
 ];
 
@@ -24,7 +24,7 @@ const STEPS = [
   { k: "In", t: "Leads arrive from everywhere: calls, forms, ads, your Google profile." },
   { k: "Stall", t: "Most of them go quiet after the quote. Nobody has time to chase." },
   { k: "Nudge", t: "Each one gets a follow-up on a schedule you approved. Friendly, short, sent from your number." },
-  { k: "Done", t: "They book, say no or opt out. Either way, you can see where each one stands." },
+  { k: "Done", t: "Some book, some need more time, some say no. You can see where each one stands." },
 ];
 
 export function PipelineChase() {
@@ -72,7 +72,7 @@ export function PipelineChase() {
       tl.to(nudges, { autoAlpha: 0, duration: 0.15 }, 3.05);
       ends.forEach((e, i) => tl.to(e, { autoAlpha: 1, duration: 0.2 }, 3.4 + i * 0.05));
     },
-    { steps: 4.4, perStep: 55 },
+    { steps: 4.4, perStep: 40 },
   );
 
   return (
@@ -122,8 +122,8 @@ export function PipelineChase() {
                     </span>
                   ) : null}
                 </div>
-                <span data-end className={`pipe-end${l.no ? " is-no" : ""}`}>
-                  {l.no ? "Not now · closed" : "Booked"}
+                <span data-end className={`pipe-end${l.no || l.wait ? " is-no" : ""}`}>
+                  {l.no ? "Said no · closed" : l.wait ? "Still deciding" : "Booked"}
                 </span>
               </li>
             ))}
