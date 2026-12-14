@@ -13,7 +13,7 @@ import { useScrubStage } from "@/lib/useScrubStage";
 const MAIL = [
   { from: "Ortiz, Ana", subj: "Question about invoice #1193", keep: true },
   { from: "Supply Co.", subj: "Your weekly deals are here" },
-  { from: "Google", subj: "Security alert for your account" },
+  { from: "Hardware Store", subj: "Your order has shipped" },
   { from: "Ridgeline Supply", subj: "Approve Saturday's order?", keep: true },
   { from: "Newsletter", subj: "10 tips for spring marketing" },
   { from: "Bank", subj: "Your statement is ready" },
@@ -24,10 +24,10 @@ const MAIL = [
 ];
 
 const STEPS = [
-  { k: "01 · 6:00 AM", t: "Forty-seven emails came in overnight." },
-  { k: "02 · Sort", t: "Most of it can wait, so it does." },
-  { k: "03 · Summary", t: "Three things need you. That's the one email you read." },
-  { k: "04 · Ask", t: "Ask your own files a question. Get the answer and the page it came from." },
+  { k: "6:00 AM", t: "Forty-seven emails came in overnight." },
+  { k: "Sort", t: "Most of it can wait, so it does." },
+  { k: "Summary", t: "Three things need you. That's the one email you read." },
+  { k: "Ask", t: "Ask your own files a question. Get the answer and the page it came from." },
 ];
 
 const Q = "What did we charge the Ortiz job last spring?";
@@ -116,7 +116,7 @@ export function InboxReads() {
       <div className="sig-backdrop" aria-hidden="true" />
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
-          <p className="eyebrow mb-6">The inbox that reads itself</p>
+          <p className="eyebrow mb-6">Example: one morning summary</p>
           <h2 id="inbox-title" className="sr-only">
             How the email summary and document answers work
           </h2>
@@ -131,7 +131,7 @@ export function InboxReads() {
         </div>
 
         <div className="sig-panel" aria-hidden="true">
-          <p className="sig-panel-note">Example inbox · contents illustrative</p>
+          <p className="sig-panel-note">Example. A made-up inbox.</p>
           <div className="sig-panes">
             <div data-pane className="inb-pane">
               <div className="inb-head">

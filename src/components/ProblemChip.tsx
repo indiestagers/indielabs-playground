@@ -16,7 +16,7 @@ import type { Chip } from "@/content/services";
  * no stub at all; we never print an unsourced number.
  */
 
-export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
+export function ProblemChip({ chip }: { chip: Chip }) {
   const ref = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -41,8 +41,7 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
     <li ref={ref} className="stub">
       <div className="stub-half">
         <p className="stub-label">
-          <span>We spotted</span>
-          <span aria-hidden="true">No. {String(index + 1).padStart(3, "0")}</span>
+          <span>The problem</span>
         </p>
         <p className={`stub-stat${chip.stat.length > 8 ? " is-long" : ""}`}>{chip.stat}</p>
         <p className="stub-problem">{chip.problem}</p>
@@ -61,7 +60,7 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
 
       <div className="stub-half stub-fix">
         <p className="stub-label">
-          <span>So we built</span>
+          <span>What we do</span>
         </p>
         <p className="stub-fix-text">{chip.fix}</p>
       </div>
@@ -74,7 +73,7 @@ export function ProblemChip({ chip, index }: { chip: Chip; index: number }) {
  *  sourced stat. */
 export function ProblemSection({
   chips,
-  eyebrow = "Why we built it",
+  eyebrow = "Why it matters",
 }: {
   chips: Chip[];
   eyebrow?: string;
@@ -87,15 +86,12 @@ export function ProblemSection({
           <div>
             <p className="eyebrow mb-5">{eyebrow}</p>
             <h2 id="spotted-title" className="h-display text-4xl text-ink-100 md:text-6xl">
-              We spotted this.{" "}
-              <span className="font-accent font-normal italic tracking-[-0.02em] text-signal-500">
-                So we built this.
-              </span>
+              The problem, in numbers.
+              <span className="hp-soft block">And what we do about it.</span>
             </h2>
           </div>
-          <p className="max-w-md text-ink-300 md:justify-self-end">
-            Every number here links to where it came from. Where we couldn&apos;t
-            find a solid one, we left it out.
+          <p className="max-w-md text-lg text-ink-200 md:justify-self-end">
+            Each figure links to the research it came from.
           </p>
         </div>
         <ProblemChips chips={chips} />
@@ -111,8 +107,8 @@ export function ProblemChips({ chips }: { chips: Chip[] }) {
       className={`grid gap-4${chips.length >= 3 ? " 2xl:grid-cols-2" : ""}`}
       aria-label="Problems we found, and what we built"
     >
-      {chips.map((c, i) => (
-        <ProblemChip key={c.problem} chip={c} index={i} />
+      {chips.map((c) => (
+        <ProblemChip key={c.problem} chip={c} />
       ))}
     </ul>
   );

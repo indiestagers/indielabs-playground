@@ -200,8 +200,8 @@ export function RobotHero({ videoSrc, posterSrc }: Props) {
               <Link href="/ai-receptionist#studio" className="pill pill-solid">
                 Hear it answer
               </Link>
-              <Link href="/#services" className="pill pill-ghost">
-                Everything else we build
+              <Link href="#plan" className="pill pill-ghost">
+                See the price
               </Link>
             </motion.div>
           </div>
@@ -254,7 +254,7 @@ function BeatLine({
 }) {
   const cls =
     tone === "accent"
-      ? "accent-line text-signal-500 text-2xl md:text-4xl"
+      ? "font-display font-bold tracking-[-0.03em] text-ink-200 text-2xl md:text-4xl"
       : tone === "muted"
         ? "font-sans text-ink-400 text-lg md:text-2xl"
         : "font-display font-semibold text-ink-100 text-xl md:text-3xl tracking-[-0.02em]";

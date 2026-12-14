@@ -41,9 +41,9 @@ export function ContactForm() {
     return (
       <div className="rounded-xl border border-ink-800 bg-ink-900 p-8">
         <p className="eyebrow mb-3">Book a call</p>
-        <p className="text-ink-300">
+        <p className="text-lg text-ink-200">
           Online booking opens here soon. Tell us your trade, your town and what
-          keeps slipping, and we&apos;ll set up twenty minutes.
+          keeps slipping, and we&apos;ll set up 15 minutes.
         </p>
       </div>
     );
@@ -100,7 +100,7 @@ export function ContactForm() {
   if (status === "sent") {
     return (
       <div className="rounded-xl border border-ink-700 bg-ink-900/60 p-8">
-        <p className="accent-line text-2xl text-signal-500">Got it.</p>
+        <p className="font-display text-2xl font-bold text-ink-100">Got it.</p>
         <p className="mt-3 text-ink-300">
           We&apos;ll come back to you within one business day.
         </p>

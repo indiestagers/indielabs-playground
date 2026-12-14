@@ -305,8 +305,8 @@ export function ReceptionHero({
                   Book a call
                 </Link>
               )}
-              <Link href="/#services" className="pill pill-ghost">
-                Everything else we build
+              <Link href="#plan" className="pill pill-ghost">
+                See the price
               </Link>
             </motion.div>
           </div>
@@ -453,7 +453,7 @@ function BeatLine({
 }) {
   const cls =
     tone === "accent"
-      ? "accent-line text-signal-500 text-2xl md:text-4xl"
+      ? "font-display font-bold tracking-[-0.03em] text-ink-200 text-2xl md:text-4xl"
       : tone === "overheard"
         ? "font-sans text-ink-400 text-base md:text-xl italic"
         : tone === "muted"

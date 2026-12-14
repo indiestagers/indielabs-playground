@@ -12,13 +12,13 @@ import { useScrubStage } from "@/lib/useScrubStage";
  */
 
 const STEPS = [
-  { k: "01 · Search", t: "10:14 PM. Someone types what you do." },
+  { k: "Search", t: "10:14 PM. Someone types what you do." },
   {
-    k: "02 · Auction",
+    k: "Auction",
     t: "Google runs an auction in a fraction of a second. The biggest bid doesn't automatically win; a relevant ad and a good page count too.",
   },
-  { k: "03 · Tap", t: "Your ad shows first. They tap Call." },
-  { k: "04 · Logged", t: "Vera answers. The call is logged with the search that paid for it." },
+  { k: "Tap", t: "In this example, your ad wins the top spot. They tap Call." },
+  { k: "Logged", t: "Vera answers. The call is logged with the search that paid for it." },
 ];
 
 const BIDDERS = [
@@ -116,7 +116,7 @@ export function AdAuction() {
         </div>
 
         <div className="sig-panel" aria-hidden="true">
-          <p className="sig-panel-note">Example auction · figures illustrative</p>
+          <p className="sig-panel-note">Example. Made-up figures.</p>
           <div className="auc-search">
             <span className="auc-g">⌕</span>
             <span data-query className="auc-query">
@@ -164,7 +164,7 @@ export function AdAuction() {
                   </span>
                 </div>
               ))}
-              <p className="auc-foot">Ad rank = bid × quality, roughly. You win the top spot for less.</p>
+              <p className="auc-foot">Google weighs your bid, ad quality and more. A better ad can win for less.</p>
             </div>
 
             <div data-pane className="auc-pane">

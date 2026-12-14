@@ -30,7 +30,7 @@ export const BEATS: Beat[] = [
     text: "…Thursday at ten. You're all set, Mr. Alvarez.",
     tone: "overheard",
   },
-  { at: 4.2, text: "That's the ninth booking tonight.", tone: "lead" },
+  { at: 4.2, text: "Booked after closing time.", tone: "lead" },
   // -- Clip B (spoken). Must match the VO verbatim. ------------------------
   { at: 7.5, text: "This office closed at six.", tone: "muted" },
   {

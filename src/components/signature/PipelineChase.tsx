@@ -21,10 +21,10 @@ const LEADS = [
 ];
 
 const STEPS = [
-  { k: "01 · In", t: "Leads arrive from everywhere: calls, forms, ads, your Google profile." },
-  { k: "02 · Stall", t: "Most of them go quiet after the quote. Nobody has time to chase." },
-  { k: "03 · Nudge", t: "Each one gets a follow-up on a schedule you approved. Friendly, short, sent from your number." },
-  { k: "04 · Done", t: "They book, or they say no. Either way, you can see where each one stands." },
+  { k: "In", t: "Leads arrive from everywhere: calls, forms, ads, your Google profile." },
+  { k: "Stall", t: "Most of them go quiet after the quote. Nobody has time to chase." },
+  { k: "Nudge", t: "Each one gets a follow-up on a schedule you approved. Friendly, short, sent from your number." },
+  { k: "Done", t: "They book, say no or opt out. Either way, you can see where each one stands." },
 ];
 
 export function PipelineChase() {
@@ -80,7 +80,7 @@ export function PipelineChase() {
       <div className="sig-backdrop" aria-hidden="true" />
       <div className="page sig-grid px-5 md:px-10">
         <div className="sig-copy">
-          <p className="eyebrow mb-6">The pipeline that chases itself</p>
+          <p className="eyebrow mb-6">Example: five leads, followed up</p>
           <h2 id="pipe-title" className="sr-only">
             How leads move from first contact to booked, with automatic follow-up
           </h2>
@@ -95,7 +95,7 @@ export function PipelineChase() {
         </div>
 
         <div className="sig-panel pipe-panel" aria-hidden="true">
-          <p className="sig-panel-note">Example pipeline · names illustrative</p>
+          <p className="sig-panel-note">Example. Made-up leads and outcomes.</p>
           <div className="pipe-stages">
             {STAGES.map((s) => (
               <span key={s}>{s}</span>

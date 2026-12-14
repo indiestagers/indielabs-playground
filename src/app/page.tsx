@@ -17,7 +17,7 @@ import {
   HOME_STEPS,
   ORDER,
 } from "@/content/homePage";
-import { PLANS, PRICES_ARE_PROPOSALS, formatUSD, type Plan } from "@/content/plans";
+import { PLANS, formatUSD, type Plan } from "@/content/plans";
 import { withBase } from "@/lib/withBase";
 import { SERVICES } from "@/content/services";
 
@@ -61,7 +61,7 @@ export default function Home() {
                 </Link>
               </div>
               <p className="mt-8 hidden text-ink-200 lg:block lg:text-lg">{HOME_HERO.locality}</p>
-              <p className="mt-2 text-sm text-ink-300 lg:text-base">{HOME_HERO.disclosure}</p>
+              <p className="mt-2 text-[0.9375rem] text-ink-300 lg:text-base">{HOME_HERO.disclosure}</p>
             </div>
             <figure className="hp-hero-order">
               <WorkOrder
@@ -268,9 +268,6 @@ function HomePrices() {
               See websites
             </Link>
           </p>
-        ) : null}
-        {PRICES_ARE_PROPOSALS ? (
-          <p className="mt-3 text-sm text-ink-300 lg:text-base">Prices may change before you sign.</p>
         ) : null}
       </div>
     </section>

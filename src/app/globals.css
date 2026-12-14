@@ -106,11 +106,10 @@ main > footer {
    large part of what makes the reference sites read as engineered
    rather than decorated. */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-ink-400);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-ink-300);
 }
 
 /* The oversized section word that the product occludes. */
@@ -136,10 +135,11 @@ main > footer {
   align-items: center;
   gap: 0.5rem;
   border-radius: 999px;
-  padding: 0.625rem 1.125rem;
-  font-size: 0.8125rem;
+  min-height: 2.875rem;
+  padding: 0.75rem 1.375rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   transition:
     background-color 0.25s var(--ease-out-expo),
     color 0.25s var(--ease-out-expo),
@@ -517,9 +517,9 @@ html.menu-open body {
 /* ---- Plans -------------------------------------------------- */
 /* Hand-over is the default. Checking "we run it" swaps every price block
    and explainer in the same section; no JavaScript involved. */
-.plans [data-mode="managed"] { display: none; }
-.plans:has([data-plan-mode="managed"]:checked) [data-mode="managed"] { display: block; }
-.plans:has([data-plan-mode="managed"]:checked) [data-mode="handover"] { display: none; }
+.plans [data-mode="handover"] { display: none; }
+.plans:has([data-plan-mode="handover"]:checked) [data-mode="handover"] { display: block; }
+.plans:has([data-plan-mode="handover"]:checked) [data-mode="managed"] { display: none; }
 .plans [data-mode] { animation: price-in 0.18s linear; }
 @keyframes price-in { from { opacity: 0; } }
 
@@ -2443,3 +2443,41 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 /* v3 review: a little more air in the big headline; smaller main service card. */
 .hp-title { letter-spacing: -0.02em; line-height: 1.04; }
 @media (min-width: 1024px) { .hp-card-main { min-height: 16rem; } .hp-steps { margin-top: 2.5rem; } }
+
+/* ---- Site pass (2026-12-13): service pages, contact and footer follow the
+   home page. Plain sans labels, no tracked mono caps or serif italics for
+   reading text, body 17px+ on phones and 18px+ on desktop. ---- */
+.stub-label, .stub-source { font-family: var(--font-sans); font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+.stub-source { color: var(--color-ink-300); text-decoration: underline; text-decoration-color: var(--color-ink-600); text-underline-offset: 3px; }
+.stub-problem { font-size: 1.0625rem; }
+.stub-fix-text { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; }
+.step-n { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+.step-d { color: var(--color-ink-300); font-size: 1.0625rem; }
+.sig-panel-note, .auc-foot { font-family: var(--font-sans); font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--color-ink-300); }
+.footer-link { font-size: 0.9375rem; }
+@media (min-width: 1024px) {
+  .step-t { font-size: 1.5rem; }
+  .step-d { font-size: 1.1875rem; }
+  .stub-problem { font-size: 1.1875rem; }
+  .hp-faq .hp-qa h3 { font-size: 1.375rem; }
+  .hp-faq .hp-qa p { font-size: 1.1875rem; }
+}
+.sig-cap-k { font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.sig-cap-t { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
+.inb-cite { font-size: 0.875rem; }
+.ec-note { font-size: 0.9375rem; }
+.hp .plan-card p.text-sm, .plans .plan-card p.text-sm { font-size: 0.9375rem; }
+.sis-note { font-size: 0.875rem; color: var(--color-ink-300); }
+.h-display { text-wrap: balance; }
+/* Phones: the demo column must shrink to the screen (it grew to its widest
+   inbox row and was clipped on the right). Long cells wrap; inbox subjects
+   keep their ellipsis. */
+.sig-grid { grid-template-columns: minmax(0, 1fr); }
+.sig-grid > *, .sig-panel, .sig-panes, .inb-pane, .inb-pane * { min-width: 0; }
+.sig-panel { max-width: 100%; }
+@media (max-width: 899px) {
+  .inb-pane p, .inb-pane li, .inb-cite { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (min-width: 900px) {
+  .sig-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+}

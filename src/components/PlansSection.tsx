@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   PLANS,
   PLAN_MODES,
-  PRICES_ARE_PROPOSALS,
   QUOTED,
   QUOTED_TERMS,
   formatUSD,
@@ -25,11 +24,11 @@ function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
         <>
           <p className="flex flex-wrap items-baseline gap-x-2">
             <span className="plan-amount">{formatUSD(p.monthly)}</span>
-            <span className="text-ink-400">
+            <span className="text-ink-300">
               /mo{p.monthlyLabel ? ` ${p.monthlyLabel}` : ""}
             </span>
           </p>
-          <p className="mt-1 text-sm text-ink-400">
+          <p className="mt-1 text-ink-200">
             plus {formatUSD(p.once)} {p.onceLabel ?? "to set up"}
           </p>
         </>
@@ -37,12 +36,12 @@ function PriceBlock({ plan, mode }: { plan: Plan; mode: PlanMode }) {
         <>
           <p className="flex flex-wrap items-baseline gap-x-2">
             <span className="plan-amount">{formatUSD(p.once)}</span>
-            <span className="text-ink-400">once</span>
+            <span className="text-ink-300">once</span>
           </p>
-          <p className="mt-1 text-sm text-ink-400">No monthly fee from us</p>
+          <p className="mt-1 text-ink-200">No monthly fee from us</p>
         </>
       )}
-      {p.note ? <p className="mt-4 text-xs text-ink-400">{p.note}</p> : null}
+      {p.note ? <p className="mt-4 text-sm text-ink-300 lg:text-base">{p.note}</p> : null}
     </div>
   );
 }
@@ -61,7 +60,7 @@ export function PlanCard({
         <H className="font-display text-2xl font-bold tracking-[-0.03em] text-ink-100">
           {plan.name}
         </H>
-        <p className="mt-2 text-sm text-ink-400">{plan.line}</p>
+        <p className="mt-2 text-ink-200 lg:text-lg">{plan.line}</p>
       </header>
       <div className="mt-8">
         {PLAN_MODES.map((m) => (
@@ -72,7 +71,7 @@ export function PlanCard({
         <ul
           key={m.id}
           data-mode={m.id}
-          className="plan-tear mt-8 space-y-2.5 pt-6 text-sm text-ink-300"
+          className="plan-tear mt-8 space-y-3 pt-6 text-ink-100 lg:text-lg"
         >
           {plan.includes[m.id].map((item) => (
             <li key={item} className="plan-include">
@@ -111,7 +110,7 @@ export function ModeSwitch({ id }: { id: string }) {
         ))}
       </div>
       {PLAN_MODES.map((m) => (
-        <p key={m.id} data-mode={m.id} className="mt-4 max-w-xl text-sm text-ink-400">
+        <p key={m.id} data-mode={m.id} className="mt-4 max-w-xl text-ink-300">
           {m.explainer}
         </p>
       ))}
@@ -129,7 +128,7 @@ export function PlansSection() {
             <h2 id="plans-title" className="h-display text-4xl md:text-6xl">
               Three ways in.
               <br />
-              <span className="accent-line font-normal text-signal-500">
+              <span className="hp-soft">
                 Pay once, or let us run it.
               </span>
             </h2>
@@ -155,19 +154,13 @@ export function PlansSection() {
                 </span>
               ))}
             </p>
-            <p className="mt-2 text-sm text-ink-400">{QUOTED_TERMS}</p>
+            <p className="mt-2 text-ink-300">{QUOTED_TERMS}</p>
           </div>
           <Link href="/automations" className="pill pill-ghost self-start md:self-auto">
             See what else we build <span aria-hidden="true">→</span>
           </Link>
         </div>
 
-        {PRICES_ARE_PROPOSALS ? (
-          <p className="mt-6 text-xs text-ink-400">
-            Prices in US dollars. They may change before you sign; the quote we
-            send you is the one that holds.
-          </p>
-        ) : null}
       </div>
     </section>
   );
@@ -181,16 +174,17 @@ export function SinglePlan({ slug }: { slug: PlanSlug }) {
     <section aria-labelledby={`plan-${slug}`} className="plans border-t border-ink-800">
       <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1fr] lg:items-start">
         <div>
-          <p className="eyebrow mb-6">The plan</p>
+          <p className="eyebrow mb-6">What it costs</p>
           <h2 id={`plan-${slug}`} className="h-display text-4xl md:text-6xl">
             {plan.name}.
             <br />
-            <span className="accent-line font-normal text-ink-200">{plan.line}</span>
+            <span className="hp-soft">{plan.line}</span>
           </h2>
           <div className="mt-10">
             <ModeSwitch id={`single-${slug}`} />
           </div>
-          <Link href="/#plans" className="mt-8 inline-block text-sm text-ink-400 underline decoration-ink-700 underline-offset-4 hover:text-ink-100">
+          <p className="mt-8 text-lg text-ink-100">No contract. Month to month. Cancel any time by phone or email.</p>
+          <Link href="/#plans" className="mt-4 inline-block text-ink-300 underline decoration-ink-600 underline-offset-4 hover:text-ink-100">
             Compare all plans
           </Link>
         </div>

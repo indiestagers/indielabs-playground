@@ -20,18 +20,18 @@ export const PLAN_MODES: {
   explainer: string;
 }[] = [
   {
-    id: "handover",
-    label: "Build it, hand it over",
-    short: "Hand over",
-    explainer:
-      "You pay once. Running costs (calls, texts, hosting, ad budget) go on your own card, in accounts you own.",
-  },
-  {
     id: "managed",
-    label: "Build it and run it",
+    label: "We run it, monthly",
     short: "We run it",
     explainer:
       "A smaller setup fee plus a monthly fee. We pay the running costs and keep it working. Ad budget stays on your card, with no markup. Month to month, cancel any time.",
+  },
+  {
+    id: "handover",
+    label: "Pay once, you run it",
+    short: "Hand over",
+    explainer:
+      "You pay once. Running costs (calls, texts, hosting, ad budget) go on your own card, in accounts you own.",
   },
 ];
 

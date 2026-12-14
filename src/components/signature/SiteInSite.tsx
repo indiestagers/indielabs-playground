@@ -15,11 +15,11 @@ import { srcSetBase, withBase } from "@/lib/withBase";
  */
 
 const FRAMES = [
-  { src: "hero", k: "01 · Brief", t: "A roaster that does things slowly. So the site takes its time too." },
-  { src: "roast", k: "02 · Detail", t: "A single bean roasts from green to brown as you read." },
-  { src: "pour", k: "03 · Signature", t: "Coffee pours and fills the screen, and the next section sits inside the cup." },
-  { src: "pick", k: "04 · Shop", t: "Pick a roast and the bag turns to show it." },
-  { src: "price", k: "05 · Trust", t: "Every price up front, because that's the first thing people ask." },
+  { src: "hero", k: "Brief", t: "A roaster that does things slowly. So the site takes its time too." },
+  { src: "roast", k: "Detail", t: "A single bean roasts from green to brown as you read." },
+  { src: "pour", k: "Signature", t: "Coffee pours and fills the screen, and the next section sits inside the cup." },
+  { src: "pick", k: "Shop", t: "Pick a roast and the bag turns to show it." },
+  { src: "price", k: "Trust", t: "Every price up front, because that's the first thing people ask." },
 ];
 
 export const EO_SCORES = {
@@ -89,7 +89,7 @@ export function SiteInSite() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 max-w-sm text-xs text-ink-400">
+          <p className="mt-8 max-w-sm text-[0.9375rem] text-ink-300">
             Ember &amp; Oak is a concept build for a fictional roaster, made to
             show what we do. Every screen here is captured from the real site.
           </p>

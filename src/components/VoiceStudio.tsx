@@ -124,7 +124,7 @@ export function VoiceStudio() {
                   {active.prompts.map((q) => (
                     <li
                       key={q}
-                      className="accent-line text-lg text-ink-300 md:text-xl"
+                      className="text-lg text-ink-200 md:text-xl"
                     >
                       “{q}”
                     </li>
@@ -163,7 +163,7 @@ export function VoiceStudio() {
               Book a call
             </Link>
           ) : null}
-          <p className="max-w-[16rem] text-center text-xs text-ink-400">
+          <p className="max-w-[18rem] text-center text-sm text-ink-300">
             Uses your microphone. {DEMO_LIMIT_NOTE} Nothing is stored after the
             call ends.
           </p>

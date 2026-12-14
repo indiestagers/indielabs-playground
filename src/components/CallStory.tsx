@@ -236,16 +236,14 @@ export function CallStory() {
             <div data-ticket className="cs-beat cs-ticket">
               <WorkOrder
                 business="Booked by Vera · 9:44 PM"
-                no="0412"
                 lines={[
                   "“My AC quit. Can anyone come tomorrow?”",
                   "AC repair · Thu 10:00 AM",
                   "Mike A. · Overland Park",
-                  "Deposit $49 paid",
                 ]}
                 stamp="Booked"
               />
-              <p data-accent className="accent-line cs-accent text-signal-500">
+              <p data-accent className="cs-accent hp-soft font-display font-bold tracking-[-0.03em]">
                 Booked while the owner slept.
               </p>
             </div>
@@ -278,7 +276,7 @@ export function CallStory() {
           <p className="eyebrow mb-4">What we build</p>
           <h2 className="max-w-2xl font-display text-3xl leading-[1.02] font-extrabold tracking-[-0.04em] text-ink-100 md:text-5xl">
             Vera isn&apos;t the only one working late.
-            <span className="accent-line font-normal text-signal-500">
+            <span className="hp-soft">
               {" "}
               Four more things we build.
             </span>

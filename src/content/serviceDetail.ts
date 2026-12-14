@@ -16,11 +16,11 @@ export const DETAIL: Record<string, ServiceDetail> = {
     steps: [
       { t: "We set Vera up in your name.", d: "Your services, your service area, your booking rules. She introduces herself as your AI assistant." },
       { t: "She answers and books.", d: "Name, address, the problem, a slot held. You decide which calls count as urgent and where they go." },
-      { t: "You get the stub.", d: "Every call written up: who, what, when, booked or message taken. A text after each call, and a weekly report." },
+      { t: "You get a text.", d: "Every call written up: who, what, when, booked or message taken. A text after each call, and a weekly summary." },
     ],
     faq: [
-      { q: "Does she sound like a robot?", a: "Talk to her in the studio below and judge. She sounds like a person having a normal conversation, and she still tells callers she's an AI assistant." },
-      { q: "What about prices and quotes?", a: "She never invents numbers. She books the visit and leaves the quoting to you." },
+      { q: "Does she sound like a robot?", a: "She sounds like a calm person on the phone, and she tells callers she's an AI assistant. You hear her before you pay anything." },
+      { q: "What about prices and quotes?", a: "Vera only gives the prices you approve. Other quote requests come to you, and she books the visit." },
       { q: "What if a caller wants a human?", a: "She can take a message and text it to you, or pass the call to a number you pick. We set the handoff rules with you, and they are written into your agreement." },
     ],
   },
@@ -41,13 +41,13 @@ export const DETAIL: Record<string, ServiceDetail> = {
     pain: "A lead fills in your form at 9:41 PM. You reply at 8 AM. In between, they booked whoever answered first.",
     steps: [
       { t: "A fast text back.", d: "Forms, missed calls and ad leads get an automatic reply in your business name, within minutes rather than the next morning." },
-      { t: "Quotes get chased.", d: "A short, polite follow-up on a schedule you approve, until they book or say no." },
-      { t: "Reviews get asked for.", d: "After the job, happy customers get a request while they still remember your name." },
+      { t: "Quotes get chased.", d: "A short, polite follow-up on a schedule you approve. It stops when they book, say no or opt out." },
+      { t: "Reviews get asked for.", d: "Every customer gets the same plain review request after a finished job, whatever they thought of it." },
     ],
     faq: [
-      { q: "Will customers hate automated texts?", a: "They hate silence more. Messages are short, sent in your name, and stop the moment you or your team step in." },
+      { q: "Will customers hate automated texts?", a: "Messages are short and sent in your name. We agree who gets them, when and how many, and they stop when you step in or the customer opts out." },
       { q: "Does it replace my current CRM?", a: "It can sit on top of what you have or replace it. Your customer list stays yours either way." },
-      { q: "What about old leads?", a: "We can send one round to your past list. You approve the message first." },
+      { q: "What about old leads?", a: "First we check who on your list can be texted and what permission you have. You approve the message before anything goes out, and anyone who replies stop is removed." },
     ],
   },
   websites: {
@@ -55,10 +55,10 @@ export const DETAIL: Record<string, ServiceDetail> = {
     steps: [
       { t: "Built around the call.", d: "Tap to call at the top, services in plain words, your service area obvious." },
       { t: "Tested on real phones.", d: "A mid-range Android, not just a designer's laptop. We show you the speed score." },
-      { t: "Yours.", d: "Your website, code and domain are yours. The details are in your agreement." },
+      { t: "Yours.", d: "The website, its code and the domain are yours, in your name." },
     ],
     faq: [
-      { q: "How long does it take?", a: "It depends on how ready your photos and words are. You get a date on the first call, before anything is signed." },
+      { q: "How long does it take?", a: "It depends on how ready your photos and words are. On the first call we give you a date, in writing, before you sign anything." },
       { q: "Can I update it myself?", a: "Yes, or we do it for you. Either way, you own it." },
       { q: "Will it rank on Google?", a: "We build the technical side properly and connect it to your Business Profile. Anyone guaranteeing the top spot is selling something." },
     ],
@@ -71,7 +71,7 @@ export const DETAIL: Record<string, ServiceDetail> = {
       { t: "You set the rules for anything a customer sees.", d: "Customer-facing drafts can wait for your approval. We agree on that with you before anything goes live." },
     ],
     faq: [
-      { q: "Where does my data go?", a: "We work from the accounts you already use, with access you can revoke. How your data is handled is set out in your agreement." },
+      { q: "Where does my data go?", a: "We work inside the accounts you already use, with access you can switch off yourself at any time. Nothing is copied to a new system unless you agree to it." },
       { q: "What does it cost?", a: "Each automation is quoted before we start. No hourly meter." },
       { q: "What if it makes a mistake?", a: "Anything a customer sees starts as a draft. Internal summaries show where each answer came from." },
     ],
