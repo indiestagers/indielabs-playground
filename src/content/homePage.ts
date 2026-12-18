@@ -5,13 +5,14 @@
 export const LANDING = {
   title: "Work keeps coming in.",
   accent: "Even when you're under a sink.",
-  /** One particle word per service. `word` must stay short: it is drawn huge. */
+  /** Per service: a big particle word and a smaller particle phrase at its
+   *  lower right, read together as one line (Chief's words, 18 Dec). */
   words: [
-    { word: "VERA", tab: "Receptionist", href: "/ai-receptionist", name: "AI receptionist", line: "Picks up when you can't." },
-    { word: "TEXT", tab: "Text-back", href: "/crm", name: "Text-back and follow-up", line: "Every lead hears back in minutes." },
-    { word: "SITE", tab: "Website", href: "/websites", name: "Websites", line: "Built so people call." },
-    { word: "ADS", tab: "Google Ads", href: "/ads", name: "Google Ads", line: "Searches that turn into calls." },
-    { word: "7AM", tab: "Paperwork", href: "/automations", name: "Office paperwork", line: "One email with what needs you today." },
+    { word: "24X7", sub: "Customer service", tab: "Receptionist", href: "/ai-receptionist", name: "AI receptionist", line: "Picks up when you can't." },
+    { word: "Scale", sub: "Without stress", tab: "Text-back", href: "/crm", name: "Text-back and follow-up", line: "Every lead hears back in minutes." },
+    { word: "Confidence", sub: "Facing the world", tab: "Website", href: "/websites", name: "Websites", line: "Built so people call." },
+    { word: "Increase", sub: "Revenue stream", tab: "Google Ads", href: "/ads", name: "Google Ads", line: "Searches that turn into calls." },
+    { word: "Focus", sub: "On important tasks", tab: "Paperwork", href: "/automations", name: "Office paperwork", line: "One email with what needs you today." },
   ],
   about: "We're Indielabs, a small team in Kansas City. We set up and run the phone, follow-up, website and ads for local service businesses.",
   services: [

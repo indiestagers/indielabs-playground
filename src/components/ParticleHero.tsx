@@ -9,12 +9,14 @@ const WORDS = LANDING.words;
 /** How long each word holds before the next one forms. */
 const CYCLE_MS = 4200;
 
-type P = { x: number; y: number; vx: number; vy: number; tx: number | null; ty: number };
+/** `s`: dot size; the small phrase uses smaller, denser dots so it stays legible. */
+type P = { x: number; y: number; vx: number; vy: number; tx: number | null; ty: number; s: number };
 type Box = { x: number; y: number; w: number; h: number };
 
 /**
- * The landing stage: a full-screen field of particles that gathers into one
- * word per service (VERA, TEXT, SITE, ADS, 7AM) and cycles. The cursor pushes
+ * The landing stage: a full-screen field of particles that gathers into a
+ * big word plus a smaller phrase at its lower right, one pair per service
+ * ("24X7 / Customer service", ...), and cycles. The cursor pushes
  * the particles; tapping the word, its caption or its tab opens that service.
  *
  * Plain 2D canvas, no library. Particle count scales with the screen and is
@@ -58,48 +60,12 @@ export function ParticleHero() {
     const inWord = (x: number, y: number) =>
       word.w > 0 && x >= word.x && x <= word.x + word.w && y >= word.y && y <= word.y + word.h;
 
-    /** Sample the word's pixels inside the stage box, thinned to fit the particle count. */
-    function targets(text: string, max: number) {
-      const sr = stage!.getBoundingClientRect();
-      const hr = section!.getBoundingClientRect();
-      const ox = sr.left - hr.left;
-      const oy = sr.top - hr.top;
-      const sw = Math.max(1, Math.floor(sr.width));
-      const sh = Math.max(1, Math.floor(sr.height));
-      const oc = document.createElement("canvas");
-      oc.width = sw;
-      oc.height = sh;
-      const c = oc.getContext("2d", { willReadFrequently: true });
-      if (!c) return [];
-      let fs = sh * 0.82;
-      c.font = `800 ${fs}px ${fam}`;
-      const w = c.measureText(text).width;
-      if (w > sw * 0.94) {
-        fs *= (sw * 0.94) / w;
-        c.font = `800 ${fs}px ${fam}`;
-      }
-      c.fillStyle = "#fff";
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      // Phones: the word sits low in its box, close to the caption and headline.
-      const cy = sw < 768 ? sh * 0.64 : sh / 2;
-      c.fillText(text, sw / 2, cy);
-      const m = c.measureText(text);
-      word = {
-        x: ox + sw / 2 - m.actualBoundingBoxLeft,
-        y: oy + cy - m.actualBoundingBoxAscent,
-        w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
-        h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent,
-      };
-      // The caption sits just under the word, wherever the word lands.
-      section!.style.setProperty("--cap-y", `${Math.round(word.y + word.h + 18)}px`);
+    /** Opaque pixels of one canvas, sampled every `gap` px, offset into the section. */
+    function sample(c: CanvasRenderingContext2D, sw: number, sh: number, gap: number, ox: number, oy: number) {
       const d = c.getImageData(0, 0, sw, sh).data;
-      let area = 0;
-      for (let i = 3; i < d.length; i += 16) if (d[i] > 128) area += 4;
-      const gap = Math.max(3, Math.ceil(Math.sqrt(area / (max * 0.85))));
       const pts: [number, number][] = [];
       for (let y = 0; y < sh; y += gap)
-        for (let x = 0; x < sw; x += gap) if (d[(y * sw + x) * 4 + 3] > 128) pts.push([ox + x, oy + y]);
+        for (let x = 0; x < sw; x += gap) if (d[(Math.floor(y) * sw + Math.floor(x)) * 4 + 3] > 128) pts.push([ox + x, oy + y]);
       for (let i = pts.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pts[i], pts[j]] = [pts[j], pts[i]];
@@ -107,14 +73,111 @@ export function ParticleHero() {
       return pts;
     }
 
+    /**
+     * Lay out the big word and its phrase in the stage box, then sample each.
+     * The phrase is sampled first, densely, at a size that stays readable on
+     * a phone; the big word gets the particles that are left.
+     */
+    function targets(text: string, sub: string, max: number) {
+      const sr = stage!.getBoundingClientRect();
+      const hr = section!.getBoundingClientRect();
+      const ox = sr.left - hr.left;
+      const oy = sr.top - hr.top;
+      const sw = Math.max(1, Math.floor(sr.width));
+      const sh = Math.max(1, Math.floor(sr.height));
+      const phone = sw < 768;
+      const mk = () => {
+        const oc = document.createElement("canvas");
+        oc.width = sw;
+        oc.height = sh;
+        return oc.getContext("2d", { willReadFrequently: true });
+      };
+      const cb = mk();
+      const cs = mk();
+      if (!cb || !cs) return [];
+      const big = (fs: number) => `800 ${fs}px ${fam}`;
+      const small = (fs: number) => `700 ${fs}px ${fam}`;
+
+      // Big word: as large as the box allows, leaving room for the phrase.
+      let fs = sh * 0.6;
+      cb.font = big(fs);
+      const bw = cb.measureText(text).width;
+      if (bw > sw * 0.92) fs *= (sw * 0.92) / bw;
+      // Phrase: about a quarter of the word, never below a legible floor.
+      const minSub = phone ? 21 : 26;
+      let ss = Math.max(minSub, fs * 0.24);
+      cs.font = small(ss);
+      if (cs.measureText(sub).width > sw * 0.92) {
+        ss *= (sw * 0.92) / cs.measureText(sub).width;
+        cs.font = small(ss);
+      }
+      cb.font = big(fs);
+      const mb = cb.measureText(text);
+      const ms = cs.measureText(sub);
+      const bL = mb.actualBoundingBoxLeft;
+      const bWid = bL + mb.actualBoundingBoxRight;
+      const bAsc = mb.actualBoundingBoxAscent;
+      const bH = bAsc + mb.actualBoundingBoxDescent;
+      const sWid = ms.actualBoundingBoxLeft + ms.actualBoundingBoxRight;
+      const sAsc = ms.actualBoundingBoxAscent;
+      const sH = sAsc + ms.actualBoundingBoxDescent;
+      const lead = Math.max(8, fs * 0.1);
+
+      // Phrase hangs under the word's right edge; if it is the wider of the
+      // two, the word slides right so the pair still ends flush.
+      const pairW = Math.max(bWid, sWid);
+      const pairH = bH + lead + sH;
+      const left = (sw - pairW) / 2;
+      const right = left + pairW;
+      // Phones: the pair sits low in its box, close to the caption and headline.
+      const top = Math.max(0, (phone ? sh * 0.62 : sh / 2) - pairH / 2);
+      const bx = right - bWid + bL;
+      const by = top + bAsc;
+      const sx = right - ms.actualBoundingBoxRight;
+      const sy = top + bH + lead + sAsc;
+
+      for (const [c, f, t, x, y] of [
+        [cb, big(fs), text, bx, by],
+        [cs, small(ss), sub, sx, sy],
+      ] as const) {
+        c.font = f;
+        c.fillStyle = "#fff";
+        c.textAlign = "left";
+        c.textBaseline = "alphabetic";
+        c.fillText(t, x, y);
+      }
+
+      word = { x: ox + left, y: oy + top, w: pairW, h: pairH };
+      // The caption sits just under the pair, wherever it lands.
+      section!.style.setProperty("--cap-y", `${Math.round(word.y + word.h + 18)}px`);
+
+      // Phrase: a fixed, fine pitch so its letters read; looser if it would
+      // take more than half the particles.
+      let sg = phone ? 2 : Math.max(2, Math.round(ss / 13));
+      let sp = sample(cs, sw, sh, sg, ox, oy);
+      while (sp.length > max * 0.5) {
+        sg += 0.5;
+        sp = sample(cs, sw, sh, sg, ox, oy);
+      }
+      const rest = max - sp.length;
+      const d = cb.getImageData(0, 0, sw, sh).data;
+      let area = 0;
+      for (let i = 3; i < d.length; i += 16) if (d[i] > 128) area += 4;
+      const bg = Math.max(3, Math.ceil(Math.sqrt(area / (rest * 0.85))));
+      const bp = sample(cb, sw, sh, bg, ox, oy);
+      const dot = Math.min(2.5, Math.max(1.4, sg * 0.8));
+      return [...bp.map(([x, y]) => [x, y, 2.5] as const), ...sp.map(([x, y]) => [x, y, dot] as const)];
+    }
+
     function form(i: number, burst: boolean) {
       if (!W) return;
       cur = i;
-      const pts = targets(WORDS[i].word, P.length);
+      const pts = targets(WORDS[i].word, WORDS[i].sub, P.length);
       P.forEach((p, k) => {
         if (k < pts.length) {
           p.tx = pts[k][0];
           p.ty = pts[k][1];
+          p.s = pts[k][2];
         } else p.tx = null;
         if (burst) {
           p.vx += (Math.random() - 0.5) * 9;
@@ -128,7 +191,7 @@ export function ParticleHero() {
       ctx!.fillStyle = "#34343d";
       for (const p of P) if (p.tx == null) ctx!.fillRect(p.x, p.y, 1.6, 1.6);
       ctx!.fillStyle = "#ffb020";
-      for (const p of P) if (p.tx != null) ctx!.fillRect(p.x - 1.2, p.y - 1.2, 2.5, 2.5);
+      for (const p of P) if (p.tx != null) ctx!.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
     }
 
     function snap() {
@@ -182,9 +245,9 @@ export function ParticleHero() {
       cv!.height = Math.round(H * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       // Phones: fewer, so the loop stays well inside a frame on a mid phone.
-      const N = Math.round(W < 768 ? Math.min(750, (W * H) / 300) : Math.min(1700, (W * H) / 210));
+      const N = Math.round(W < 768 ? Math.min(950, (W * H) / 300) : Math.min(2600, (W * H) / 150));
       while (P.length < N)
-        P.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: null, ty: 0 });
+        P.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: null, ty: 0, s: 2.5 });
       P.length = N;
       form(cur, false);
       if (!raf) snap();
