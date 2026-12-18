@@ -6,14 +6,14 @@
  * stops talking rather than at an arbitrary scroll depth.
  *
  * TIMED AGAINST THE REAL RENDERS (2026-08-05):
- *   Clip A  0.00 – 6.04s   call, hang-up, turn. SILENT (generated `sound off`).
- *   Clip B  6.04 – 12.06s  to camera, push-in. Speech starts ~1.4s in, i.e.
- *                          ~7.4s absolute — measured from the audio RMS, which
+ *   Clip A  0.00, 6.04s   call, hang-up, turn. SILENT (generated `sound off`).
+ *   Clip B  6.04, 12.06s  to camera, push-in. Speech starts ~1.4s in, i.e.
+ *                          ~7.4s absolute, measured from the audio RMS, which
  *                          sits at −62 dB until it jumps to −29 dB.
  *
  * Beats 0–1 land over clip A. Because that clip carries no audio there is no
  * lip-sync to contradict, so on-screen text there is free. Beats 2–3 are the
- * words she actually speaks and must match the VO exactly — type drifting
+ * words she actually speaks and must match the VO exactly, type drifting
  * against a visible speaking mouth is the most noticeable error available.
  */
 

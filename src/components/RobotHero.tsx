@@ -7,7 +7,7 @@ import Link from "next/link";
 /**
  * Hero: the robot introduces itself.
  *
- * AUTOPLAY — the constraint this whole component is shaped around:
+ * AUTOPLAY, the constraint this whole component is shaped around:
  * Chrome, Safari and Firefox all refuse to autoplay audio until the user has
  * interacted with the page. There is no flag or library that changes this.
  * So the robot always starts MUTED, and its opening line is carried by
@@ -25,7 +25,7 @@ import Link from "next/link";
 
 /** The robot's opening line, in reveal beats. Keep in sync with the VO. */
 const BEATS = [
-  { text: "Hi — I'm not a video.", tone: "lead" },
+  { text: "Hi, I'm not a video.", tone: "lead" },
   { text: "I'm a voice agent.", tone: "lead" },
   {
     text: "The world is still arguing about AI.",
@@ -116,7 +116,7 @@ export function RobotHero({ videoSrc, posterSrc }: Props) {
       {/* ---- Brand wordmark, occluded by the robot ---------------------- */}
       {/* The Pagani move: enormous name with the product sitting across its
           middle. Parked in the upper 42% so it never lands behind the copy
-          block — overlapping ghost type behind body text is the single
+          block, overlapping ghost type behind body text is the single
           fastest way to make this pattern look amateur. */}
       <div
         aria-hidden="true"
@@ -176,7 +176,7 @@ export function RobotHero({ videoSrc, posterSrc }: Props) {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="eyebrow mb-5"
             >
-              Indielabs — Voice AI
+              Indielabs, Voice AI
             </motion.p>
 
             <h1 className="flex flex-col gap-1.5">
@@ -287,7 +287,7 @@ function BeatLine({
 
 /**
  * Stand-in for the Higgsfield robot render. Concentric rings breathing around
- * a warm core — reads as "something is listening" rather than "asset missing".
+ * a warm core, reads as "something is listening" rather than "asset missing".
  * Delete once `videoSrc` is wired.
  */
 function VoiceOrbPlaceholder({ reduceMotion }: { reduceMotion: boolean }) {

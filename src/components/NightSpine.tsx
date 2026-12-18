@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * The "one night" spine — the device that makes the page read as one
+ * The "one night" spine, the device that makes the page read as one
  * continuous thing rather than seven stacked sections.
  *
  * Scroll position IS time. The page opens at 11:42pm with Vera finishing a
@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from "react";
  *      allowed to count up, because by the time you reach "41 calls last
  *      night" in the stats you watched it happen instead of being told.
  *
- * Written to a CSS variable rather than React state on purpose — scroll-rate
+ * Written to a CSS variable rather than React state on purpose, scroll-rate
  * setState would re-render the entire page tree on every frame. Only the
  * clock and counter (cheap, isolated) use state, and both are throttled to
  * rAF.
@@ -83,7 +83,7 @@ export function NightSpine() {
 
       setLabel(clockLabel(p));
       setCalls(Math.round(CALLS_TOTAL * p));
-      // Hold it back until past the hero — a clock over the opening line
+      // Hold it back until past the hero, a clock over the opening line
       // competes with her, and she only gets one first impression.
       // Only while the example call is on screen: after it, the counter
       // would float over unrelated sections.

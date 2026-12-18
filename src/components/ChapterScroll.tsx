@@ -6,12 +6,12 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
- * The pinned chapter sequence — the page's one big move.
+ * The pinned chapter sequence, the page's one big move.
  *
  * The section pins and scroll position scrubs through three chapters. Each
  * chapter's word is drawn TWICE at different depths with the subject layer
  * between them: a dim copy behind, and a copy in front clipped to its lower
- * portion. That sandwich is where all the depth comes from — there is no 3D
+ * portion. That sandwich is where all the depth comes from, there is no 3D
  * here, just two DOM layers and a clip-path. It is the single cheapest trick
  * in the reference sites and the one that reads as most expensive.
  *
@@ -21,7 +21,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * iOS NOTE: Safari will not reliably seek a <video> on scroll. Real sites
  * solve this with a pre-extracted frame sequence painted to canvas. Until
  * those frames exist we hold the poster still on touch devices rather than
- * shipping a half-broken scrub — a frozen frame reads as intentional, a
+ * shipping a half-broken scrub, a frozen frame reads as intentional, a
  * stuttering one reads as broken.
  */
 
@@ -68,7 +68,7 @@ export function ChapterScroll({ videoSrc, posterSrc }: Props) {
     const ctx = gsap.context(() => {
       const panels = gsap.utils.toArray<HTMLElement>("[data-chapter]");
       const video = videoRef.current;
-      // Touch devices can't scrub video reliably — see the note above.
+      // Touch devices can't scrub video reliably, see the note above.
       const canScrub =
         video && !window.matchMedia("(pointer: coarse)").matches;
 

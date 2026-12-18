@@ -2,7 +2,7 @@
 /**
  * Demo persona registry.
  *
- * SECURITY — read before changing:
+ * SECURITY, read before changing:
  * Each persona maps to its own Vapi assistant, configured server-side in the
  * Vapi dashboard. The browser sends ONLY an assistant id.
  *
@@ -11,7 +11,7 @@
  * attacker-editable, and that pattern turns the account into an uncapped
  * public LLM billed to us, speaking in our cloned voice.
  *
- * Assistant ids are not secrets — they are useless without the public key,
+ * Assistant ids are not secrets, they are useless without the public key,
  * and the public key is designed to be public. The protection that actually
  * matters is per-assistant `maxDurationSeconds` plus a hard account budget
  * cap in Vapi. See _research/RESEARCH.md §5.3.
@@ -23,7 +23,7 @@ export type Persona = {
   name: string;
   /** The business this agent belongs to, shown under the name. */
   role: string;
-  /** One line of what it does on the call — sets caller expectations. */
+  /** One line of what it does on the call, sets caller expectations. */
   blurb: string;
   /** Suggested opening lines for the visitor to try. */
   prompts: string[];
@@ -50,7 +50,7 @@ export const PERSONAS: Persona[] = [
       "Qualifies buyers and sellers, answers listing questions, and books the showing.",
     prompts: [
       "I saw a listing on Maple Street, is it still available?",
-      "I'm thinking about selling — what's my house worth?",
+      "I'm thinking about selling. What's my house worth?",
       "Can I see it this Saturday?",
     ],
     // "Talking Website - Realtor (Generic)"

@@ -7,7 +7,7 @@ import { SCRIPT_ENDS_AT } from "@/lib/heroScript";
 import { AVATAR } from "@/lib/avatar";
 
 /**
- * The persistent voice affordance — it rises from the bottom the moment Vera
+ * The persistent voice affordance, it rises from the bottom the moment Vera
  * finishes her line, then follows the visitor everywhere.
  *
  * It arrives as a ringing handset and then *opens*: the label slides out
@@ -17,7 +17,7 @@ import { AVATAR } from "@/lib/avatar";
  * on a slow cycle afterwards so the affordance stays alive without nagging.
  *
  * The trigger matters too. Tying it to scroll depth meant it could appear
- * while she was still mid-sentence — two things competing during the one
+ * while she was still mid-sentence, two things competing during the one
  * moment the page has to land. Now it waits for her to stop talking, so the
  * sequence reads as cause and effect: she tells you she isn't a person, then
  * a phone starts ringing. On any page but home there is no performance to
@@ -71,7 +71,7 @@ export function VoicePill({ waitForHero = false }: Props) {
     }
 
     // Reduced motion means the beats render immediately, so there is no
-    // performance to wait out — same path, zero delay. Going through the
+    // performance to wait out, same path, zero delay. Going through the
     // timer rather than setting state in the effect body keeps this off
     // React's cascading-render path.
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,7 +81,7 @@ export function VoicePill({ waitForHero = false }: Props) {
     );
 
     // If they scroll past the hero before she's done, they've opted out of the
-    // performance — give them the CTA rather than making them wait for it.
+    // performance, give them the CTA rather than making them wait for it.
     const onScroll = () => {
       if (window.scrollY > window.innerHeight * 0.6) {
         setVisible(true);
@@ -116,7 +116,7 @@ export function VoicePill({ waitForHero = false }: Props) {
         >
           <Link
             href="/ai-receptionist#studio"
-            aria-label={`Talk to ${AVATAR.name} — live voice agent in your browser`}
+            aria-label={`Talk to ${AVATAR.name} . Live voice agent in your browser`}
             className="group flex items-center gap-3.5 rounded-full border border-ink-700 bg-ink-900 py-3 pr-3 pl-3 transition-colors hover:border-ink-400 md:py-3.5"
           >
             <RingingHandset reduceMotion={Boolean(reduceMotion)} />
@@ -150,7 +150,7 @@ export function VoicePill({ waitForHero = false }: Props) {
 
 /**
  * A handset that rings: two arcs pulsing outward, and the icon itself
- * shaking on a slow cycle with a long rest between rings — the rhythm of an
+ * shaking on a slow cycle with a long rest between rings, the rhythm of an
  * actual phone rather than a continuous wobble, which reads as an ad.
  */
 function RingingHandset({ reduceMotion }: { reduceMotion: boolean }) {
