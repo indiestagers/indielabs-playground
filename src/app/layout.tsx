@@ -3,6 +3,7 @@ import { Archivo, Inter, Instrument_Serif, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TalkToMe } from "@/components/TalkToMe";
 
 // Display: wide technical grotesque for the oversized occluded words.
 const archivo = Archivo({
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <TalkToMe />
       </body>
     </html>
   );
