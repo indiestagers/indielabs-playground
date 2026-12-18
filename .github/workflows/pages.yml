@@ -1,0 +1,47 @@
+# Builds the static export and publishes it to GitHub Pages on every push to
+# playground-main: https://indiestagers.github.io/indielabs-playground/
+# The build ships no keys (build:pages blanks the Vapi key, voice calls are off),
+# and scripts/stage-pages.sh fails the job if the security scan finds anything.
+name: Publish playground
+
+on:
+  push:
+    branches: [playground-main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install ffmpeg (used to strip video metadata)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rsync
+      - run: npm ci
+      - name: Build, stage and scan
+        run: scripts/stage-pages.sh "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
