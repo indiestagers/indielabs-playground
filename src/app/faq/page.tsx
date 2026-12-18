@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DETAIL } from "@/content/serviceDetail";
 import { SERVICES } from "@/content/services";
+import { FaqIndex } from "@/components/FaqIndex";
 
 export const metadata: Metadata = {
   title: "Questions",
@@ -39,42 +40,41 @@ export default function FaqPage() {
           Questions, answered.
           <span className="hp-soft block">Short and plain.</span>
         </h1>
-        <nav aria-label="Jump to" className="faq-jump mt-10">
-          {GROUPS.map((g) => (
-            <a key={g.id} href={`#${g.id}`} className="lp-tab">
-              {g.title}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-16 grid gap-20 md:mt-24">
-          {GROUPS.map((g) => (
-            <section key={g.id} id={g.id} aria-labelledby={`${g.id}-t`} className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-              <div>
-                <h2 id={`${g.id}-t`} className="h-display text-3xl md:text-4xl">
+        <div className="faq-layout mt-12 md:mt-20">
+          <FaqIndex items={GROUPS.map((g) => ({ id: g.id, title: g.title }))} />
+          <div>
+            {GROUPS.map((g, i) => (
+              <section
+                key={g.id}
+                id={g.id}
+                aria-labelledby={`${g.id}-t`}
+                className={i ? "sec-rule mt-16 pt-16 md:mt-20 md:pt-20" : undefined}
+              >
+                <h2 id={`${g.id}-t`} className="h-display faq-group-t text-3xl md:text-4xl">
                   {g.title}
                 </h2>
+                <dl className="hp-faq mt-8">
+                  {g.faq.map((f) => (
+                    <div key={f.q} className="hp-qa">
+                      <dt>
+                        <h3>{f.q}</h3>
+                      </dt>
+                      <dd>
+                        <p>{f.a}</p>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
                 {g.href ? (
-                  <Link href={g.href} className="faq-more mt-4 inline-block">
+                  <Link href={g.href} className="faq-more mt-8 inline-block">
                     See how it works <span aria-hidden="true">→</span>
                   </Link>
                 ) : null}
-              </div>
-              <dl className="hp-faq">
-                {g.faq.map((f) => (
-                  <div key={f.q} className="hp-qa">
-                    <dt>
-                      <h3>{f.q}</h3>
-                    </dt>
-                    <dd>
-                      <p>{f.a}</p>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ))}
+              </section>
+            ))}
+          </div>
         </div>
-        <div className="mt-24 text-center">
+        <div className="sec-rule mt-24 pt-20 text-center">
           <h2 className="h-display mx-auto max-w-3xl text-3xl md:text-5xl">Still wondering about something?</h2>
           <Link href="/contact" className="pill pill-book mt-8">
             Book a 15-minute call

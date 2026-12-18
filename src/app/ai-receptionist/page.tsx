@@ -49,7 +49,7 @@ export default function AiReceptionistPage() {
         {CALLS_ON ? (
           <>
         {/* ---- CTA -------------------------------------------------- */}
-          <section className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">
+          <section className="sec-rule px-6 py-20 md:px-10 md:py-28">
             <div className="mx-auto max-w-3xl text-center">
               <Reveal>
                 <p className="eyebrow mb-8">
@@ -99,7 +99,7 @@ export default function AiReceptionistPage() {
           </section>
   
           {/* ---- Voice studio --------------------------------------- */}
-          <section id="studio" aria-labelledby="studio-title" className="relative z-10 border-t border-ink-800 bg-ink-950 pt-24 pb-28 md:pt-32">
+          <section id="studio" aria-labelledby="studio-title" className="relative z-10 sec-rule bg-ink-950 pt-24 pb-28 md:pt-32">
             <div className="mx-auto mb-16 max-w-5xl px-6 md:mb-20 md:px-10">
               <p className="eyebrow mb-6">Voice studio</p>
               <h2 id="studio-title" className="max-w-3xl font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.045em] text-ink-100 md:text-7xl">
@@ -119,7 +119,7 @@ export default function AiReceptionistPage() {
           </section>
           </>
         ) : (
-          <section className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">
+          <section className="sec-rule px-6 py-20 md:px-10 md:py-28">
             <div className="mx-auto max-w-5xl">
               <h2 className="h-display text-4xl md:text-6xl">
                 Hear her on your own number.

@@ -297,9 +297,10 @@ html {
   border-bottom: 1px solid transparent;
 }
 .site-header[data-scrolled] {
-  /* Solid, no backdrop blur: blurring the page under a fixed bar re-ran on
-     every scroll frame (worst in Safari). At 97% nothing reads through. */
-  background: color-mix(in srgb, var(--color-ink-950) 97%, transparent);
+  /* Fully solid, no backdrop blur: blurring the page under a fixed bar
+     re-ran on every scroll frame (worst in Safari), and at 97% the yellow
+     Book pill and tabs still showed through as they passed under it. */
+  background: var(--color-ink-950);
   border-bottom-color: var(--color-ink-800);
 }
 
@@ -613,7 +614,6 @@ html.menu-open body {
    one grid cell and crossfaded by scroll. */
 .shift {
   position: relative;
-  border-top: 1px solid var(--color-ink-800);
   --dawn: 0;
 }
 .shift-stage {
@@ -1225,7 +1225,6 @@ html.menu-open body {
    ============================================================ */
 .sig {
   position: relative;
-  border-top: 1px solid var(--color-ink-800);
   overflow: hidden;
 }
 .sig-grid {
@@ -1939,7 +1938,7 @@ html.menu-open .voice-pill { display: none; }
 .wo-torn .wo-top { margin-bottom: 6px; border-radius: 3px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3px), 94% 100%, 86% calc(100% - 4px), 77% 100%, 69% calc(100% - 2px), 58% 100%, 49% calc(100% - 5px), 41% 100%, 32% calc(100% - 2px), 24% 100%, 15% calc(100% - 4px), 7% 100%, 0 calc(100% - 3px)); }
 
 /* Dawn section */
-.booked { position: relative; padding: 4.5rem 0 5.5rem; border-top: 1px solid var(--color-ink-800); overflow: hidden; }
+.booked { position: relative; padding: 4.5rem 0 5.5rem; overflow: hidden; }
 .booked::before {
   content: "";
   position: absolute;
@@ -2741,8 +2740,33 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .faq-more { color: var(--color-ink-200); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--color-ink-600); transition: color 0.2s, text-decoration-color 0.2s; }
 .faq-more:hover { color: #fff; text-decoration-color: var(--color-signal-500); }
 .faq-more:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 3px; border-radius: 4px; }
-.faq-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 main section[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+
+/* ---- /faq: sticky index + groups ------------------------------------- */
+.faq-group-t { color: var(--color-signal-500); }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+.faq-index { min-width: 0; }
+.faq-index { position: sticky; top: var(--header-h); z-index: 20; margin-inline: -1.25rem; background: var(--color-ink-950); }
+.faq-index-list { position: relative; overflow-x: auto; scrollbar-width: none; padding: 0.75rem 1.25rem; }
+.faq-index-items { display: flex; flex-direction: row; gap: 0.25rem; }
+.faq-index-list::-webkit-scrollbar { display: none; }
+.faq-index-link { display: block; white-space: nowrap; padding: 0.5rem 0.75rem; font-size: 0.9375rem; color: var(--color-ink-300); transition: color 0.2s; }
+.faq-index-link:hover, .faq-index-link[aria-current] { color: var(--color-ink-100); }
+.faq-index-link:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 2px; border-radius: 6px; }
+.faq-index-mark { position: absolute; left: 0; bottom: 0.6rem; height: 2px; width: 0; border-radius: 2px; background: var(--color-signal-500); opacity: 0; }
+.faq-index-mark[data-ready] { opacity: 1; transition: transform 0.45s var(--ease-out-expo), width 0.45s var(--ease-out-expo), height 0.45s var(--ease-out-expo); }
+@media (max-width: 1023px) {
+  main .faq-layout section[id] { scroll-margin-top: calc(var(--header-h) + 5rem); }
+}
+@media (min-width: 1024px) {
+  .faq-layout { grid-template-columns: 13rem minmax(0, 1fr); gap: 5rem; align-items: start; }
+  .faq-index { top: calc(var(--header-h) + 2.5rem); margin: 0; background: none; }
+  .faq-index-list { overflow: visible; padding: 0 0 0 1.25rem; }
+  .faq-index-items { flex-direction: column; gap: 0.25rem; }
+  .faq-index-link { padding: 0.45rem 0; font-size: 1rem; white-space: normal; }
+  .faq-index-mark { top: 0; bottom: auto; width: 2px; height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-index-mark[data-ready] { transition: none; } }
 
 /* ---- Scroll cue: same on every pinned story -------------------------- */
 .scroll-cue {
@@ -2760,3 +2784,23 @@ main section[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 html:has(.scroll-cue[data-on]) .talk { opacity: 0; transform: translateY(1rem); pointer-events: none; }
 @keyframes cue-bob { 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue { display: none; } }
+
+/* Landing: Vera fills the empty top of the tall receptionist card. */
+.lp-svc-clip { display: none; }
+@media (min-width: 1200px) {
+  .lp-services li:first-child .lp-svc { position: relative; overflow: hidden; isolation: isolate; }
+  .lp-svc-clip { display: block; position: absolute; inset: 0 0 auto 0; height: 68%; z-index: -1; }
+  .lp-svc-clip video { width: 100%; height: 100%; object-fit: cover; object-position: 42% 22%; opacity: 0.85; }
+  .lp-svc-clip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 35%, var(--color-ink-900) 100%); transition: background 0.2s; }
+  .lp-services li:first-child .lp-svc:hover .lp-svc-clip::after { background: linear-gradient(to bottom, transparent 35%, var(--color-ink-800) 100%); }
+}
+
+/* ---- Between sections: a short, centred yellow rule (Chief, round 2b) --
+   One rule for the whole site: sections opt in with .sec-rule; the
+   signature stages and the night shift get it by class. */
+.sec-rule, .sig, .shift, .booked { position: relative; }
+.sec-rule::before, .sig::before, .shift::before, .booked::before {
+  content: ""; position: absolute; top: 0; left: 50%; z-index: 2;
+  width: 56px; height: 2px; translate: -50% -1px; border-radius: 2px;
+  background: var(--color-signal-500); pointer-events: none;
+}

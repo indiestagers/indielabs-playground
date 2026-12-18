@@ -4,7 +4,7 @@ import { CALLS_ON } from "@/lib/voiceDemo";
 /** Short on purpose: where we are, the questions page, and the one button. */
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 border-t border-ink-800 bg-ink-950">
+    <footer className="relative z-10 sec-rule bg-ink-950">
       <div className="page flex flex-col gap-8 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10 md:py-14">
         <div>
           <Link href="/" aria-label="Indielabs, home" className="inline-flex items-center gap-2.5">
@@ -19,7 +19,7 @@ export function SiteFooter() {
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <li>
               <Link href="/faq" className="footer-link">
-                Questions
+                More Questions?
               </Link>
             </li>
             {CALLS_ON ? (

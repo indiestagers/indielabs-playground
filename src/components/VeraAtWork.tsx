@@ -28,7 +28,7 @@ const CALL: { caller: string; vera: string; note: string }[] = [
 
 export function VeraAtWork() {
   return (
-    <section aria-labelledby="vera-work" className="relative z-10 border-t border-ink-800 bg-ink-950">
+    <section aria-labelledby="vera-work" className="relative z-10 sec-rule bg-ink-950">
       <div className="page grid gap-14 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <h2 id="vera-work" className="h-display text-4xl md:text-6xl">
