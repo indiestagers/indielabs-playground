@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CardClip } from "@/components/CardClip";
 import { ParticleHero } from "@/components/ParticleHero";
 import { Reveal } from "@/components/Reveal";
 import { LANDING } from "@/content/homePage";
@@ -18,7 +19,7 @@ export default function Home() {
     <main id="main" className="lp">
       <ParticleHero />
 
-      <section aria-labelledby="services-title" id="services" className="border-t border-ink-800">
+      <section aria-labelledby="services-title" id="services" className="sec-rule">
         <div className="page px-5 py-20 md:px-10 md:py-28">
           <p className="max-w-3xl text-xl text-ink-100 md:text-2xl md:leading-snug">{LANDING.about}</p>
           <h2 id="services-title" className="sr-only">
@@ -29,6 +30,7 @@ export default function Home() {
               <li key={s.href}>
                 <Reveal delay={0.04 * i}>
                   <Link href={s.href} className="lp-svc">
+                    {i === 0 ? <CardClip /> : null}
                     <span className="lp-svc-n" aria-hidden="true">
                       0{i + 1}
                     </span>
@@ -45,7 +47,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="steps-title" className="border-t border-ink-800">
+      <section aria-labelledby="steps-title" className="sec-rule">
         <div className="page px-5 py-20 md:px-10 md:py-28">
           <h2 id="steps-title" className="h-display text-4xl md:text-6xl">
             How it starts.
@@ -62,7 +64,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="closing-title" className="border-t border-ink-800" data-fab-avoid="">
+      <section aria-labelledby="closing-title" className="sec-rule" data-fab-avoid="">
         <div className="page px-5 py-20 text-center md:px-10 md:py-28">
           <h2 id="closing-title" className="h-display mx-auto max-w-4xl text-[clamp(2.25rem,6vw,4.5rem)]">
             {LANDING.closing}
