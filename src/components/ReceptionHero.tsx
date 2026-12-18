@@ -2,7 +2,7 @@
 
 import { afterIdle } from "@/lib/afterIdle";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { AVATAR } from "@/lib/avatar";
@@ -13,20 +13,20 @@ import { CALLS_ON } from "@/lib/voiceDemo";
 /**
  * Hero: the receptionist finishes a call, hangs up, and turns to camera.
  *
- * TWO CLIPS, NOT ONE — this is a production constraint, not a preference.
+ * TWO CLIPS, NOT ONE, this is a production constraint, not a preference.
  * Generating "handles call → hangs up → turns → delivers a lip-synced
  * monologue" as a single take asks an AI video model to do its two hardest
  * things at once (sustained identity across a large motion, and accurate
  * lip-sync). Splitting it is how this would be shot for real:
  *
- *   Clip A — the call, the hang-up, the turn. Pure motion, no lip-sync
+ *   Clip A, the call, the hang-up, the turn. Pure motion, no lip-sync
  *            needed; the handset covers her jaw for most of it.
- *   Clip B — locked off, facing camera, delivering the line. Lip-synced.
+ *   Clip B, locked off, facing camera, delivering the line. Lip-synced.
  *
  * A plays once, then cross-fades into B, which loops. The cut lands on the
  * turn, which is also the moment the page earns attention.
  *
- * AUTOPLAY — Chrome, Safari and Firefox all refuse to autoplay audio until
+ * AUTOPLAY, Chrome, Safari and Firefox all refuse to autoplay audio until
  * the user interacts. No flag changes this. So both clips start MUTED and the
  * line is carried by on-screen kinetic type, which also gives us real text for
  * SEO and screen readers. Audio is opt-in via the speaker control or the first
@@ -41,9 +41,9 @@ import { CALLS_ON } from "@/lib/voiceDemo";
 type Phase = "call" | "toCamera";
 
 type Props = {
-  /** Clip A — the call, hang-up, and turn. */
+  /** Clip A, the call, hang-up, and turn. */
   callClipSrc?: string;
-  /** Clip B — locked off, facing camera, lip-synced. Loops. */
+  /** Clip B, locked off, facing camera, lip-synced. Loops. */
   toCameraClipSrc?: string;
   /** Clip B loops instead of holding its last frame (a robot idle loop). */
   toCameraLoops?: boolean;
@@ -56,7 +56,7 @@ type Props = {
   /**
    * Whether the clips carry an audio track. The current renders are silent
    * (Veo Lite outputs no audio; the ElevenLabs VO gets muxed in later), and
-   * a "Hear her" button over a silent video is a broken promise — so the
+   * a "Hear her" button over a silent video is a broken promise, so the
    * toggle and the first-gesture unmute only exist when there is sound.
    */
   hasAudio?: boolean;
@@ -71,7 +71,11 @@ export function ReceptionHero({
   cropX = 0.52,
   hasAudio = true,
 }: Props) {
-  const reduceMotion = useReducedMotion();
+  // The server can't know the motion preference, so the first client render
+  // matches the server (animated) and only then switches; otherwise reduced
+  // motion caused a hydration mismatch.
+  const hydrated = useSyncExternalStore(noSub, () => true, () => false);
+  const reduceMotion = useReducedMotion() && hydrated;
   const callRef = useRef<HTMLVideoElement>(null);
   const cameraRef = useRef<HTMLVideoElement>(null);
   // Derived from props, not set from an effect: with no clip A there is no
@@ -81,7 +85,7 @@ export function ReceptionHero({
   const [muted, setMuted] = useState(true);
 
   const hasVideo = Boolean(callClipSrc || toCameraClipSrc);
-  /** The clip carrying audio at any moment — only one is ever audible. */
+  /** The clip carrying audio at any moment, only one is ever audible. */
   const activeRef = phase === "call" ? callRef : cameraRef;
 
   // t0: the moment the performance starts. The beats are timed against the
@@ -181,7 +185,7 @@ export function ReceptionHero({
 
   return (
     /* Sticky, z-0: the hero holds the viewport while <main> (z-10) scrolls over
-        it. This is what makes the scene continuous — the frame physically never
+        it. This is what makes the scene continuous, the frame physically never
         moves, so it cannot duplicate at the section seam. */
     <section
       className="rh-hero sticky top-0 z-0 min-h-[100svh] w-full overflow-hidden bg-ink-950"
@@ -229,7 +233,7 @@ export function ReceptionHero({
           </>
         ) : posterSrc ? (
           // Still only, no clips yet. A very slow scale gives the frame a
-          // breath of life without pretending to be video — a dead-still
+          // breath of life without pretending to be video, a dead-still
           // hero reads as a broken player.
           <motion.img
             src={posterSrc}
@@ -245,13 +249,13 @@ export function ReceptionHero({
         )}
       </div>
 
-      {/* Vignette — keeps the corners black whatever the render does. */}
+      {/* Vignette, keeps the corners black whatever the render does. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,5,6,0.85)_100%)]"
       />
 
-      {/* Bottom scrim — guarantees the copy sits on darkness. */}
+      {/* Bottom scrim, guarantees the copy sits on darkness. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[70%] bg-gradient-to-t from-ink-950 via-ink-950/90 to-transparent md:h-[58%]"
@@ -272,7 +276,7 @@ export function ReceptionHero({
               {/* One line on phones (the full title wrapped over her chest).
                   The AI disclosure stays in both. */}
               <span className="md:hidden">{AVATAR.name} · AI assistant</span>
-              <span className="hidden md:inline">{AVATAR.name} — {AVATAR.title}</span>
+              <span className="hidden md:inline">{AVATAR.name}, {AVATAR.title}</span>
             </motion.p>
 
             <h1 className="flex flex-col gap-1.5">
@@ -288,7 +292,7 @@ export function ReceptionHero({
               ))}
             </h1>
 
-            {/* Deliberately early — the monologue runs to ~10s and must never
+            {/* Deliberately early, the monologue runs to ~10s and must never
                 be a gate on acting. */}
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -301,12 +305,12 @@ export function ReceptionHero({
                   Talk to {AVATAR.name}
                 </Link>
               ) : (
-                <Link href="/contact" className="pill pill-solid">
+                <Link href="/contact" className="pill pill-book">
                   Book a call
                 </Link>
               )}
-              <Link href="#plan" className="pill pill-ghost">
-                See the price
+              <Link href="#how-ai-receptionist" className="pill pill-ghost">
+                How it works
               </Link>
             </motion.div>
           </div>
@@ -367,7 +371,7 @@ function ClipLayer({
   // A clip plays only while it is the visible one.
   //
   // Both clips used to carry `autoPlay`, which meant clip B ran invisibly from
-  // mount and was ~6s deep — i.e. her line already finished — by the time the
+  // mount and was ~6s deep, i.e. her line already finished, by the time the
   // cut revealed it. It happened to look right only because B's 6.02s loop
   // wrapped near A's 6.04s end; that is coincidence, and it drifts. Now B is
   // rewound to 0 and started at the cut, so the reveal always plays from its
@@ -411,7 +415,7 @@ function ClipLayer({
 
     // Browsers reject or suspend play() in a backgrounded tab. Without this
     // retry, a visitor who tabs away during the intro and comes back finds
-    // the hero frozen on a still frame — and the frame it freezes on is the
+    // the hero frozen on a still frame, and the frame it freezes on is the
     // reveal, the one moment the page cannot afford to lose.
     const onVisible = () => {
       if (document.visibilityState === "visible" && el.paused) start();
@@ -468,7 +472,8 @@ function BeatLine({
     <span className={`block ${cls}`}>
       {words.map((word, i) => (
         <motion.span
-          key={`${word}-${i}`}
+          // Remount once reduced motion is known, so the words show at once.
+          key={`${word}-${i}-${reduceMotion ? 1 : 0}`}
           initial={reduceMotion ? false : { opacity: 0, y: "0.4em" }}
           animate={{ opacity: 1, y: 0 }}
           transition={{
@@ -492,10 +497,12 @@ function BeatLine({
  * ringing. Reads as "somewhere a phone is being answered" rather than
  * "asset missing". Delete once both clips are wired.
  */
+const noSub = () => () => {};
+
 function DeskPlaceholder({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-      {/* Lamp pool, high and slightly off-center — where her desk will be. */}
+      {/* Lamp pool, high and slightly off-center, where her desk will be. */}
       <motion.div
         className="absolute left-1/2 top-[38%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 hidden rounded-full"
         animate={reduceMotion ? undefined : { opacity: [0.75, 1, 0.75] }}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PERSONAS, type Persona } from "@/lib/personas";
 import { AVATAR } from "@/lib/avatar";
@@ -12,16 +12,21 @@ import { CALLS_ON, DEMO_ENDED_LINE, DEMO_LIMIT_NOTE, DEMO_SOON_NOTE } from "@/li
  * The voice studio: pick a business, talk to its agent.
  *
  * One assistant per persona, selected by id. The browser never sees or sends
- * a system prompt — see the note at the top of lib/personas.ts for why that
+ * a system prompt, see the note at the top of lib/personas.ts for why that
  * matters more than it looks like it does.
  */
 
 // With the demo off, no key is read (and the export ships none).
 const PUBLIC_KEY = CALLS_ON ? process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY : undefined;
 
+const noSub = () => () => {};
+
 export function VoiceStudio() {
   const [active, setActive] = useState<Persona>(PERSONAS[0]);
-  const reduceMotion = useReducedMotion();
+  // Match the server on the first render (it can't know the preference),
+  // then switch: avoids a hydration mismatch under reduced motion.
+  const hydrated = useSyncExternalStore(noSub, () => true, () => false);
+  const reduceMotion = useReducedMotion() && hydrated;
   const { state, agentSpeaking, volume, transcript, error, ended, start, stop } =
     useVapiCall(PUBLIC_KEY);
 
@@ -48,7 +53,7 @@ export function VoiceStudio() {
       : state === "active"
         ? agentSpeaking
           ? `${AVATAR.name} is speaking`
-          : "Listening — go ahead"
+          : "Listening. Go ahead."
         : (error ?? (ended ? DEMO_ENDED_LINE : `Talk to ${AVATAR.name}`));
 
   return (
@@ -95,7 +100,7 @@ export function VoiceStudio() {
       <div className="mt-14 grid gap-14 md:grid-cols-[1fr_auto] md:items-center md:gap-20">
         <div>
           {/* Keyed remount, deliberately NOT wrapped in AnimatePresence.
-              `mode="wait"` stalls here — the exiting node keeps the DOM and
+              `mode="wait"` stalls here, the exiting node keeps the DOM and
               the incoming persona never mounts. It also costs ~350ms of dead
               air before the new content appears, which is exactly wrong for
               a picker where the whole point is that it responds instantly. */}
@@ -106,7 +111,7 @@ export function VoiceStudio() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Framed as "Vera as X", never "X" — she is the same person
+              {/* Framed as "Vera as X", never "X", she is the same person
                   you met on the landing page, doing a different job. The
                   product being sold is one voice that adapts, so the UI must
                   not present five unrelated agents. */}
@@ -159,7 +164,7 @@ export function VoiceStudio() {
             {status}
           </p>
           {ended && !error ? (
-            <Link href="/contact" className="pill pill-ghost">
+            <Link href="/contact" className="pill pill-book">
               Book a call
             </Link>
           ) : null}
@@ -182,7 +187,7 @@ export function VoiceStudio() {
               </span>
             </div>
             <p className="text-center text-sm text-ink-300">{DEMO_SOON_NOTE}</p>
-            <Link href="/contact" className="pill pill-ghost">
+            <Link href="/contact" className="pill pill-book">
               Book a call to hear {AVATAR.name}
             </Link>
           </div>
