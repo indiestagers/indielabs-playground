@@ -5,6 +5,7 @@ import { afterIdle } from "@/lib/afterIdle";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
+import { ScrollCue } from "@/components/ScrollCue";
 import { AVATAR } from "@/lib/avatar";
 import { BEATS, FALLBACK_CUT_AT_MS, WORD_STAGGER } from "@/lib/heroScript";
 import { PORTRAIT_QUERY } from "@/lib/veraMedia";
@@ -192,7 +193,8 @@ export function ReceptionHero({
       style={{ ["--rh-x" as string]: `${Math.round(cropX * 100)}%` }}
     >
       {/* ---- Her ---------------------------------------------------- */}
-      <div className="absolute inset-0">
+      {/* data-hero-media: CallStory scales and slides this toward the call. */}
+      <div data-hero-media className="absolute inset-0 will-change-transform">
         {hasVideo ? (
           <>
             {/* The LCP image: clip A's first frame, art-directed for
@@ -264,7 +266,7 @@ export function ReceptionHero({
       {/* Nav: the shared SiteHeader (fixed, transparent at the top) sits over the hero. */}
 
       {/* ---- Her line, as kinetic type ------------------------------ */}
-      <div data-hero-copy className="absolute inset-x-0 bottom-0 z-30 px-6 pb-16 md:px-10 md:pb-20">
+      <div data-hero-copy className="absolute inset-x-0 bottom-0 z-30 px-6 pb-16 md:px-10 md:pb-28">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <motion.p
@@ -286,8 +288,8 @@ export function ReceptionHero({
                   key={`${beat.text}-${t0 ? 1 : 0}`}
                   text={beat.text}
                   tone={beat.tone}
-                  delay={t0 ? beat.at : 3600}
-                  reduceMotion={Boolean(reduceMotion)}
+                  delay={beat.at}
+                  go={t0}
                 />
               ))}
             </h1>
@@ -333,16 +335,10 @@ export function ReceptionHero({
               </button>
             ) : null}
 
-            <span className="eyebrow hidden md:block">Scroll</span>
-            <motion.span
-              aria-hidden="true"
-              animate={reduceMotion ? undefined : { y: [0, 7, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              className="block h-8 w-px bg-gradient-to-b from-ink-500 to-transparent"
-            />
           </motion.div>
         </div>
       </div>
+      <ScrollCue sticky />
     </section>
   );
 }
@@ -448,12 +444,13 @@ function BeatLine({
   text,
   tone,
   delay,
-  reduceMotion,
+  go,
 }: {
   text: string;
   tone: "overheard" | "lead" | "muted" | "accent";
   delay: number;
-  reduceMotion: boolean;
+  /** The performance has started: run the reveal. */
+  go: boolean;
 }) {
   const cls =
     tone === "accent"
@@ -469,23 +466,20 @@ function BeatLine({
   const words = text.split(" ");
 
   return (
-    <span className={`block ${cls}`}>
+    // CSS keyframes, not JS: the reveal always runs to its end state, even if
+    // the tab was in the background or hydration bailed out (a JS-driven
+    // fade could stall mid-line, leaving a half-drawn word). Reduced motion:
+    // globals.css shows the words at once.
+    <span className={`block ${cls}${go ? " rh-go" : ""}`}>
       {words.map((word, i) => (
-        <motion.span
-          // Remount once reduced motion is known, so the words show at once.
-          key={`${word}-${i}-${reduceMotion ? 1 : 0}`}
-          initial={reduceMotion ? false : { opacity: 0, y: "0.4em" }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            delay: delay + i * WORD_STAGGER,
-            duration: 0.5,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="inline-block whitespace-pre"
+        <span
+          key={`${word}-${i}`}
+          className="rh-word"
+          style={{ animationDelay: `${(delay + i * WORD_STAGGER).toFixed(3)}s` }}
         >
           {word}
           {i < words.length - 1 ? " " : ""}
-        </motion.span>
+        </span>
       ))}
     </span>
   );

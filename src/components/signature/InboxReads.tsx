@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useScrubStage } from "@/lib/useScrubStage";
+import { ScrollCue } from "@/components/ScrollCue";
 
 /**
  * /automations signature: "the inbox that reads itself". A pile of overnight
@@ -192,6 +193,7 @@ export function InboxReads() {
           </div>
         </div>
       </div>
+      <ScrollCue />
     </section>
   );
 }

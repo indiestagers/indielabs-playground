@@ -5,8 +5,8 @@ import { ReceptionHero } from "@/components/ReceptionHero";
 import { VERA } from "@/lib/veraMedia";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CallStory } from "@/components/CallStory";
-import { PainAndSteps, ServiceFaq, ServiceIncludes } from "@/components/ServiceDetail";
-import { serviceBySlug } from "@/content/services";
+import { PainAndSteps } from "@/components/ServiceDetail";
+import { VeraAtWork } from "@/components/VeraAtWork";
 import { NightSpine } from "@/components/NightSpine";
 import { Reveal } from "@/components/Reveal";
 import { CALLS_ON } from "@/lib/voiceDemo";
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
 /** AI receptionist: Vera's hero, one call story, how she works, the studio, questions. */
 
 
-const service = serviceBySlug("ai-receptionist");
 
 export default function AiReceptionistPage() {
   return (
@@ -133,9 +132,7 @@ export default function AiReceptionistPage() {
           </section>
         )}
 
-        <ServiceIncludes service={service} />
-
-        <ServiceFaq slug="ai-receptionist" />
+        <VeraAtWork />
       </main>
     </>
   );

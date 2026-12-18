@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useScrubStage } from "@/lib/useScrubStage";
+import { ScrollCue } from "@/components/ScrollCue";
 
 /**
  * /ads signature: "auction to ring". One search, followed all the way to a
@@ -156,6 +157,7 @@ export function AdAuction() {
           </div>
         </div>
       </div>
+      <ScrollCue />
     </section>
   );
 }

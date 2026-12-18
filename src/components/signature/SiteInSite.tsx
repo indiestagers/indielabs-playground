@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useScrubStage } from "@/lib/useScrubStage";
+import { ScrollCue } from "@/components/ScrollCue";
 import { srcSetBase, withBase } from "@/lib/withBase";
 
 /**
@@ -137,6 +138,7 @@ export function SiteInSite() {
           </div>
         </div>
       </div>
+      <ScrollCue />
     </section>
   );
 }

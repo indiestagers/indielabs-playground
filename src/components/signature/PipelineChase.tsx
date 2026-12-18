@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useScrubStage } from "@/lib/useScrubStage";
+import { ScrollCue } from "@/components/ScrollCue";
 
 /**
  * /crm signature: "the pipeline that chases itself". Five leads from five
@@ -129,6 +130,7 @@ export function PipelineChase() {
           </ul>
         </div>
       </div>
+      <ScrollCue />
     </section>
   );
 }

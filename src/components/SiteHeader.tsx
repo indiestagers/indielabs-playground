@@ -81,8 +81,9 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const isCurrent = (href: string) =>
-    !href.includes("#") && pathname === href;
+  // The Pages export uses trailing slashes ("/crm/"); dev does not.
+  const here = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  const isCurrent = (href: string) => !href.includes("#") && here === href;
 
   return (
     <>
@@ -158,7 +159,7 @@ export function SiteHeader() {
         <nav aria-label="Menu" className="flex h-full flex-col justify-between px-5 pt-[calc(var(--header-h)+2rem)] pb-10">
           <ul className="flex flex-col">
             {LINKS.map((l, i) => (
-              <li key={l.href} className="border-b border-ink-800">
+              <li key={l.href}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
@@ -167,7 +168,8 @@ export function SiteHeader() {
                   style={{ ["--i" as string]: i }}
                 >
                   <span className="eyebrow w-8">{String(i + 1).padStart(2, "0")}</span>
-                  {l.label}
+                  {/* Non-breaking hyphens: "follow-up" never splits across lines. */}
+                  <span className="menu-label"><span>{l.label.replace(/-/g, "\u2011")}</span></span>
                 </Link>
               </li>
             ))}

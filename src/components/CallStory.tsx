@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WorkOrder } from "@/components/WorkOrder";
+import { ScrollCue } from "@/components/ScrollCue";
 
 // On the receptionist page the cards hand off to everything else we build.
 
@@ -41,6 +42,41 @@ const LINES: { who: "caller" | "vera"; text: string }[] = [
   { who: "vera", text: "Booked for 10 at 412 Maple. You'll get a text to confirm." },
 ];
 
+/** Where she sits in the 16:9 clip (fractions of its width), measured. */
+const VERA_X = 0.405;
+const VERA_HALF_W = 0.185;
+/** Where the call sits beside her rather than over her; same as globals.css. */
+const SIDE_BY_SIDE = "(min-width: 1024px), (min-width: 768px) and (min-aspect-ratio: 5/4)";
+/** How much bigger she gets while the call plays. */
+const VERA_SCALE = 1.15;
+
+/**
+ * Slide and scale the sticky hero so Vera faces the call: as close to the
+ * transcript column as she can get without touching it (a 32px gap), never
+ * past the middle of the screen. Stacked layout (phones, tall tablets): scale only.
+ */
+function veraShift(media: HTMLElement | null, col: HTMLElement | null) {
+  if (!media || !col || !window.matchMedia(SIDE_BY_SIDE).matches) return { x: 0, scale: 1.08 };
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const heroX =
+    parseFloat(getComputedStyle(media.closest(".rh-hero") ?? media).getPropertyValue("--hero-x")) / 100 || 0.52;
+  // object-fit: cover geometry of the 16:9 clip in this viewport.
+  const w = Math.max(vw, (vh * 16) / 9);
+  const off = (w - vw) * heroX;
+  const now = VERA_X * w - off;
+  const half = VERA_HALF_W * w * VERA_SCALE;
+  const colLeft = col.getBoundingClientRect().left;
+  const target = Math.min(vw * 0.5, colLeft - 32 - half);
+  // Scale is about the screen centre: where her centre lands before the slide.
+  const scaled = vw / 2 + (now - vw / 2) * VERA_SCALE;
+  // The scaled frame only overhangs the screen by (scale - 1) / 2 a side:
+  // slide right no further, or the clip's left edge shows. Sliding left may
+  // go further: the right edge lands under the call's near-black scrim.
+  const room = ((VERA_SCALE - 1) / 2) * vw;
+  return { x: Math.round(Math.max(-(room + 0.3 * vw), Math.min(room, target - scaled))), scale: VERA_SCALE };
+}
+
 /** Tonight's tally. These are also the server-rendered (final) values. */
 const TALLY = { answered: 11, booked: 3, missed: 0 };
 
@@ -76,6 +112,8 @@ export function CallStory() {
       const nums = gsap.utils.toArray<HTMLElement>("[data-n]", root);
       // Lives in the hero, outside this context's scope: element refs.
       const heroCopy = document.querySelectorAll("[data-hero-copy]");
+      const media = document.querySelector<HTMLElement>("[data-hero-media]");
+      const col = q(".cs-col");
 
       gsap.set([label, chip, ...lines, ticket, accent, notif, tally], { autoAlpha: 0 });
       gsap.set([chip, ...lines], { y: 14 });
@@ -121,11 +159,23 @@ export function CallStory() {
           pin: true,
           scrub: 0.3,
           anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onToggle: (self) => root.toggleAttribute("data-pinned", self.isActive),
         },
       });
 
       // ---- Beat 1: the call ----------------------------------------------
       tl.to(heroCopy, { autoAlpha: 0, duration: 0.03 }, 0)
+        .to(
+          media,
+          {
+            x: () => veraShift(media, col).x,
+            scale: () => veraShift(media, col).scale,
+            ease: "power2.inOut",
+            duration: 0.06,
+          },
+          0,
+        )
         .to(dim, { autoAlpha: 0.3, duration: 0.04 }, 0)
         .to(scrim, { autoAlpha: 1, duration: 0.04 }, 0)
         .to([label, chip], { autoAlpha: 1, y: 0, duration: 0.03, stagger: 0.01 }, 0.02);
@@ -164,6 +214,7 @@ export function CallStory() {
 
     return () => {
       alive = false;
+      root.removeAttribute("data-pinned");
       window.removeEventListener("load", refresh);
       ctx.revert();
     };
@@ -254,8 +305,8 @@ export function CallStory() {
             </div>
           </div>
         </div>
+        <ScrollCue />
       </div>
-
     </section>
   );
 }

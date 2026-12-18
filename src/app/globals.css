@@ -314,8 +314,11 @@ html {
 .nav-link:hover {
   color: #fff;
 }
-.nav-link[aria-current="page"] {
-  color: var(--color-signal-500);
+.nav-link[aria-current="page"],
+.nav-link[aria-current="page"]:hover {
+  background: var(--color-signal-500);
+  color: var(--color-ink-950);
+  font-weight: 600;
 }
 
 .menu-button {
@@ -352,7 +355,7 @@ html {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  padding: 1.1rem 0;
+  padding: 0.8rem 0;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 8vw, 2.75rem);
   font-weight: 800;
@@ -361,8 +364,15 @@ html {
   animation: menu-in 0.5s var(--ease-out-expo) both;
   animation-delay: calc(var(--i) * 40ms);
 }
-.menu-link[aria-current="page"] {
-  color: var(--color-signal-500);
+.menu-link .menu-label { line-height: 1.3; }
+.menu-link[aria-current="page"] .menu-label { margin-left: -0.6rem; }
+.menu-link[aria-current="page"] .menu-label > span {
+  padding: 0.05em 0.6rem 0.12em;
+  border-radius: 999px;
+  background: var(--color-signal-500);
+  color: var(--color-ink-950);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 @keyframes menu-in {
   from { opacity: 0; transform: translateY(10px); }
@@ -1227,13 +1237,19 @@ html.menu-open body {
   .sig-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
 }
 .sig-caps { display: grid; gap: 2rem; }
-.sig-cap { display: grid; gap: 0.6rem; }
+.sig-cap { display: grid; gap: 0.6rem; align-content: start; }
+/* The step word: what the visitor follows through the example. */
 .sig-cap-k {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-signal-500);
+  justify-self: start;
+  padding: 0.3rem 0.75rem 0.35rem;
+  border-radius: 999px;
+  background: var(--color-signal-500);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--color-ink-950);
 }
 .sig-cap-t {
   font-family: var(--font-accent);
@@ -1942,13 +1958,12 @@ html.menu-open .voice-pill { display: none; }
 .shift .wo-live { max-width: 380px; }
 
 /* ---- Service template: steps + FAQ ------------------------------------ */
-.steps { display: grid; gap: 0; border-top: 1px solid var(--color-ink-800); }
-.step { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px dashed var(--color-ink-700); }
-.step-n { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--color-signal-500); padding-top: 0.3rem; }
+.steps { display: grid; gap: 2.25rem; }
+.step { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding: 0; }
+.step-n { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -0.03em; color: var(--color-signal-500); }
 .step-t { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; color: var(--color-ink-100); }
 .step-d { margin-top: 0.4rem; color: var(--color-ink-400); max-width: 34rem; }
-.faq { border-top: 1px solid var(--color-ink-800); }
-.faq-item { border-bottom: 1px solid var(--color-ink-800); }
+.faq { display: grid; gap: 0.25rem; }
 .faq-item summary {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding: 1.35rem 0; cursor: pointer; list-style: none;
@@ -2066,8 +2081,6 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
    4. One amber pill per screen; every other button is ghost.
    5. No second hue. Stamps and ticket arrows are black ink on paper.
    ===================================================================== */
-.nav-link[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.menu-link[aria-current="page"] { color: #fff; }
 .footer-link:hover { color: #fff; }
 .stub-stat { color: #f5f5f7; }
 .stub-source:hover { color: #fff; }
@@ -2093,7 +2106,6 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .demo-pipe-lane i { background: var(--color-ink-100); box-shadow: none; }
 .demo-inbox i.is-keep { background: #ece5d6; }
 @keyframes keep { 0%, 30% { opacity: 0.5; } 50%, 85% { opacity: 1; } }
-.sig-cap-k { color: var(--color-ink-200); }
 .sig-auction .sig-backdrop, .sig-pipe .sig-backdrop, .sig-inbox .sig-backdrop { filter: grayscale(1); }
 .inb-src-row { border-color: color-mix(in srgb, var(--color-ink-200) calc(var(--hot) * 70%), var(--color-ink-800)); background: rgb(255 255 255 / calc(var(--hot) * 0.05)); }
 .inb-row { border-left-color: color-mix(in srgb, var(--color-ink-100) calc(var(--hot) * 100%), transparent); }
@@ -2115,7 +2127,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .shift-sr-link { color: #fff; }
 .wo-stamp { border-color: #1d1b17; color: #1d1b17; }
 .svc-ticket-arrow { color: #1d1b17; }
-.step-n, .faq-item summary::after { color: var(--color-ink-300); }
+.faq-item summary::after { color: var(--color-ink-300); }
 /* Pricing reads as a ticket stub: a perforated tear line with a notch
    bitten out of each edge, instead of a plain card rule. */
 .plan-card { --pad: clamp(1.5rem, 2.5vw, 2.25rem); }
@@ -2255,12 +2267,20 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .cs-chip { gap: 0.5rem; padding-inline: 0.7rem; font-size: 0.625rem; letter-spacing: 0; white-space: nowrap; }
   .cs-tally { font-size: 0.6875rem; letter-spacing: 0; }
 }
-@media (min-width: 768px) {
+/* Side by side only where she and the call both fit: keep in step with
+   SIDE_BY_SIDE in CallStory.tsx. */
+@media (min-width: 1024px), (min-width: 768px) and (min-aspect-ratio: 5/4) {
   .cs-scrim { background: linear-gradient(to left, rgb(5 5 6 / 0.94) 0%, rgb(5 5 6 / 0.8) 32%, transparent 62%); }
   .cs-story { align-items: center; justify-content: flex-end; padding: 0 max(2.5rem, 7vw) 0 0; }
   .cs-col { max-width: 25rem; }
   .cs-stack { align-items: center; }
   .cs-said { font-size: 1.1875rem; }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (min-aspect-ratio: 5/4) {
+  .cs-story { padding-right: 1.5rem; }
+  .cs-col { max-width: 20rem; }
+  .cs-said { font-size: 1.0625rem; }
+  .cs-chip { gap: 0.5rem; padding-inline: 0.7rem; font-size: 0.625rem; letter-spacing: 0; white-space: nowrap; }
 }
 /* Reduced motion: no pin. A static transcript plus the ticket, above the
    cards. (After the rules above so it wins.) */
@@ -2293,15 +2313,13 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .hp-card-main .hp-card-title { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .hp-card-main .hp-card-line { font-size: 1.125rem; max-width: 28ch; }
 .hp-card-main .hp-card-more { flex: 0; margin-top: 1rem; }
-.hp-more { display: grid; border-top: 1px solid var(--color-ink-800); }
-.hp-more li { border-bottom: 1px solid var(--color-ink-800); }
+.hp-more { display: grid; gap: 0.5rem; }
 .hp-more-link { display: grid; gap: 0.3rem; padding: 1.25rem 0.25rem; transition: color 0.2s; }
 .hp-more-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink-100); }
 .hp-more-title::after { content: " →"; color: var(--color-ink-400); }
 .hp-more-line { color: var(--color-ink-300); }
 .hp-more-link:hover .hp-more-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-ink-500); }
 .hp-more-link:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 2px; }
-.hp-plan-list { border-top: 1px solid var(--color-ink-800); }
 .hp-title, .hp-title > span, .hp-problems .h-display, .ec-title { text-wrap: balance; }
 .hp-problems { display: grid; gap: 0.5em; font-size: clamp(1.9rem, 5.2vw, 4.25rem); line-height: 1.05; }
 .hp-problems li { color: var(--color-ink-100); }
@@ -2324,8 +2342,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 
 .hp-steps { display: grid; gap: 2rem; counter-reset: s; }
 @media (min-width: 768px) { .hp-steps { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
-.hp-steps li { border-top: 1px solid var(--color-ink-700); padding-top: 1.25rem; }
-.hp-step-n { font-size: 0.9375rem; color: var(--color-ink-400); }
+.hp-step-n { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2.5rem; line-height: 1; letter-spacing: -0.04em; color: var(--color-signal-500); }
 .hp-step-title { margin-top: 0.75rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink-100); }
 
 /* Example call. Default = static: four labelled panels (no-JS, reduced
@@ -2400,7 +2417,6 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .hp-step-title { font-size: 1.875rem; }
   .hp-steps p { font-size: 1.1875rem; color: var(--color-ink-200); }
   .hp-steps p.hp-step-title { font-size: 1.875rem; color: var(--color-ink-100); }
-  .hp-step-n { font-size: 1.0625rem; color: var(--color-ink-300); }
   .hp-card-main .hp-card-line { font-size: 1.3125rem; color: var(--color-ink-200); }
   .hp-card-main { min-height: 22rem; padding: 2.5rem; }
   .hp-more-title { font-size: 1.5rem; }
@@ -2451,7 +2467,6 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .stub-source { color: var(--color-ink-300); text-decoration: underline; text-decoration-color: var(--color-ink-600); text-underline-offset: 3px; }
 .stub-problem { font-size: 1.0625rem; }
 .stub-fix-text { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.25; }
-.step-n { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
 .step-d { color: var(--color-ink-300); font-size: 1.0625rem; }
 .sig-panel-note, .auc-foot { font-family: var(--font-sans); font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--color-ink-300); }
 .footer-link { font-size: 0.9375rem; }
@@ -2462,7 +2477,6 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
   .hp-faq .hp-qa h3 { font-size: 1.375rem; }
   .hp-faq .hp-qa p { font-size: 1.1875rem; }
 }
-.sig-cap-k { font-family: var(--font-sans); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .sig-cap-t { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
 .inb-cite { font-size: 0.875rem; }
 .ec-note { font-size: 0.9375rem; }
@@ -2647,22 +2661,24 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 }
 
 .lp-services > li, .lp-services > li > * { height: 100%; }
-.lp-services { display: grid; gap: 1px; background: var(--color-ink-800); border: 1px solid var(--color-ink-800); border-radius: 20px; overflow: hidden; }
+.lp-services { display: grid; gap: 1rem; }
 .lp-svc {
   display: grid;
   gap: 0.5rem;
   height: 100%;
   padding: 1.75rem 1.5rem;
-  background: var(--color-ink-950);
-  transition: background-color 0.2s;
+  border-radius: 18px;
+  background: var(--color-ink-900);
+  transition: background-color 0.2s, transform 0.3s var(--ease-out-expo);
 }
-.lp-svc:hover { background: var(--color-ink-900); }
+.lp-svc:hover { background: var(--color-ink-800); transform: translateY(-2px); }
+.lp-svc:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 3px; }
 .lp-svc-n { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.75rem; color: var(--color-signal-500); }
 .lp-svc-t { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink-100); }
 .lp-svc-l { color: var(--color-ink-200); font-size: 1.0625rem; line-height: 1.55; }
 .lp-svc-more { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-ink-300); }
 .lp-svc:hover .lp-svc-more { color: var(--color-ink-100); }
-@media (min-width: 768px) { .lp-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-services li:first-child { grid-column: 1 / -1; } }
+@media (min-width: 768px) { .lp-services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } .lp-services li:first-child { grid-column: 1 / -1; } }
 @media (min-width: 1200px) { .lp-services { grid-template-columns: 1.25fr 1fr 1fr; } .lp-services li:first-child { grid-column: auto; grid-row: span 2; } .lp-services li:first-child .lp-svc { align-content: end; } .lp-services li:first-child .lp-svc-t { font-size: 2.25rem; } }
 
 /* ---- "Tired of reading? Talk to me." ------------------------------ */
@@ -2699,3 +2715,48 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .talk { transition: none; } }
 .menu-open .talk { display: none; }
+
+/* ---- Receptionist hero: her lines, word by word (CSS, always completes) -- */
+.rh-word { display: inline-block; white-space: pre; opacity: 0; transform: translateY(0.4em); }
+.rh-go .rh-word { animation: rh-word 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes rh-word { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rh-word { opacity: 1; transform: none; animation: none !important; }
+}
+
+/* ---- Vera at work ---------------------------------------------------- */
+.vaw-notes { max-width: 26rem; }
+.vaw-call { display: grid; gap: 3rem; align-content: start; }
+.vaw-line { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; }
+.vaw-who { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-400); }
+.vaw-vera { color: var(--color-signal-500); }
+.vaw-said { font-size: 1.1875rem; line-height: 1.5; color: var(--color-ink-100); }
+.vaw-note { margin: 0.9rem 0 0 5.5rem; font-family: var(--font-accent); font-style: italic; font-size: 1.25rem; color: var(--color-ink-300); }
+@media (max-width: 479px) {
+  .vaw-line { grid-template-columns: 1fr; gap: 0.25rem; }
+  .vaw-note { margin-left: 0; }
+}
+
+/* ---- FAQ links ------------------------------------------------------- */
+.faq-more { color: var(--color-ink-200); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--color-ink-600); transition: color 0.2s, text-decoration-color 0.2s; }
+.faq-more:hover { color: #fff; text-decoration-color: var(--color-signal-500); }
+.faq-more:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 3px; border-radius: 4px; }
+.faq-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+main section[id] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+
+/* ---- Scroll cue: same on every pinned story -------------------------- */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 1.5rem; z-index: 40;
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  translate: -50% 0; pointer-events: none;
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--color-ink-300);
+  transition: opacity 0.4s;
+}
+.scroll-cue svg { animation: cue-bob 2.2s ease-in-out infinite; }
+.scroll-cue { opacity: 0; }
+.scroll-cue[data-on] { opacity: 1; }
+/* The talk button would sit on top of it on phones: step aside meanwhile. */
+html:has(.scroll-cue[data-on]) .talk { opacity: 0; transform: translateY(1rem); pointer-events: none; }
+@keyframes cue-bob { 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue { display: none; } }
