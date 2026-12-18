@@ -24,7 +24,6 @@ export function ServicePage({
         <section className="relative">
           <div className="page grid gap-14 px-5 pt-[calc(var(--header-h)+5rem)] pb-20 md:px-10 md:pt-[calc(var(--header-h)+7rem)] md:pb-28 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
            <div>
-            <p className="eyebrow mb-6">{service.kicker}</p>
             <h1 className="h-display hp-title text-balance text-[clamp(2.5rem,5vw,4.5rem)]">
               {service.headline}
               <span className="hp-soft block">{service.accent}</span>

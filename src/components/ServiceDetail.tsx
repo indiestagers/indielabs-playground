@@ -39,9 +39,14 @@ export function ServiceFaq({ slug }: { slug: string }) {
   return (
     <section aria-labelledby={`faq-${slug}`} className="relative z-10 border-t border-ink-800 bg-ink-950">
       <div className="page grid gap-12 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.3fr]">
-        <h2 id={`faq-${slug}`} className="h-display text-4xl md:text-5xl">
-          {d.titles.faq}
-        </h2>
+        <div>
+          <h2 id={`faq-${slug}`} className="h-display text-4xl md:text-5xl">
+            {d.titles.faq}
+          </h2>
+          <Link href={`/faq#${slug}`} className="faq-more mt-6 inline-block">
+            More questions? Read the FAQ <span aria-hidden="true">→</span>
+          </Link>
+        </div>
         <dl className="hp-faq">
           {d.faq.map((f) => (
             <div key={f.q} className="hp-qa">
