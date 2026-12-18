@@ -5,7 +5,7 @@
    Layer 1 primitives -> Layer 2 semantic -> Layer 3 component.
    Direction: true black canvas, ONE accent (signal amber).
    The "live call" state is the same amber at higher intensity,
-   never a second hue — that discipline is what reads as premium.
+   never a second hue, that discipline is what reads as premium.
    ============================================================ */
 
 @theme {
@@ -58,7 +58,7 @@
    surface reads it, so the whole page shifts as one. Falls back to flat
    black when the script hasn't run or reduced-motion is set. */
 /* No `scroll-behavior: smooth` here: Lenis (SmoothScroll.tsx) owns scroll
-   smoothing, and the native smooth behaviour fights it — two systems tugging
+   smoothing, and the native smooth behaviour fights it, two systems tugging
    the same scroll position, which reads as judder and makes programmatic
    scrolls snap back. */
 html {
@@ -90,7 +90,7 @@ main > footer {
   color: #000;
 }
 
-/* Keyboard focus only — a visible ring on mouse-down would fight
+/* Keyboard focus only, a visible ring on mouse-down would fight
    the cinematic read on the hero's large targets. */
 :focus-visible {
   outline: 2px solid var(--color-signal-500);
@@ -167,12 +167,12 @@ main > footer {
    The renders are 16:9 and Vera sits right of centre, around x=0.62–0.80 of
    frame width. On a portrait phone `object-cover` keeps only ~26% of the
    source width, and centring that window crops her off the right edge
-   entirely — the hero becomes an empty desk and a lamp, which is the whole
+   entirely, the hero becomes an empty desk and a lamp, which is the whole
    concept gone on the majority of traffic. Shifting the crop origin toward
    her keeps her in frame; the shift relaxes as the viewport widens and the
    crop stops being severe. */
 /* v2 master: she sits near centre (x 41–60%), so a centred crop keeps her
-   in frame at every viewport — the old 76% right-bias was for the brunette
+   in frame at every viewport, the old 76% right-bias was for the brunette
    composition and would now push her off the left edge on phones. */
 .hero-clip, .hero-clip-video {
   object-position: var(--hero-x, 52%) center;
@@ -182,7 +182,7 @@ main > footer {
   .home-hero { --hero-x: 66%; }
 }
 
-/* Film grain. Reference sites all carry a subtle texture — without it,
+/* Film grain. Reference sites all carry a subtle texture, without it,
    large flat black areas band badly on cheap panels. */
 .grain::after {
   content: "";
@@ -218,7 +218,7 @@ main > footer {
   html {
     scroll-behavior: auto;
   }
-  /* No pin, no flight — so the note has nothing to do. Hidden here rather
+  /* No pin, no flight, so the note has nothing to do. Hidden here rather
      than by React state, which keeps SSR and client markup identical. The
      section also goes opaque (!important beats its inline transparent
      background) so the cards sit on a solid surface. */
@@ -514,7 +514,7 @@ html.menu-open body {
   .stub-perf::after { right: -10px; clip-path: inset(0 50% 0 0); }
 }
 
-/* ---- Plans -------------------------------------------------- */
+/* ---- Plan cards (no longer rendered) ------------------------- */
 /* Hand-over is the default. Checking "we run it" swaps every price block
    and explainer in the same section; no JavaScript involved. */
 .plans [data-mode="handover"] { display: none; }
@@ -2062,7 +2062,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
       logo dot, focus rings. Everything else is white type or paper.
    2. Only the lamp and the phone screen glow. No amber halos, glowing
       borders, orbs or gradient washes anywhere else.
-   3. Services and pricing are paper (stubs, perforation, stamps), not glass.
+   3. Services are paper (stubs, perforation, stamps), not glass.
    4. One amber pill per screen; every other button is ghost.
    5. No second hue. Stamps and ticket arrows are black ink on paper.
    ===================================================================== */
@@ -2537,7 +2537,7 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 .svc-phone-rows li span, .svc-phone-rows li span:nth-child(n) { height: auto; width: auto; background: none; border-radius: 0; }
 
 /* Loop 8: ad ring swaps to Booked (static view shows the end state);
-   brighter, larger pricing and FAQ text. */
+   brighter, larger FAQ text. */
 .auc-ring-t { display: inline-grid; }
 .auc-ring-t > span { grid-area: 1 / 1; }
 .auc-ring-t [data-ans] { opacity: 0; }
@@ -2559,3 +2559,143 @@ body:has(.voice-pill) footer { padding-bottom: 6rem; }
 /* Wide screens: let the intro run past the text column so the line doesn't
    wrap (the card column's top is empty space; the card is centered lower). */
 @media (min-width: 1280px) { .hp-intro { width: max-content; max-width: calc(100vw - 10rem); } }
+
+/* ---- Book a call: always the yellow button (Chief, 18 Dec) ------- */
+.pill-book {
+  background: var(--color-signal-500);
+  color: #050506;
+  font-weight: 600;
+}
+.pill-book:hover {
+  background: var(--color-signal-400);
+  color: #050506;
+}
+.pill-book:focus-visible {
+  outline: 2px solid var(--color-signal-300);
+  outline-offset: 3px;
+}
+
+/* ---- Landing: the particle stage -------------------------------- */
+.lp-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.lp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lp-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: calc(var(--header-h) + 1rem);
+  padding-bottom: 2rem;
+  pointer-events: none;
+}
+.lp-inner a, .lp-inner button { pointer-events: auto; }
+.lp-stage { flex: 1 1 auto; min-height: 0; }
+.lp-cap {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--cap-y, 50%);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100% - 2.5rem);
+  padding: 0.5rem 0.25rem;
+  font-size: 1rem;
+  color: var(--color-ink-100);
+  text-align: center;
+}
+/* Room for the caption under the word: the stage stops above it. */
+.lp-cap-slot { flex: none; height: 4rem; }
+.lp-cap:hover .lp-cap-t, .lp-cap:focus-visible .lp-cap-t { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-ink-500); }
+.lp-cap-n { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.12em; color: var(--color-signal-500); }
+.lp-foot { display: grid; gap: 1.5rem; align-items: end; }
+.lp-title { font-size: clamp(2rem, 4.2vw, 3.75rem); max-width: 16ch; }
+.lp-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.lp-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-ink-700);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink-900) 85%, transparent);
+  color: var(--color-ink-200);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lp-tab:hover { border-color: var(--color-ink-400); color: var(--color-ink-100); }
+.lp-tab[data-on] { border-color: var(--color-signal-500); color: var(--color-signal-400); }
+@media (min-width: 1024px) {
+  .lp-foot { grid-template-columns: 1fr auto; }
+  .lp-tabs { justify-content: flex-end; max-width: 42rem; }
+  .lp-cap { font-size: 1.125rem; }
+}
+@media (max-width: 767px) {
+  .lp-inner { padding-bottom: 1.25rem; }
+  .lp-cap { font-size: 0.9375rem; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .lp-cap-slot { height: 4.5rem; }
+  .lp-foot { gap: 1.25rem; }
+  .lp-tab { padding: 0 0.875rem; }
+}
+
+.lp-services > li, .lp-services > li > * { height: 100%; }
+.lp-services { display: grid; gap: 1px; background: var(--color-ink-800); border: 1px solid var(--color-ink-800); border-radius: 20px; overflow: hidden; }
+.lp-svc {
+  display: grid;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  background: var(--color-ink-950);
+  transition: background-color 0.2s;
+}
+.lp-svc:hover { background: var(--color-ink-900); }
+.lp-svc-n { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.75rem; color: var(--color-signal-500); }
+.lp-svc-t { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink-100); }
+.lp-svc-l { color: var(--color-ink-200); font-size: 1.0625rem; line-height: 1.55; }
+.lp-svc-more { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-ink-300); }
+.lp-svc:hover .lp-svc-more { color: var(--color-ink-100); }
+@media (min-width: 768px) { .lp-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-services li:first-child { grid-column: 1 / -1; } }
+@media (min-width: 1200px) { .lp-services { grid-template-columns: 1.25fr 1fr 1fr; } .lp-services li:first-child { grid-column: auto; grid-row: span 2; } .lp-services li:first-child .lp-svc { align-content: end; } .lp-services li:first-child .lp-svc-t { font-size: 2.25rem; } }
+
+/* ---- "Tired of reading? Talk to me." ------------------------------ */
+.talk { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; transition: opacity 0.25s, transform 0.35s var(--ease-out-expo); }
+.talk[data-away] { opacity: 0; transform: translateY(1rem); pointer-events: none; }
+.talk-btn {
+  display: inline-flex; align-items: center; gap: 0.625rem;
+  min-height: 3rem; padding: 0.375rem 1.125rem 0.375rem 0.375rem;
+  border: 1px solid var(--color-ink-700); border-radius: 999px;
+  background: var(--color-ink-900); color: var(--color-ink-100);
+  font-size: 0.9375rem; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s;
+}
+.talk-btn:hover { border-color: var(--color-ink-400); }
+.talk-btn:focus-visible { outline: 2px solid var(--color-signal-500); outline-offset: 3px; }
+.talk-ico { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #ece5d6; color: #100b00; flex: none; }
+.talk-soft { color: var(--color-ink-300); }
+.talk-panel {
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 1.25rem;
+  border: 1px solid var(--color-ink-700); border-radius: 18px;
+  background: var(--color-ink-900); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.talk-panel h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink-100); }
+.talk-panel p { color: var(--color-ink-200); font-size: 0.9375rem; line-height: 1.5; }
+.talk-x { position: absolute; top: 0.625rem; right: 0.625rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; color: var(--color-ink-300); }
+.talk-x:hover { color: var(--color-ink-100); background: var(--color-ink-800); }
+.talk-line { min-height: 3em; margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-ink-300); }
+.talk-dot { display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem; border-radius: 50%; background: var(--color-ink-500); vertical-align: 1px; }
+.talk-dot[data-live] { background: #4ade80; }
+@media (max-width: 767px) {
+  .talk { right: 0.75rem; bottom: 0.75rem; }
+  .talk-btn { font-size: 0.875rem; padding-right: 0.875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .talk { transition: none; } }
+.menu-open .talk { display: none; }

@@ -1,25 +1,32 @@
 /**
- * Home page copy (simple version, 13 Dec 2026). Seven short blocks, one idea
- * each; the detail lives on the service pages. Written for an owner reading
- * on a phone at lunch: what we do, what it costs, how to start.
- * Copy draft and owner test: ~/DIVA/work/20261213-indielabs-simple-home/.
+ * The landing page (Chief, 18 Dec 2026): a full-screen particle word per
+ * service, each one a link to its page, then short blocks. No prices anywhere.
  */
-
-export const HOME_HERO = {
-  /** Who we are, above the headline (Chief, 14 Dec): a tagline, then one plain
-   *  line. Options and Codex's owner-read critique: copy.md in the work folder. */
-  intro: {
-    tagline: "The front office you never had to hire.",
-    line: "We're Indielabs. We set up and run your phone answering, website and Google ads.",
-  },
+export const LANDING = {
   title: "Work keeps coming in.",
   accent: "Even when you're under a sink.",
-  sub: "Vera, our AI receptionist, picks up the calls you can't get to and books the job, and we build your website, run your Google ads and follow up with leads by text.",
-  price: "Plans from $297 a month. Month to month.",
-  disclosure: "Vera is an AI assistant, and she tells callers so.",
-  sample: "New job booked: Mike A., water heater leak, Thursday 8:00 AM. He called at 9:42 PM. Call notes inside.",
-  /** Where we are. Shown under the buttons. */
-  locality: "Based in Kansas City. We set it up with you, by phone or in person.",
+  /** One particle word per service. `word` must stay short: it is drawn huge. */
+  words: [
+    { word: "VERA", tab: "Receptionist", href: "/ai-receptionist", name: "AI receptionist", line: "Picks up when you can't." },
+    { word: "TEXT", tab: "Text-back", href: "/crm", name: "Text-back and follow-up", line: "Every lead hears back in minutes." },
+    { word: "SITE", tab: "Website", href: "/websites", name: "Websites", line: "Built so people call." },
+    { word: "ADS", tab: "Google Ads", href: "/ads", name: "Google Ads", line: "Searches that turn into calls." },
+    { word: "7AM", tab: "Paperwork", href: "/automations", name: "Office paperwork", line: "One email with what needs you today." },
+  ],
+  about: "We're Indielabs, a small team in Kansas City. We set up and run the phone, follow-up, website and ads for local service businesses.",
+  services: [
+    { href: "/ai-receptionist", title: "AI receptionist", line: "Vera answers the calls you can't get to, day or night, books the job and texts you the details. She's an AI assistant, and she tells callers so." },
+    { href: "/crm", title: "Text-back and follow-up", line: "Missed callers and form leads get a text in minutes. Estimates get a polite nudge until they book or say no." },
+    { href: "/websites", title: "Websites", line: "Fast on phones, with your number at the top. You own the code and the domain." },
+    { href: "/ads", title: "Google Ads", line: "We run your ads and Business Profile. You set the budget and pay Google directly." },
+    { href: "/automations", title: "Office paperwork", line: "One email each morning with what needs you. The rest gets filed." },
+  ],
+  steps: [
+    { title: "A 15-minute call.", line: "Tell us what's slipping. We'll say straight if we can help." },
+    { title: "We set it up.", line: "Usually in about a week. You keep your number." },
+    { title: "Jobs come to your phone.", line: "Each booking arrives as a text." },
+  ],
+  closing: "Who answers your phone after hours?",
 };
 
 /** The paper work order: our one signature visual. It is what a booked job
@@ -63,15 +70,6 @@ export type Proof =
 
 export const PROOF: Proof | null = null;
 
-export const HOME_PROBLEMS = {
-  eyebrow: "Sound familiar?",
-  lines: [
-    "You miss calls while you're on a job.",
-    "Leads fill in a form and never hear back.",
-    "Your website doesn't make the phone ring.",
-  ],
-  after: "Some of those people just call the next name on Google.",
-};
 
 /** The one scroll moment. Illustrative and labelled as such. */
 export const EXAMPLE_CALL = {
@@ -101,103 +99,9 @@ export const EXAMPLE_CALL = {
   },
 };
 
-/** The one stat on the home page. */
-export const HOME_STAT = {
-  stat: "28%",
-  problem: "of calls to businesses go unanswered.",
-  source: { label: "CallRail, 2025", url: "https://www.callrail.com/blog/missed-calls-costing-your-business" },
-};
 
-export const HOME_SERVICES = {
-  eyebrow: "What we do",
-  title: "Start with your phone.",
-  accent: "Add the rest when you're ready.",
-  /** items[0] is the main service and gets the big card. */
-  items: [
-    {
-      href: "/ai-receptionist",
-      title: "Answer your calls",
-      line: "Vera picks up day and night, books the job and texts you.",
-    },
-    {
-      href: "/websites",
-      title: "A website that brings calls",
-      line: "Quick on phones, with the call button right at the top.",
-    },
-    {
-      href: "/ads",
-      title: "Google ads, managed for you",
-      line: "You set the budget and pay Google directly. We run the ads.",
-    },
-    {
-      href: "/crm",
-      title: "Follow-up so nobody slips",
-      line: "People who called or filled in your form get a text back.",
-    },
-    {
-      href: "/automations",
-      title: "Office paperwork",
-      line: "One email each morning with what needs you, and what can wait.",
-    },
-  ],
-};
 
-export const HOME_STEPS = {
-  eyebrow: "How it starts",
-  title: "Three steps. No new software.",
-  steps: [
-    { title: "A 15-minute call.", line: "You tell us what's slipping. We tell you straight if we can help." },
-    { title: "We set it up.", line: "Usually in about a week. You don't have to learn anything new." },
-    { title: "Jobs come to your phone.", line: "Each new call or booking arrives as a text." },
-  ],
-};
 
-export const HOME_PRICES = {
-  eyebrow: "What it costs",
-  title: "What it costs.",
-  accent: "Month to month. Cancel any time.",
-  /** Plain terms, right next to the prices. */
-  terms: "No long-term contract. Month to month. Cancel any time by phone or email.",
-  /** Which plan to start with, and why each one. */
-  start: "Start with Answer. Upgrade to Grow when you want more calls.",
-  why: {
-    answer: "For you if jobs slip away because nobody picks up.",
-    grow: "For you if you also need more people calling in the first place.",
-  } as Record<string, string>,
-  website: "Just need a website? {build} to build, then {care} a month for hosting and care.",
-};
 
-export const HOME_ABOUT = {
-  eyebrow: "Who we are",
-  title: "A small team in Kansas City you can call.",
-  body: "We set it up, keep it running and pick up the phone when something's off.",
-  /** Leave null until Chief gives a real name and photo. Nothing renders then. */
-  founder: null as null | { name: string; role: string; photo: string },
-};
 
-export const HOME_FAQ = [
-  {
-    q: "Does Vera take every call?",
-    a: "She picks up the calls you can't get to, after the number of rings you choose. If you'd rather, she can take every call.",
-  },
-  {
-    q: "What if Vera can't help a caller?",
-    a: "She takes a message and texts it to you, or passes the call to a number you pick. You set those rules with us.",
-  },
-  {
-    q: "Does Vera sound like a robot?",
-    a: "She sounds like a calm person on the phone, and she tells callers she's an AI assistant. You hear her before you pay anything.",
-  },
-  {
-    q: "What happens to my phone number?",
-    a: "You keep it. Calls you can't get to are passed on to Vera. If you stop, the calls simply ring through to you again.",
-  },
-  {
-    q: "Do I own it?",
-    a: "Your website is yours, code and domain. Who holds which accounts depends on the plan, and it's written into your agreement.",
-  },
-];
 
-export const HOME_CLOSING = {
-  title: "Who answers your phone after hours?",
-};
