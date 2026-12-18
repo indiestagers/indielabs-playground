@@ -1,5 +1,3 @@
-import type { PlanSlug } from "./plans";
-
 /**
  * The services, in revenue order. All service copy lives here. Pages, the
  * home index, the footer and the note-to-cards scene all read this list, so
@@ -26,17 +24,15 @@ export type Service = {
   kicker: string;
   headline: string;
   accent: string;
-  /** ≤ 30 words. */
+  /** One or two sentences. */
   summary: string;
   /** Home index call to action: names what the linked page lets you see or do. */
   action: string;
   /** Same, for builds with the live voice demo off (optional). */
   actionNoCalls?: string;
+  /** What you get, three short lines. */
   includes: string[];
-  planSlug?: PlanSlug;
   chips: Chip[];
-  /** Short pages: what's already in a plan, and what is quoted on its own. */
-  short?: { inPlan: string[]; quoted: string[]; extra?: string };
   /** Websites: a phone mock instead of the paper work order. */
   phone?: { business: string; line: string; call: string; note: string; caption: string; services: string[] };
   /** The hero's paper work order: what this service leaves on your desk. */
@@ -54,41 +50,26 @@ export const SERVICES: Service[] = [
     accent: "Vera answers, day or night.",
     action: "Talk to Vera. She'll pick up.",
     actionNoCalls: "Meet Vera. She picks up after hours.",
-    summary:
-      "Vera picks up in your business name, says she's an AI assistant, takes the details and books the visit. You get the job on paper.",
-    includes: [
-      "Answers in your business name, 24/7",
-      "Books into your calendar",
-      "Sends emergencies straight to you",
-      "Texts back callers you missed",
-    ],
-    planSlug: "answer",
-    chips: [
-    ],
+    summary: "Vera answers in your business name, books the visit and texts you the details.",
+    includes: ["Answers in your business name, 24/7", "Books into your calendar", "Sends emergencies straight to you"],
+    chips: [],
   },
   {
     slug: "ads",
     href: "/ads",
     nav: "Ads",
-    name: "Google ads",
-    kicker: "Google ads and Business Profile",
+    name: "Google Ads",
+    kicker: "Google Ads and Business Profile",
     headline: "Turn Google searches into booked jobs.",
-    accent: "See what you spent and what it brought in.",
+    accent: "And see what each one cost.",
     action: "Watch a search become a call",
-    summary:
-      "Ads come in the Grow plan, with Vera and a new website. We run your Google Ads and Business Profile, and the calls they bring in get answered and logged.",
-    includes: [
-      "Local Services or Search ads, set up and run",
-      "Business Profile kept fresh: photos, posts, review replies",
-      "Ad calls logged; the ones you can't get to, Vera answers",
-      "A monthly report in plain English: calls, leads, spend",
-    ],
-    planSlug: "grow",
+    summary: "We run your Google Ads and Business Profile. Vera answers the calls they bring in.",
+    includes: ["Ads set up and run in your own account", "Business Profile kept fresh", "One plain report a month"],
     order: {
       title: "Monthly report",
       label: "Last month",
       business: "Reyes Plumbing · March",
-      lines: ["Ad spend: $1,840, paid to Google", "Calls from ads: 46", "Booked jobs: 19", "Ad spend per booked job: $97"],
+      lines: ["Calls from ads: 46", "Booked jobs: 19", "Ad budget paid straight to Google", "Two search terms cut"],
       stamp: "Report",
       caption: "Example. The business and figures are made up.",
     },
@@ -100,14 +81,9 @@ export const SERVICES: Service[] = [
     nav: "Text-back and follow-up",
     name: "Text-back and follow-up",
     kicker: "Text-back and follow-up",
-    headline: "Follow up while the lead is still interested.",
+    headline: "Reply while the lead is still interested.",
     accent: "Without living on your phone.",
     action: "See how follow-up works",
-    short: {
-      inPlan: ["Text-back for missed calls", "Estimate follow-ups", "A review request after every job"],
-      extra: "Answer covers missed calls. The extra work brings your form, email and ad leads into the same follow-up.",
-      quoted: ["One list for calls, forms and ad leads", "Follow-up by email as well as text", "A campaign to past customers, after a permission check"],
-    },
     order: {
       label: "Follow-up · 9:43 PM",
       business: "Reyes Plumbing",
@@ -115,14 +91,8 @@ export const SERVICES: Service[] = [
       stamp: "Booked",
       caption: "Example. The business and names are made up.",
     },
-    summary:
-      "Replies and reminders go out in your name, on a schedule you approve, and stop when they book, say no or opt out.",
-    includes: [
-      "Calls, forms and ad leads in one list",
-      "Follow-up texts and emails on a schedule you approve",
-      "Estimate reminders, and the same review request for every finished job",
-      "A morning list of who needs a personal call",
-    ],
+    summary: "Texts go out in your name, on a schedule you approve. They stop when people book, say no or opt out.",
+    includes: ["Missed calls, forms and ad leads in one list", "Estimate follow-ups", "A review request after every job"],
     chips: [],
   },
   {
@@ -132,17 +102,10 @@ export const SERVICES: Service[] = [
     name: "Websites",
     kicker: "Websites",
     headline: "A website that makes it easy to call.",
-    accent: "Quick to load, with your number at the top.",
+    accent: "Fast, with your number at the top.",
     action: "Step inside a site we built",
-    summary:
-      "Custom sites built to get you calls. We write the words with you, build it, and test it on real phones.",
-    includes: [
-      "Up to five pages, designed for phones first",
-      "A design that looks like your business, not a template",
-      "Fast: we test every page before you see it",
-      "You own the code and the domain",
-    ],
-    planSlug: "signature",
+    summary: "Custom sites built for phones. We write the words with you and test every page on a real phone.",
+    includes: ["Up to five pages, phone first", "Designed for your business, not a template", "You own the code and the domain"],
     phone: {
       business: "Reyes Plumbing",
       line: "Water heaters, drains and leaks. Overland Park, Olathe and Lenexa.",
@@ -150,13 +113,6 @@ export const SERVICES: Service[] = [
       note: "Open today until 9 PM",
       caption: "Example: the top of a trades site, on a phone.",
       services: ["Water heaters", "Drains and sewer", "Leak repair"],
-    },
-    order: {
-      label: "Site checklist",
-      business: "Every site we build",
-      lines: ["Call button at the top of every page", "Services and towns in plain words", "Tested on a mid-range phone", "Domain in your name"],
-      stamp: "Done",
-      caption: "What we check before you see it.",
     },
     chips: [],
   },
@@ -169,25 +125,16 @@ export const SERVICES: Service[] = [
     headline: "Get your evenings back.",
     accent: "One email each morning: what needs you today.",
     action: "See a morning summary",
-    short: {
-      inPlan: [],
-      quoted: ["A morning email: what needs you, what can wait", "Answers from your own files, with the page they came from", "Quotes and invoices tidied from your notes"],
-    },
     order: {
       title: "Morning summary",
       label: "6:00 AM",
       business: "47 emails overnight",
-      lines: ["Reply to Ana Ortiz: last spring's job", "Approve Saturday's order ($612)", "Insurance renews Friday", "44 others filed, nothing urgent"],
+      lines: ["Reply to Ana Ortiz: last spring's job", "Approve Saturday's supply order", "Insurance renews Friday", "44 others filed, nothing urgent"],
       stamp: "3 to do",
       caption: "Example. A made-up inbox.",
     },
-    summary:
-      "Everything that can wait gets filed. Ask your own files a question and get the answer, with the page it came from.",
-    includes: [
-      "A morning email summary: what needs you, what can wait",
-      "Ask your own documents and data a question, get a cited answer",
-      "Connected to the tools you already use",
-    ],
+    summary: "What can wait gets filed. Ask your own files a question and get the answer with its source.",
+    includes: ["A morning email: what needs you, what can wait", "Answers from your own files", "Works with the tools you already use"],
     chips: [],
   },
 ];

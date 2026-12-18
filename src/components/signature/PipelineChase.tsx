@@ -21,10 +21,10 @@ const LEADS = [
 ];
 
 const STEPS = [
-  { k: "In", t: "Leads arrive from everywhere: calls, forms, ads, your Google profile." },
-  { k: "Stall", t: "Quotes go out. Nobody has time to chase every one." },
-  { k: "Nudge", t: "Each one gets a follow-up on a schedule you approved. Friendly, short, sent from your number." },
-  { k: "Done", t: "Some book, some need more time, some say no. You can see where each one stands." },
+  { k: "In", t: "Leads come in from calls, forms, ads and Google." },
+  { k: "Stall", t: "Quotes go out. Nobody has time to chase them." },
+  { k: "Nudge", t: "Each one gets a short follow-up from your number." },
+  { k: "Done", t: "You see where each one stands." },
 ];
 
 export function PipelineChase() {

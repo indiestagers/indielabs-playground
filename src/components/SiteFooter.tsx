@@ -15,7 +15,7 @@ export function SiteFooter() {
           </Link>
           <p className="mt-5 max-w-xs text-ink-300">
             Calls, follow-up, ads and websites for local service businesses.
-            Based in Kansas City.
+            Kansas City.
           </p>
         </div>
         <nav aria-label="Services">
@@ -33,8 +33,7 @@ export function SiteFooter() {
         <nav aria-label="Company">
           <p className="eyebrow mb-4">Talk to us</p>
           <ul className="space-y-3">
-            <li><Link href="/#plans" className="footer-link">Plans</Link></li>
-            <li><Link href="/contact" className="footer-link">Book a call</Link></li>
+            <li><Link href="/contact" className="pill pill-book">Book a call</Link></li>
             {CALLS_ON ? <li><Link href="/ai-receptionist#studio" className="footer-link">Talk to Vera</Link></li> : null}
           </ul>
         </nav>

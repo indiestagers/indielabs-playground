@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, CONTACT_PHONE } from "@/content/contact";
  * Contact form.
  *
  * Posts to whatever endpoint `NEXT_PUBLIC_CONTACT_ENDPOINT` names. Until that
- * is set the form does not pretend to work — it renders a direct mail link
+ * is set the form does not pretend to work, it renders a direct mail link
  * instead. A form that silently swallows submissions is worse than no form,
  * and on a lead-gen site it is the most expensive bug you can ship.
  *
@@ -54,9 +54,8 @@ export function ContactForm() {
       <div className="rounded-xl border border-ink-800 bg-ink-900 p-8">
         <p className="eyebrow mb-3">Write to us</p>
         <p className="text-ink-300">
-          Tell us your trade, your town, and what keeps slipping. The button
-          opens your email app with our address filled in; a person reads it
-          and replies to set up the call.
+          Tell us your trade, your town and what keeps slipping. A person
+          reads it and replies.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
@@ -84,7 +83,7 @@ export function ContactForm() {
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
-        // Deliberately text/plain — see the note at the top of this file.
+        // Deliberately text/plain, see the note at the top of this file.
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data),
       });

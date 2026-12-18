@@ -6,7 +6,7 @@ import { CALLS_ON } from "@/lib/voiceDemo";
 export const metadata: Metadata = {
   title: "Book a call",
   description:
-    "A 15-minute call: how you handle calls and leads today, what we'd change, and a price.",
+    "A free 15-minute call about how calls and leads reach you today.",
 };
 
 export default function ContactPage() {
@@ -20,15 +20,13 @@ export default function ContactPage() {
               Let&apos;s see where you&apos;re losing jobs.
             </h1>
             <p className="mt-6 max-w-md text-lg text-ink-200 lg:text-xl">
-              Fifteen minutes, free, with no obligation. If you&apos;re already
-              covered, we&apos;ll tell you.
+              Fifteen minutes, free. If you&apos;re already covered, we&apos;ll say so.
             </p>
-            <p className="mt-4 max-w-md text-ink-300">Based in Kansas City.</p>
             <h2 className="mt-12 font-display text-2xl font-bold tracking-[-0.02em] text-ink-100">What happens next</h2>
             <ol className="contact-next mt-5 space-y-4 text-lg text-ink-200">
-              <li><span>1</span>We look at how calls and leads reach you today, and what we&apos;d change.</li>
-              <li><span>2</span>You get a written price for the plan that fits.</li>
-              <li><span>3</span>If you go ahead, we set it up. If not, that&apos;s the end of it.</li>
+              <li><span>1</span>We look at how calls and leads reach you today.</li>
+              <li><span>2</span>You get a written quote.</li>
+              <li><span>3</span>If you go ahead, we set it up. If not, that&apos;s it.</li>
             </ol>
 
           </div>

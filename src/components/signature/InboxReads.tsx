@@ -11,7 +11,7 @@ import { useScrubStage } from "@/lib/useScrubStage";
  */
 
 const MAIL = [
-  { from: "Ortiz, Ana", subj: "What did we pay last spring?", keep: true },
+  { from: "Ortiz, Ana", subj: "When was our water heater put in?", keep: true },
   { from: "Supply Co.", subj: "Your weekly deals are here" },
   { from: "Hardware Store", subj: "Your order has shipped" },
   { from: "Ridgeline Supply", subj: "Approve Saturday's order?", keep: true },
@@ -26,11 +26,11 @@ const MAIL = [
 const STEPS = [
   { k: "6:00 AM", t: "Forty-seven emails came in overnight." },
   { k: "Sort", t: "Promotions, receipts and notices get filed." },
-  { k: "Summary", t: "Three things need you. That's the one email you read." },
-  { k: "Ask", t: "Ask your own files a question. Get the answer and the page it came from." },
+  { k: "Summary", t: "Three things need you. One email." },
+  { k: "Ask", t: "Ask your files a question. Get the answer and its source." },
 ];
 
-const Q = "What did we charge the Ortiz job last spring?";
+const Q = "When did we install the Ortiz water heater?";
 
 // Same split as the summary email's footer.
 const FILED = [
@@ -160,9 +160,9 @@ export function InboxReads() {
                 <p className="inb-mail-from">Your morning summary · 6:00 AM</p>
                 <p className="inb-mail-h">Three things need you today</p>
                 <ol className="shift-list">
-                  <li>Reply to Ana Ortiz: she&apos;s asking what her job cost last spring.</li>
-                  <li>Approve Saturday&apos;s supply order ($612). One tap to confirm.</li>
-                  <li>Your insurance renews Friday. The form is attached and filled in.</li>
+                  <li>Reply to Ana Ortiz: she&apos;s asking when her water heater went in.</li>
+                  <li>Approve Saturday&apos;s supply order. One tap to confirm.</li>
+                  <li>Insurance renews Friday. The form is filled in.</li>
                 </ol>
                 <p className="inb-mail-foot">44 others filed: 31 promotions, 9 receipts, 4 notifications.</p>
               </div>
@@ -185,7 +185,7 @@ export function InboxReads() {
                 ))}
               </ul>
               <div data-answer className="inb-answer">
-                <p className="inb-answer-a">$4,280, invoiced April 12 and paid on the 26th.</p>
+                <p className="inb-answer-a">April 12 last year: a 50-gallon gas unit, 6-year warranty.</p>
                 <p className="inb-cite">Source: Invoices / 2026 / Ortiz-1193.pdf, page 1</p>
               </div>
             </div>

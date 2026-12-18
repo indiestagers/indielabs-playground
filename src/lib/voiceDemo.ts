@@ -8,7 +8,7 @@
  */
 export const CALLS_ON = process.env.NEXT_PUBLIC_VOICE_CALLS !== "off";
 
-/** Each demo call is capped (about $0.15 a call), set per call at start. */
+/** Each demo call is capped, set per call at start. */
 export const DEMO_MAX_SECONDS = 60;
 
 export const DEMO_LIMIT_NOTE = `Demo calls end after ${DEMO_MAX_SECONDS} seconds.`;

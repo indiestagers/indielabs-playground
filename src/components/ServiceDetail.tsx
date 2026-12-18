@@ -1,5 +1,7 @@
 import { DETAIL } from "@/content/serviceDetail";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import type { Service } from "@/content/services";
 
 /** The pain, then how it works, as numbered work-order steps. */
 export function PainAndSteps({ slug }: { slug: string }) {
@@ -48,6 +50,32 @@ export function ServiceFaq({ slug }: { slug: string }) {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+/** What you get, and the yellow button. */
+export function ServiceIncludes({ service }: { service: Service }) {
+  const d = DETAIL[service.slug];
+  return (
+    <section aria-labelledby={`get-${service.slug}`} className="relative z-10 border-t border-ink-800 bg-ink-950">
+      <div className="page grid gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+        <div>
+          <h2 id={`get-${service.slug}`} className="h-display text-4xl md:text-5xl">
+            {d?.titles.get ?? "What you get."}
+          </h2>
+          <Link href="/contact" className="pill pill-book mt-8">
+            Book a 15-minute call
+          </Link>
+        </div>
+        <ul className="hp-plan-list space-y-3 text-lg text-ink-100 lg:text-xl">
+          {service.includes.map((item) => (
+            <li key={item} className="plan-include">
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VoiceStudio } from "@/components/VoiceStudio";
-import { SinglePlan } from "@/components/PlansSection";
-import { ProblemSection } from "@/components/ProblemChip";
-import { serviceBySlug } from "@/content/services";
 import { ReceptionHero } from "@/components/ReceptionHero";
 import { VERA } from "@/lib/veraMedia";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CallStory } from "@/components/CallStory";
-import { PainAndSteps, ServiceFaq } from "@/components/ServiceDetail";
+import { PainAndSteps, ServiceFaq, ServiceIncludes } from "@/components/ServiceDetail";
+import { serviceBySlug } from "@/content/services";
 import { NightSpine } from "@/components/NightSpine";
-import { LazyVoicePill } from "@/components/LazyVoicePill";
 import { Reveal } from "@/components/Reveal";
 import { CALLS_ON } from "@/lib/voiceDemo";
 
@@ -21,11 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ai-receptionist" },
 };
 
-/**
- * AI receptionist (was the home page). Voice agents get the hero and the first section because they are the
- * revenue line; everything else is a supporting grid. Resist the urge to give
- * the other services equal weight — the page should mirror the P&L.
- */
+/** AI receptionist: Vera's hero, one call story, how she works, the studio, questions. */
 
 
 const service = serviceBySlug("ai-receptionist");
@@ -34,7 +27,7 @@ export default function AiReceptionistPage() {
   return (
     <>
       {/* hasAudio flips to true once the ElevenLabs VO is muxed into the
-          clips — until then the renders are silent (Veo Lite has no audio
+          clips, until then the renders are silent (Veo Lite has no audio
           track) and the sound toggle would be a broken promise. */}
       <ReceptionHero
         callClipSrc={VERA.pickup}
@@ -47,16 +40,12 @@ export default function AiReceptionistPage() {
       />
       <SmoothScroll />
       <NightSpine />
-      <LazyVoicePill waitForHero />
 
       <main id="main" className="relative z-10">
         {/* ---- One call, one booked job; then the cards ------------ */}
         <CallStory />
 
         <PainAndSteps slug="ai-receptionist" />
-
-        {/* ---- What we spotted ------------------------------------- */}
-        <ProblemSection chips={service.chips} />
 
         {CALLS_ON ? (
           <>
@@ -65,7 +54,7 @@ export default function AiReceptionistPage() {
             <div className="mx-auto max-w-3xl text-center">
               <Reveal>
                 <p className="eyebrow mb-8">
-                  Try it before you buy it
+                  Hear her first
                 </p>
               </Reveal>
               <Reveal delay={0.08}>
@@ -80,24 +69,24 @@ export default function AiReceptionistPage() {
               <Reveal delay={0.16}>
                 <p className="mx-auto mt-6 max-w-lg text-lg text-ink-200">
                   {CALLS_ON
-                    ? "No form, no sales call. Pick a business type and have a real conversation in your browser."
-                    : "The live demo in your browser is coming soon. Book a call and hear Vera on your own number."}
+                    ? "Pick a business and talk to her in your browser."
+                    : "Book a call and hear Vera on your own number."}
                 </p>
               </Reveal>
               <Reveal delay={0.24}>
                 <div className="mt-10 flex flex-wrap justify-center gap-3">
                   {CALLS_ON ? (
                     <>
-                      <Link href="#studio" className="pill pill-solid">
+                      <Link href="#studio" className="pill pill-ghost">
                         Open the voice studio
                       </Link>
-                      <Link href="/contact" className="pill pill-ghost">
-                        Book a call instead
+                      <Link href="/contact" className="pill pill-book">
+                        Book a call
                       </Link>
                     </>
                   ) : (
                     <>
-                      <Link href="/contact" className="pill pill-solid">
+                      <Link href="/contact" className="pill pill-book">
                         Book a call
                       </Link>
                       <Link href="#studio" className="pill pill-ghost">
@@ -123,8 +112,8 @@ export default function AiReceptionistPage() {
               </h2>
               <p className="mt-6 max-w-lg text-lg text-ink-200">
                 {CALLS_ON
-                  ? "These are the same agents we ship to clients. The only difference is yours knows your business. Nothing to install, nothing to sign up for."
-                  : "These are the same agents we ship to clients. The only difference is yours knows your business. Talking to her in your browser is coming soon."}
+                  ? "The same agents we set up for clients. Yours knows your business."
+                  : "The same agents we set up for clients. Talking in your browser is coming soon."}
               </p>
             </div>
             <VoiceStudio />
@@ -137,18 +126,16 @@ export default function AiReceptionistPage() {
                 Hear her on your own number.
                 <span className="hp-soft block">We set up a test line on the first call.</span>
               </h2>
-              <Link href="/contact" className="pill pill-solid mt-10">
+              <Link href="/contact" className="pill pill-book mt-10">
                 Book a 15-minute call
               </Link>
             </div>
           </section>
         )}
 
-        <ServiceFaq slug="ai-receptionist" />
+        <ServiceIncludes service={service} />
 
-        <div id="plan" className="relative z-10 bg-ink-950">
-          <SinglePlan slug="answer" />
-        </div>
+        <ServiceFaq slug="ai-receptionist" />
       </main>
     </>
   );

@@ -41,7 +41,7 @@ const MIC_ERRORS = new Set([
 
 export function useVapiCall(publicKey: string | undefined) {
   const [state, setState] = useState<CallState>("idle");
-  /** True while the *agent* is speaking — drives the orb's reactive state. */
+  /** True while the *agent* is speaking, drives the orb's reactive state. */
   const [agentSpeaking, setAgentSpeaking] = useState(false);
   /** 0..1 mic/agent volume, for waveform reactivity. */
   const [volume, setVolume] = useState(0);
@@ -127,7 +127,7 @@ export function useVapiCall(publicKey: string | undefined) {
       if (mounted.current) setVolume(v);
     });
 
-    // Only final transcripts reach the panel — partials thrash the DOM and
+    // Only final transcripts reach the panel, partials thrash the DOM and
     // make the text visibly rewrite itself mid-sentence.
     client.on("message", (msg: Record<string, unknown>) => {
       if (!mounted.current) return;
@@ -147,7 +147,7 @@ export function useVapiCall(publicKey: string | undefined) {
       if (!mounted.current) return;
       setState("idle");
       setAgentSpeaking(false);
-      setError("Demo unavailable — tap to retry.");
+      setError("Demo unavailable. Tap to retry.");
     });
 
     vapiRef.current = client;
@@ -156,7 +156,7 @@ export function useVapiCall(publicKey: string | undefined) {
 
   /**
    * Ask for the mic ourselves so a denial fails fast and legibly. The stream
-   * is released immediately — Vapi opens its own once the call starts.
+   * is released immediately, Vapi opens its own once the call starts.
    */
   const ensureMic = useCallback(async () => {
     if (!navigator.mediaDevices?.getUserMedia) return;
@@ -196,10 +196,10 @@ export function useVapiCall(publicKey: string | undefined) {
           }
           if (!mounted.current) return;
           setState("idle");
-          setError("Couldn't connect — tap to retry.");
+          setError("Couldn't connect. Tap to retry.");
         }, CONNECT_TIMEOUT_MS);
 
-        // Hard cap per demo call, enforced by Vapi (about $0.15 a call).
+        // Hard cap per demo call, enforced by Vapi.
         await client.start(assistantId, { maxDurationSeconds: DEMO_MAX_SECONDS });
         if (cancelled()) {
           clearTimer();
@@ -224,11 +224,11 @@ export function useVapiCall(publicKey: string | undefined) {
         const name = e instanceof Error ? e.name : "";
         const msg = e instanceof Error ? e.message : "";
         if (MIC_ERRORS.has(name)) {
-          setError("Microphone needed — allow it, then tap again.");
+          setError("Microphone needed. Allow it, then tap again.");
         } else if (msg === "missing-public-key") {
           setError("Voice demo isn't configured yet.");
         } else {
-          setError("Demo unavailable — tap to retry.");
+          setError("Demo unavailable. Tap to retry.");
         }
       }
     },

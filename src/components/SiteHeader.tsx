@@ -16,9 +16,7 @@ import { SERVICES } from "@/content/services";
  */
 
 const LINKS = [
-  // Smaller jobs stay in the footer; the menu is the four main services.
   ...SERVICES.map((s) => ({ href: s.href, label: s.nav })),
-  { href: "/#plans", label: "Plans" },
 ];
 
 export function SiteHeader() {
@@ -130,7 +128,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/contact" className="pill pill-ghost whitespace-nowrap">
+            <Link href="/contact" className="pill pill-book whitespace-nowrap">
               Book a call
             </Link>
             <button

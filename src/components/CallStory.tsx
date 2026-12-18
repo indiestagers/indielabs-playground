@@ -244,7 +244,7 @@ export function CallStory() {
                     <b>Indielabs</b>
                     <span>7:02 AM</span>
                   </span>
-                  <span className="cs-notif-text">3 new jobs booked overnight · $1,240</span>
+                  <span className="cs-notif-text">3 new jobs booked overnight</span>
                 </span>
               </div>
               <p data-tally className="cs-tally">
