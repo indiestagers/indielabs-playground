@@ -16,6 +16,6 @@ touch "$OUT/.nojekyll"
 ffmpeg -v error -y -i "$OUT/office/night-clip.webm" -map 0 -c copy -map_metadata -1 \
   -fflags +bitexact -flags:v +bitexact "$OUT/office/night-clip.tmp.webm"
 mv "$OUT/office/night-clip.tmp.webm" "$OUT/office/night-clip.webm"
-printf "# Indielabs\nStatic build of the Indielabs website, served at https://indiestagers.github.io/indielabs/\n" > "$OUT/README.md"
+printf "# Indielabs Playground\nStatic build of the Indielabs Playground (a working copy of the Indielabs website), served at https://indiestagers.github.io/indielabs-playground/\n" > "$OUT/README.md"
 scripts/secscan.sh "$OUT" | tee "$OUT/../secscan-result.txt"
 grep -q "^TOTAL HITS: 0$" "$OUT/../secscan-result.txt"

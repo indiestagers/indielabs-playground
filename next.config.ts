@@ -2,11 +2,11 @@ import type { NextConfig } from "next";
 
 /**
  * PAGES=1 builds the static export for GitHub Pages, served from
- * https://indiestagers.github.io/indielabs/. Without it (the :8443 preview)
+ * https://indiestagers.github.io/indielabs-playground/. Without it (the :8443 preview)
  * nothing below changes: a normal server build with real redirects.
  */
 const PAGES = process.env.PAGES === "1";
-const PAGES_BASE = "/indielabs";
+const PAGES_BASE = "/indielabs-playground";
 
 const nextConfig: NextConfig = {
   // A second build dir lets a staging build run while a frozen one is under test.
