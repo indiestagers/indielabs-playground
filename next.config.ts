@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   // ~15 KB of Tailwind; inlining it removes the render-blocking request
   // that held back first paint on mobile (Lighthouse LCP).
   experimental: { inlineCss: true },
+  // A live dev preview opened through another hostname needs that origin
+  // allowed for hot reload. Set DEV_ORIGIN when starting `next dev`; it is
+  // read from the environment so no private hostname is committed.
+  ...(process.env.DEV_ORIGIN ? { allowedDevOrigins: [process.env.DEV_ORIGIN] } : {}),
   ...(PAGES
     ? {
         output: "export",
