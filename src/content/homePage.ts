@@ -8,7 +8,7 @@ export const LANDING = {
   /** Per service: a big particle word and a smaller particle phrase at its
    *  lower right, read together as one line (Chief's words, 18 Dec). */
   words: [
-    { word: "24X7", sub: "Customer service", tab: "Receptionist", href: "/ai-receptionist", name: "AI receptionist", line: "Picks up when you can't." },
+    { word: "24/7", sub: "Customer service", tab: "AI Receptionist", href: "/ai-receptionist", name: "AI receptionist", line: "Picks up when you can't." },
     { word: "Scale", sub: "Without stress", tab: "Text-back", href: "/crm", name: "Text-back and follow-up", line: "Every lead hears back in minutes." },
     { word: "Confidence", sub: "Facing the world", tab: "Website", href: "/websites", name: "Websites", line: "Built so people call." },
     { word: "Increase", sub: "Revenue stream", tab: "Google Ads", href: "/ads", name: "Google Ads", line: "Searches that turn into calls." },

@@ -16,7 +16,7 @@ type Box = { x: number; y: number; w: number; h: number };
 /**
  * The landing stage: a full-screen field of particles that gathers into a
  * big word plus a smaller phrase at its lower right, one pair per service
- * ("24X7 / Customer service", ...), and cycles. The cursor pushes
+ * ("24/7 / Customer service", ...), and cycles. The cursor pushes
  * the particles; tapping the word, its caption or its tab opens that service.
  *
  * Plain 2D canvas, no library. Particle count scales with the screen and is
@@ -74,106 +74,121 @@ export function ParticleHero() {
     }
 
     /**
-     * Lay out the big word and its phrase in the stage box, then sample each.
-     * The phrase is sampled first, densely, at a size that stays readable on
-     * a phone; the big word gets the particles that are left.
+     * One geometry for all five pairs (Chief, round 2c): every big word at the
+     * same size (the size at which the widest, "Confidence", fits the screen),
+     * every phrase at one size, and one particle pitch for all big words,
+     * chosen so the densest pair still fits the particle budget. Long words
+     * get wider, never smaller or sparser. Cached until the size changes.
      */
-    function targets(text: string, sub: string, max: number) {
-      const sr = stage!.getBoundingClientRect();
-      const hr = section!.getBoundingClientRect();
-      const ox = sr.left - hr.left;
-      const oy = sr.top - hr.top;
-      const sw = Math.max(1, Math.floor(sr.width));
-      const sh = Math.max(1, Math.floor(sr.height));
-      const phone = sw < 768;
-      const mk = () => {
-        const oc = document.createElement("canvas");
-        oc.width = sw;
-        oc.height = sh;
-        return oc.getContext("2d", { willReadFrequently: true });
-      };
-      const cb = mk();
-      const cs = mk();
-      if (!cb || !cs) return [];
-      const big = (fs: number) => `800 ${fs}px ${fam}`;
-      const small = (fs: number) => `700 ${fs}px ${fam}`;
-
-      // Big word: as large as the box allows, leaving room for the phrase.
-      let fs = sh * 0.6;
-      cb.font = big(fs);
-      const bw = cb.measureText(text).width;
-      if (bw > sw * 0.92) fs *= (sw * 0.92) / bw;
-      // Phrase: about a quarter of the word, never below a legible floor.
-      const minSub = phone ? 25 : 28;
-      let ss = Math.max(minSub, fs * 0.24);
+    type Geo = { key: string; fs: number; ss: number; bp: number; sp: number; bdot: number; sdot: number };
+    let geo: Geo | null = null;
+    const big = (fs: number) => `800 ${fs}px ${fam}`;
+    const small = (fs: number) => `700 ${fs}px ${fam}`;
+    const track = (c: CanvasRenderingContext2D, ss: number) => {
       // A little tracking keeps the dotted letters (e vs a) and words apart.
-      const track = () => {
-        cs.letterSpacing = `${(ss * 0.05).toFixed(1)}px`;
-        cs.wordSpacing = `${(ss * 0.12).toFixed(1)}px`;
-      };
-      cs.font = small(ss);
-      track();
-      if (cs.measureText(sub).width > sw * 0.92) {
-        ss *= (sw * 0.92) / cs.measureText(sub).width;
-        cs.font = small(ss);
-        track();
-      }
-      cb.font = big(fs);
+      c.letterSpacing = `${(ss * 0.05).toFixed(1)}px`;
+      c.wordSpacing = `${(ss * 0.12).toFixed(1)}px`;
+    };
+    const canvas = (w: number, h: number) => {
+      const oc = document.createElement("canvas");
+      oc.width = w;
+      oc.height = h;
+      return oc.getContext("2d", { willReadFrequently: true });
+    };
+
+    /** Draw one pair into two canvases (big, small); returns its bounding box. */
+    function drawPair(cb: CanvasRenderingContext2D, cs: CanvasRenderingContext2D, text: string, sub: string, g: Geo, bw: number, bh: number, phone: boolean) {
+      cb.font = big(g.fs);
+      cs.font = small(g.ss);
+      track(cs, g.ss);
       const mb = cb.measureText(text);
       const ms = cs.measureText(sub);
       const bL = mb.actualBoundingBoxLeft;
       const bWid = bL + mb.actualBoundingBoxRight;
-      const bAsc = mb.actualBoundingBoxAscent;
-      const bH = bAsc + mb.actualBoundingBoxDescent;
+      // Cap height from a fixed glyph, so every word sits on the same line
+      // whatever its letters (24/7 has no descender, Facing does).
+      const cap = cb.measureText("H").actualBoundingBoxAscent;
+      const sCap = cs.measureText("H").actualBoundingBoxAscent;
       const sWid = ms.actualBoundingBoxLeft + ms.actualBoundingBoxRight;
-      const sAsc = ms.actualBoundingBoxAscent;
-      const sH = sAsc + ms.actualBoundingBoxDescent;
-      const lead = Math.max(8, fs * 0.1);
-
-      // Phrase hangs under the word's right edge; if it is the wider of the
-      // two, the word slides right so the pair still ends flush.
+      const lead = Math.max(8, g.fs * 0.12);
       const pairW = Math.max(bWid, sWid);
-      const pairH = bH + lead + sH;
-      const left = (sw - pairW) / 2;
+      const pairH = cap + lead + sCap + g.ss * 0.25;
+      const left = (bw - pairW) / 2;
       const right = left + pairW;
       // Phones: the pair sits low in its box, close to the caption and headline.
-      const top = Math.max(0, (phone ? sh * 0.62 : sh / 2) - pairH / 2);
-      const bx = right - bWid + bL;
-      const by = top + bAsc;
-      const sx = right - ms.actualBoundingBoxRight;
-      const sy = top + bH + lead + sAsc;
-
-      for (const [c, f, t, x, y] of [
-        [cb, big(fs), text, bx, by],
-        [cs, small(ss), sub, sx, sy],
+      const top = Math.max(0, (phone ? bh * 0.6 : bh * 0.5) - pairH / 2);
+      for (const [c, t, x, y] of [
+        [cb, text, right - bWid + bL, top + cap],
+        [cs, sub, right - ms.actualBoundingBoxRight, top + cap + lead + sCap],
       ] as const) {
-        c.font = f;
         c.fillStyle = "#fff";
         c.textAlign = "left";
         c.textBaseline = "alphabetic";
         c.fillText(t, x, y);
       }
+      return { left, top, w: pairW, h: pairH };
+    }
 
-      word = { x: ox + left, y: oy + top, w: pairW, h: pairH };
+    function opaque(c: CanvasRenderingContext2D, w: number, h: number) {
+      const d = c.getImageData(0, 0, w, h).data;
+      let n = 0;
+      for (let i = 3; i < d.length; i += 16) if (d[i] > 128) n += 4;
+      return n;
+    }
+
+    function measure(bw: number, bh: number, max: number): Geo {
+      const key = `${bw}x${bh}x${max}`;
+      if (geo?.key === key) return geo;
+      const phone = bw < 768;
+      const c = canvas(bw, bh)!;
+      // Big words: the widest decides the size for all five.
+      c.font = big(100);
+      const widest = Math.max(...WORDS.map((w) => c.measureText(w.word).width));
+      let fs = (100 * bw * (phone ? 0.92 : 0.9)) / widest;
+      fs = Math.min(fs, bh * 0.62);
+      // Phrases: one size, legible on a phone, the widest one fits.
+      let ss = Math.max(phone ? 25 : 28, fs * 0.22);
+      c.font = small(ss);
+      track(c, ss);
+      const sw = Math.max(...WORDS.map((w) => c.measureText(w.sub).width));
+      if (sw > bw * 0.92) ss *= (bw * 0.92) / sw;
+      const sp = phone ? 1.6 : Math.max(2, Math.round(ss / 13));
+      const g: Geo = { key, fs, ss, bp: 3, sp, bdot: 2.5, sdot: Math.min(2.5, Math.max(1.2, sp * 0.8)) };
+      // Pitch: fit the densest pair (big word at bp, phrase at sp) in budget.
+      let need = 0;
+      for (const w of WORDS) {
+        const cb = canvas(bw, bh)!;
+        const cs = canvas(bw, bh)!;
+        drawPair(cb, cs, w.word, w.sub, g, bw, bh, phone);
+        const bigA = opaque(cb, bw, bh);
+        const subN = opaque(cs, bw, bh) / (sp * sp);
+        need = Math.max(need, bigA / Math.max(1, max * 0.97 - subN));
+      }
+      g.bp = Math.max(phone ? 2.6 : 3, Math.sqrt(need));
+      g.bdot = Math.min(2.8, Math.max(1.6, g.bp * 0.62));
+      geo = g;
+      return g;
+    }
+
+    /** Lay out pair i over the full width of the section, then sample it. */
+    function targets(text: string, sub: string, max: number) {
+      const sr = stage!.getBoundingClientRect();
+      const hr = section!.getBoundingClientRect();
+      const oy = sr.top - hr.top;
+      const bw = Math.max(1, Math.floor(hr.width));
+      const bh = Math.max(1, Math.floor(sr.height));
+      const phone = bw < 768;
+      const g = measure(bw, bh, max);
+      const cb = canvas(bw, bh);
+      const cs = canvas(bw, bh);
+      if (!cb || !cs) return [];
+      const box = drawPair(cb, cs, text, sub, g, bw, bh, phone);
+      word = { x: box.left, y: oy + box.top, w: box.w, h: box.h };
       // The caption sits just under the pair, wherever it lands.
       section!.style.setProperty("--cap-y", `${Math.round(word.y + word.h + 18)}px`);
-
-      // Phrase: a fixed, fine pitch so its letters read; looser if it would
-      // take more than half the particles.
-      let sg = phone ? 1.6 : Math.max(2, Math.round(ss / 13));
-      let sp = sample(cs, sw, sh, sg, ox, oy);
-      while (sp.length > max * 0.5) {
-        sg += 0.25;
-        sp = sample(cs, sw, sh, sg, ox, oy);
-      }
-      const rest = max - sp.length;
-      const d = cb.getImageData(0, 0, sw, sh).data;
-      let area = 0;
-      for (let i = 3; i < d.length; i += 16) if (d[i] > 128) area += 4;
-      const bg = Math.max(3, Math.ceil(Math.sqrt(area / (rest * 0.85))));
-      const bp = sample(cb, sw, sh, bg, ox, oy);
-      const dot = Math.min(2.5, Math.max(1.2, sg * 0.8));
-      return [...bp.map(([x, y]) => [x, y, 2.5] as const), ...sp.map(([x, y]) => [x, y, dot] as const)];
+      const sp = sample(cs, bw, bh, g.sp, 0, oy);
+      const bp = sample(cb, bw, bh, g.bp, 0, oy).slice(0, Math.max(0, max - sp.length));
+      return [...bp.map(([x, y]) => [x, y, g.bdot] as const), ...sp.map(([x, y]) => [x, y, g.sdot] as const)];
     }
 
     function form(i: number, burst: boolean) {
@@ -252,7 +267,7 @@ export function ParticleHero() {
       cv!.height = Math.round(H * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       // Phones: fewer, so the loop stays well inside a frame on a mid phone.
-      const N = Math.round(W < 768 ? Math.min(950, (W * H) / 300) : Math.min(2600, (W * H) / 150));
+      const N = Math.round(W < 768 ? Math.min(1400, (W * H) / 220) : Math.min(4200, (W * H) / 110));
       while (P.length < N)
         P.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: null, ty: 0, s: 2.5 });
       P.length = N;
@@ -353,6 +368,7 @@ export function ParticleHero() {
       ?.load(`800 120px ${fam}`)
       .catch(() => {})
       .then(() => {
+        geo = null;
         form(cur, false);
         if (!raf) snap();
       });

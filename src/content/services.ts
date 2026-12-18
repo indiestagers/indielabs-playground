@@ -43,7 +43,7 @@ export const SERVICES: Service[] = [
   {
     slug: "ai-receptionist",
     href: "/ai-receptionist",
-    nav: "Receptionist",
+    nav: "AI Receptionist",
     name: "AI receptionist",
     kicker: "AI receptionist",
     headline: "A missed call can be a missed job.",
