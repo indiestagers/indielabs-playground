@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Service } from "@/content/services";
-import { PainAndSteps, ServiceFaq, ServiceIncludes } from "@/components/ServiceDetail";
+import { PainAndSteps, ServiceIncludes } from "@/components/ServiceDetail";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { WorkOrder } from "@/components/WorkOrder";
 
@@ -73,7 +73,6 @@ export function ServicePage({
 
         <ServiceIncludes service={service} />
 
-        <ServiceFaq slug={service.slug} />
       </main>
     </>
   );
