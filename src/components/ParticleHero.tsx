@@ -104,12 +104,19 @@ export function ParticleHero() {
       const bw = cb.measureText(text).width;
       if (bw > sw * 0.92) fs *= (sw * 0.92) / bw;
       // Phrase: about a quarter of the word, never below a legible floor.
-      const minSub = phone ? 21 : 26;
+      const minSub = phone ? 25 : 28;
       let ss = Math.max(minSub, fs * 0.24);
+      // A little tracking keeps the dotted letters (e vs a) and words apart.
+      const track = () => {
+        cs.letterSpacing = `${(ss * 0.05).toFixed(1)}px`;
+        cs.wordSpacing = `${(ss * 0.12).toFixed(1)}px`;
+      };
       cs.font = small(ss);
+      track();
       if (cs.measureText(sub).width > sw * 0.92) {
         ss *= (sw * 0.92) / cs.measureText(sub).width;
         cs.font = small(ss);
+        track();
       }
       cb.font = big(fs);
       const mb = cb.measureText(text);
@@ -153,10 +160,10 @@ export function ParticleHero() {
 
       // Phrase: a fixed, fine pitch so its letters read; looser if it would
       // take more than half the particles.
-      let sg = phone ? 2 : Math.max(2, Math.round(ss / 13));
+      let sg = phone ? 1.6 : Math.max(2, Math.round(ss / 13));
       let sp = sample(cs, sw, sh, sg, ox, oy);
       while (sp.length > max * 0.5) {
-        sg += 0.5;
+        sg += 0.25;
         sp = sample(cs, sw, sh, sg, ox, oy);
       }
       const rest = max - sp.length;
@@ -165,7 +172,7 @@ export function ParticleHero() {
       for (let i = 3; i < d.length; i += 16) if (d[i] > 128) area += 4;
       const bg = Math.max(3, Math.ceil(Math.sqrt(area / (rest * 0.85))));
       const bp = sample(cb, sw, sh, bg, ox, oy);
-      const dot = Math.min(2.5, Math.max(1.4, sg * 0.8));
+      const dot = Math.min(2.5, Math.max(1.2, sg * 0.8));
       return [...bp.map(([x, y]) => [x, y, 2.5] as const), ...sp.map(([x, y]) => [x, y, dot] as const)];
     }
 
